@@ -1,10 +1,10 @@
 {
-  "name": "nuqta-mahmoud",
-  "compatibility_date": "2026-12-18",
-  "workers_dev": true,
-  "keep_vars": true,
-  "assets": {
-    "directory": ".",
-    "html_handling": "auto-trailing-slash"
-  }
+    "name":  "nuqta-mahmoud",
+    "compatibility_date":  "2026-12-18",
+    "workers_dev":  true,
+    "keep_vars":  true,
+    "assets":  {
+                   "directory":  "./public",
+                   "html_handling":  "auto-trailing-slash"
+               }
 }
