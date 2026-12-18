@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script>try{var __t=localStorage.getItem('nq-theme');document.documentElement.setAttribute('data-theme',__t==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+  <meta charset="UTF-8">
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%23211331"/><g fill="none" stroke="%23e4c46f" stroke-width="1.6"><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(30 16 16)"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(-30 16 16)"/></g><circle cx="16" cy="16" r="2.6" fill="%23f8d878"/></svg>'>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="catalog-covers.css">
+  <title>محاضرات الكورس | مستر محمود طه</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    .player {
+  position: relative;
+}
+
+.student-watermark {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 7px 13px;
+  border: 1px solid rgba(228,196,111,.6);
+  border-radius: 9px;
+  background: rgba(23,13,38,.65);
+  color: #fffaf0;
+  font-family: Cairo, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  transition: left 1s, top 1s;
+}
+
+.student-watermark small {
+  display: block;
+  color: #e4c46f;
+}
+.player-fs {
+  position: absolute;
+  z-index: 11;
+  top: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  border: 1px solid rgba(228,196,111,.6);
+  border-radius: 8px;
+  background: rgba(23,13,38,.75);
+  color: #fffaf0;
+  font-family: Cairo, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+    :root {
+      --purple-900: #170d26;
+      --purple-800: #211331;
+      --purple-700: #35204f;
+      --gold-400: #e4c46f;
+      --gold-500: #c6a45c;
+      --cream: #fffaf0;
+      --soft: #e5d9ee;
+      --muted: #766b7c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", Tahoma, sans-serif;
+      background: #f5f1f8;
+      color: var(--purple-800);
+    }
+
+    button, a { font: inherit; }
+
+    .topbar {
+      background: var(--purple-800);
+      color: var(--cream);
+      padding: 15px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      border-bottom: 2px solid var(--gold-500);
+    }
+
+    .topbar a {
+      color: var(--gold-400);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .topbar strong { font-size: 18px; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--purple-900), var(--purple-700));
+      color: var(--cream);
+      padding: 42px 20px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold-500);
+    }
+
+    .hero .eyebrow {
+      color: var(--gold-400);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      color: var(--gold-400);
+      font-size: clamp(24px, 4vw, 34px);
+      margin: 8px 0;
+    }
+
+    .hero p {
+      color: var(--soft);
+      margin: 0;
+    }
+
+    .month-price {
+      color: var(--purple-700);
+      background: #fffaf0;
+      border: 1px solid #e8dcc5;
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .month-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .month-tab {
+      border: 1px solid #d8c8a8;
+      background: #fffaf0;
+      color: var(--purple-700);
+      border-radius: 30px;
+      padding: 9px 17px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .month-tab:hover,
+    .month-tab.active {
+      background: var(--gold-500);
+      border-color: var(--gold-500);
+      color: var(--purple-900);
+    }
+
+    .lessons-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      width: 100%;
+    }
+
+    /* صفحة مشاهدة المحاضرة */
+    .watch-view { display: none; }
+
+    .back-button {
+      background: var(--purple-700);
+      color: var(--gold-400);
+      border: 1px solid var(--gold-500);
+      padding: 9px 17px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .watch-box {
+      background: var(--cream);
+      border: 1px solid #e8dcc5;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 8px 25px rgba(33, 19, 49, .08);
+    }
+
+    .watch-box h2 {
+      color: var(--purple-700);
+      margin: 0 0 5px;
+      font-size: 24px;
+    }
+
+    .watch-subtitle {
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    .player {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #100a18;
+      border: 1px solid var(--gold-500);
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--soft);
+    }
+
+    .player iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .player .empty {
+      padding: 20px;
+    }
+
+    .lesson-description {
+      background: #f5f0e7;
+      border-right: 4px solid var(--gold-500);
+      padding: 18px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    .lesson-description h3 {
+      margin: 0 0 7px;
+      color: var(--purple-700);
+    }
+
+    .lesson-description p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    .watch-navigation {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .watch-navigation button {
+      border: 1px solid var(--gold-500);
+      background: var(--purple-700);
+      color: var(--cream);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .watch-navigation button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .empty-message {
+      background: var(--cream);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      color: var(--purple-700);
+    }
+
+    footer {
+      background: var(--purple-900);
+      color: var(--soft);
+      text-align: center;
+      padding: 22px;
+      border-top: 1px solid rgba(198, 164, 92, .3);
+    }
+
+    footer strong { color: var(--gold-400); }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 13px 4%; }
+      .topbar strong { font-size: 15px; }
+      .container { margin: 25px auto 45px; }
+      .watch-box { padding: 13px; }
+      .watch-navigation button { font-size: 13px; padding: 9px; }
+    }
+
+    /* ===== شكل قائمة المحاضرات ===== */
+
+    .lesson-item {
+      background: var(--cream);
+      border: 1px solid #e8dcc5;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(33, 19, 49, .07);
+      transition: .3s ease;
+    }
+
+    .lesson-item:hover {
+      border-color: var(--gold-500);
+      box-shadow: 0 8px 20px rgba(33, 19, 49, .12);
+    }
+
+    .lesson-header {
+      width: 100%;
+      min-height: 76px;
+      padding: 18px 22px;
+      border: none;
+      background: linear-gradient(135deg, var(--purple-800), var(--purple-700));
+      color: var(--cream);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      text-align: right;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 17px;
+      font-family: inherit;
+    }
+
+    .lesson-arrow {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 50%;
+      background: var(--gold-500);
+      color: var(--purple-900);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+    }
+
+    .lesson-content {
+      padding: 12px 18px;
+      background: var(--cream);
+    }
+
+    .lesson-content[hidden] {
+      display: none;
+    }
+
+    .lesson-section-row {
+      min-height: 65px;
+      padding: 12px 18px;
+      margin: 9px 0;
+      border: 1px solid #e8e1d3;
+      border-radius: 12px;
+      background: #fbf8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lesson-section-row strong {
+      color: var(--purple-800);
+      font-size: 15px;
+    }
+
+    .section-open {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 22px;
+      background: var(--gold-500);
+      color: var(--purple-900);
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: .25s ease;
+    }
+
+    .section-open:hover {
+      background: var(--purple-700);
+      color: var(--gold-400);
+    }
+
+    /* ===== صفحة الدروس: القايمة يمين (عريضة) + البوستر شمال (من غير كارت) ===== */
+    .hero { padding-bottom: 35px; }
+
+    .container {
+      width: min(1450px, 96%);
+      max-width: 1450px;
+      margin: 30px auto 65px;
+      position: relative;
+    }
+
+    .lessons-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+      gap: 30px;
+      align-items: start;
+    }
+
+    /* كارت الدروس (يمين) */
+    .lessons-side {
+      min-width: 0;
+      min-height: 620px;
+      background: #fff;
+      border: 1px solid #e8dcc5;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(33, 19, 49, .10);
+    }
+    .lessons-title { margin: 0 0 14px; font-size: 30px; color: var(--purple-800); }
+    .month-heading h3 { margin: 0 0 12px; font-size: 15px; color: var(--muted); font-weight: 600; }
+
+    .lessons-side .month-tabs { gap: 12px; margin-bottom: 25px; }
+    .lessons-side .month-tab { padding: 10px 20px; font-size: 15px; }
+    .lessons-side .lessons-grid { gap: 14px; }
+    .lessons-side .lesson-item { border-radius: 15px; }
+    .lessons-side .lesson-header { min-height: 66px; padding: 15px 22px; font-size: 17px; }
+    .lessons-side .lesson-arrow { width: 40px; height: 40px; min-width: 40px; font-size: 24px; }
+    .lessons-side .lesson-content { padding: 12px 18px; }
+    .lessons-side .lesson-section-row { min-height: 58px; padding: 12px 18px; }
+    .lessons-side .lesson-section-row strong { font-size: 15px; }
+
+    .course-poster {
+      min-width: 0;
+      background: #fffdfa;
+      border: 1px solid #e4d9e8;
+      border-radius: 18px;
+      box-shadow: 0 8px 22px rgba(33, 19, 49, .08);
+      overflow: hidden;
+    }
+    .poster-body { padding: 16px; }
+    .poster-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+    }
+    .poster-caption { font-weight: 800; color: var(--purple-700); font-size: 14px; }
+    .course-poster .month-price { font-size: 13px; padding: 5px 12px; white-space: nowrap; }
+
+    .poster-btn {
+      display: block;
+      width: 100%;
+      padding: 11px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: .25s;
+    }
+    .poster-btn--main { border: 1px solid var(--purple-700); background: var(--purple-700); color: var(--cream); }
+    .poster-btn--main:hover { background: var(--gold-500); border-color: var(--gold-500); color: var(--purple-900); }
+    .poster-btn--outline { border: 1.5px solid var(--purple-700); background: #fff; color: var(--purple-700); }
+    .poster-btn--outline:hover { background: var(--purple-700); color: var(--cream); }
+    .poster-btn[hidden] { display: none; }
+
+    .poster-summary { margin-top: 14px; }
+    .poster-summary h4 { margin: 0 0 8px; font-size: 14px; color: var(--purple-800); }
+    .poster-summary ul { list-style: none; margin: 0 0 8px; padding: 0; }
+    .poster-summary li { position: relative; padding: 4px 24px 4px 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .poster-summary li::before {
+      content: "✓";
+      position: absolute;
+      right: 0;
+      top: 5px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--gold-500);
+      color: var(--purple-900);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .poster-more { border: 0; background: none; padding: 0; color: var(--purple-700); font-weight: 800; font-size: 14px; cursor: pointer; }
+    .poster-more:hover { color: var(--gold-500); }
+
+    @media (max-width: 800px) {
+      .lessons-layout { grid-template-columns: 1fr; }
+      .course-poster { order: -1; }
+      .lessons-side { min-height: auto; }
+    }
+
+    @media (max-width: 600px) {
+      .container { margin: 25px auto 45px; }
+      .lesson-header { font-size: 14px; padding: 14px; }
+      .lesson-section-row { padding: 10px; }
+    }
+
+    /* ===== صفحة المشاهدة (على طريقة الجوهري) ===== */
+.watch-layout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 330px;
+  gap: 22px;
+  align-items: start;
+}
+
+/* ----- القايمة الجانبية (يمين) ----- */
+.side-nav {
+  width: 230px;
+  background: #fff;
+  border: 1px solid #e8dcc5;
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 10px 30px rgba(33, 19, 49, .08);
+  position: sticky;
+  top: 15px;
+  overflow: hidden;
+  transition: width .3s ease;
+}
+.side-nav-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 4px 4px 12px;
+}
+.side-nav-toggle-icon {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 8px;
+  background: var(--purple-700);
+  color: var(--gold-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: transform .3s ease;
+}
+.side-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  margin-top: 6px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--purple-800);
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  transition: .25s;
+}
+.side-nav-link:hover { background: var(--purple-700); color: var(--gold-400); }
+.side-nav-ico { font-size: 20px; width: 28px; text-align: center; }
+
+/* حالة التصغير */
+.watch-layout.nav-collapsed .side-nav { width: 66px; }
+.watch-layout.nav-collapsed .side-nav-toggle-text,
+.watch-layout.nav-collapsed .side-nav-text { display: none; }
+.watch-layout.nav-collapsed .side-nav-toggle { justify-content: center; }
+.watch-layout.nav-collapsed .side-nav-toggle-icon { transform: rotate(180deg); }
+.watch-layout.nav-collapsed .side-nav-link { justify-content: center; padding: 11px 0; }
+
+/* ----- الفيديو (الوسط) ----- */
+.watch-main { min-width: 0; }
+
+.back-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-bottom: 10px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--purple-800);
+  cursor: pointer;
+}
+.back-link:hover { color: var(--gold-500); }
+
+.watch-title {
+  margin: 0 0 4px;
+  font-size: clamp(24px, 3.2vw, 38px);
+  line-height: 1.5;
+  color: var(--purple-700);
+  font-weight: 800;
+}
+.watch-subtitle { margin: 0; color: var(--muted); }
+
+.watch-files { display: flex; flex-wrap: wrap; gap: 14px; margin: 18px 0; }
+.file-btn {
+  background: #000;
+  color: #fff;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 22px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: right;
+  cursor: pointer;
+  transition: .25s;
+}
+.file-btn:hover { background: var(--purple-700); }
+
+/* رسالة الملفات: بتظهر فوق الصفحة في الحالتين */
+.file-notice {
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fbf8f0;
+  border: 1px solid var(--gold-500);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin: 0 0 18px;
+  color: var(--purple-700);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.9;
+  box-shadow: 0 8px 22px rgba(33, 19, 49, .10);
+}
+.file-notice.show { display: flex; }
+.file-notice.warn { background: #fdf1ee; border-color: #c96a5c; color: #8c2b1f; }
+
+.watch-card {
+  background: #fff;
+  border: 1px solid #e8dcc5;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 8px 25px rgba(33, 19, 49, .06);
+}
+.watch-card .player { border: 0; border-radius: 12px; }
+
+.watch-main .lesson-description { margin-top: 18px; }
+
+/* ----- قايمة المحاضرات (شمال) ----- */
+.watch-sidebar {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e8dcc5;
+  border-radius: 20px;
+  padding: 16px 14px;
+  box-shadow: 0 10px 30px rgba(33, 19, 49, .10);
+  position: sticky;
+  top: 15px;
+  height: calc(100vh - 30px);   /* طويلة بطول الشاشة */
+}
+.watch-sidebar h3 { margin: 0 0 2px; font-size: 19px; color: var(--purple-800); }
+.sidebar-month { margin: 0 0 12px; font-size: 13px; color: var(--muted); font-weight: 600; }
+#sidebarLessons { flex: 1; overflow-y: auto; }
+
+.side-lesson {
+  border: 1px solid #e8dcc5;
+  border-radius: 12px;
+  background: #fbf8f0;
+  margin-bottom: 8px;
+  overflow: hidden;
+  transition: .25s ease;
+}
+.side-lesson:hover { border-color: var(--gold-500); }
+
+.side-lesson-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: right;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--purple-800);
+  font-family: inherit;
+}
+.side-lesson-title { flex: 1; line-height: 1.5; }
+.side-lesson-num {
+  width: 24px; height: 24px; min-width: 24px;
+  border-radius: 50%;
+  background: var(--purple-700);
+  color: var(--gold-400);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800;
+}
+.side-lesson-here {
+  font-size: 10px; font-weight: 800;
+  background: var(--gold-500); color: var(--purple-900);
+  padding: 2px 8px; border-radius: 20px; white-space: nowrap;
+}
+.side-lesson-arrow {
+  width: 24px; height: 24px; min-width: 24px;
+  border-radius: 50%;
+  background: var(--gold-500);
+  color: var(--purple-900);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+
+/* المحاضرة الحالية */
+.side-lesson.active {
+  border-color: var(--gold-500);
+  background: linear-gradient(135deg, var(--purple-800), var(--purple-700));
+}
+.side-lesson.active .side-lesson-head { color: var(--cream); }
+.side-lesson.active .side-lesson-num { background: var(--gold-500); color: var(--purple-900); }
+
+/* التفاصيل (الشرح / الواجب / الكويز) */
+.side-lesson-sections { padding: 0 10px 10px; display: grid; gap: 6px; }
+.side-lesson-sections[hidden] { display: none; }
+.side-section-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: #fff;
+  border: 1px solid #e8e1d3;
+  border-radius: 9px;
+}
+.side-section-row strong { font-size: 12.5px; color: var(--purple-800); }
+.side-section-open {
+  border: 0;
+  border-radius: 7px;
+  padding: 4px 14px;
+  background: var(--gold-500);
+  color: var(--purple-900);
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: .25s;
+}
+.side-section-open:hover { background: var(--purple-700); color: var(--gold-400); }
+
+/* الشاشات الأصغر */
+@media (max-width: 1100px) {
+  .watch-layout { grid-template-columns: minmax(0, 1fr) 300px; }
+  .side-nav { display: none; }
+}
+@media (max-width: 800px) {
+  .watch-layout { grid-template-columns: 1fr; }
+  .watch-sidebar { position: static; height: auto; max-height: 520px; }
+}
+
+/* ===== زرار المشاهدة الجديد ===== */
+.section-open,
+.lessons-side .section-open,
+.side-section-open {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 16px 6px 6px;
+  border: 1px solid rgba(198, 164, 92, .7);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  color: var(--purple-900);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(198, 164, 92, .35);
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+}
+
+/* لمعة بتعدّي على الزرار */
+.section-open::after,
+.side-section-open::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .55), transparent);
+  transform: skewX(-20deg);
+  transition: left .6s ease;
+  pointer-events: none;
+}
+.section-open:hover::after,
+.side-section-open:hover::after { left: 140%; }
+
+/* دايرة التشغيل */
+.play-ico {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  border-radius: 50%;
+  background: var(--purple-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .25s ease, transform .25s ease;
+}
+.play-ico::before {
+  content: "";
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent var(--gold-400);
+  transform: translateX(1px);
+}
+
+.section-open:hover,
+.lessons-side .section-open:hover,
+.side-section-open:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--purple-700), var(--purple-800));
+  color: var(--gold-400);
+  box-shadow: 0 8px 18px rgba(53, 32, 79, .35);
+}
+.section-open:hover .play-ico,
+.side-section-open:hover .play-ico {
+  background: var(--gold-400);
+  transform: scale(1.12);
+}
+.section-open:hover .play-ico::before,
+.side-section-open:hover .play-ico::before {
+  border-color: transparent transparent transparent var(--purple-900);
+}
+.section-open:active,
+.side-section-open:active { transform: translateY(0) scale(.97); }
+.section-open:focus-visible,
+.side-section-open:focus-visible { outline: 3px solid var(--gold-400); outline-offset: 2px; }
+
+/* نسخة أصغر للقايمة الجانبية */
+.side-section-open { padding: 4px 12px 4px 4px; font-size: 12px; gap: 7px; }
+.side-section-open .play-ico { width: 20px; height: 20px; min-width: 20px; }
+.side-section-open .play-ico::before { border-width: 4px 0 4px 6px; }
+.section-open:disabled, .side-section-open:disabled,
+.section-open:disabled:hover, .side-section-open:disabled:hover {
+  opacity: .6; cursor: not-allowed; transform: none; box-shadow: none;
+  background: #e3dac6; color: var(--muted); border-color: #d8c8a8;
+}
+.section-open:disabled::after, .side-section-open:disabled::after { display: none; }
+.lock-note {
+  margin: 4px 0 8px; padding: 10px 12px; border-radius: 10px; background: #fbf1d6;
+  border: 1px solid var(--gold-500); color: #7a5b12; font-size: 13.5px; font-weight: 700;
+}
+
+/* ===== صفحة المشاهدة: العمودين الجانبيين بطول الفيديو ===== */
+@media (min-width: 1101px) {
+  .watch-layout { grid-template-columns: auto minmax(0, 1fr) 350px; }
+}
+
+.side-nav {
+  width: 270px;
+  height: calc(100vh - 30px);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+}
+.side-nav-link { padding: 15px 16px; margin-top: 10px; font-size: 17px; }
+.side-nav-ico { font-size: 24px; width: 32px; }
+.side-nav-toggle { font-size: 14px; padding-bottom: 16px; }
+.watch-layout.nav-collapsed .side-nav { padding: 14px 10px; }  </style>
+  <link rel="stylesheet" href="nuqta-ui.css">
+</head>
+
+<body class="nq-course">
+
+  <header class="topbar">
+    <a href="months.html" id="topBack">← الرجوع للباقات</a>
+    <strong>مستر محمود طه</strong>
+    <button class="nq-theme" type="button" role="switch" aria-checked="true" aria-label="تبديل الوضع الفاتح والداكن"><svg class="nq-ic nq-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="nq-ic nq-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><i class="nq-knob"></i></button>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">منصة مستر محمود طه التعليمية</div>
+    <h1 id="courseTitle">محاضرات الكورس</h1>
+    <p id="courseGrade"></p>
+  </section>
+
+  <main class="container">
+
+    <!-- رسالة الملفات: بتظهر فوق في الحالتين (قايمة المحاضرات أو المشاهدة) -->
+    <div class="file-notice" id="fileNotice" role="status" aria-live="polite"></div>
+
+    <!-- عرض المحاضرات -->
+    <section id="lessonsView">
+      <div class="lessons-layout">
+        <!-- اليمين: كارت الدروس (مصغّر) -->
+        <div class="lessons-side" id="lessonsSide">
+          <h2 class="lessons-title">الدروس</h2>
+          <div class="month-heading">
+            <h3 id="monthTitle">محاضرات الشهر</h3>
+          </div>
+          <div class="month-tabs" id="monthTabs"></div>
+          <div class="lessons-grid" id="lessonList"></div>
+        </div>
+
+        <!-- الشمال: كارت الكورس (بوستر + أزرار + ملخص) -->
+        <aside class="course-poster">
+          <div id="coursePoster"></div>
+          <div class="poster-body">
+            <div class="poster-price-row">
+              <span class="poster-caption">سعر الشهر</span>
+              <span class="month-price" id="monthPrice"></span>
+            </div>
+
+            <button type="button" class="poster-btn poster-btn--main" id="startCourse">ابدأ الكورس</button>
+            <a class="poster-btn poster-btn--outline" id="subscribeBtn" href="subscribe.html">اشترك في الشهر</a>
+
+            <div class="poster-summary">
+              <h4>الدروس:</h4>
+              <ul id="posterLessons"></ul>
+              <button type="button" class="poster-more" id="showMoreLessons">عرض المزيد</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- مشاهدة المحاضرة: مخفية في البداية -->
+    <section class="watch-view" id="watchView">
+  <div class="watch-layout" id="watchLayout">
+
+    <!-- أقصى اليمين: القايمة الجانبية (قابلة للتصغير) -->
+    <nav class="side-nav" aria-label="القائمة الجانبية">
+      <button type="button" class="side-nav-toggle" id="sideNavToggle">
+        <span class="side-nav-toggle-text">تصغير النافذة</span>
+        <span class="side-nav-toggle-icon">❯</span>
+      </button>
+
+      <a class="side-nav-link" href="index.html">
+        <span class="side-nav-ico">🏠</span><span class="side-nav-text">الرئيسية</span>
+      </a>
+      <a class="side-nav-link" href="index.html#courses">
+        <span class="side-nav-ico">📚</span><span class="side-nav-text">الكورسات</span>
+      </a>
+      <a class="side-nav-link" id="navMonths" href="months.html">
+        <span class="side-nav-ico">🗂️</span><span class="side-nav-text">باقات الكورس</span>
+      </a>
+      <a class="side-nav-link" href="https://wa.me/201013122618" target="_blank" rel="noopener noreferrer">
+        <span class="side-nav-ico">💬</span><span class="side-nav-text">تواصل معنا</span>
+      </a>
+    </nav>
+
+    <!-- الوسط: الفيديو -->
+    <div class="watch-main">
+      <button type="button" class="back-link" id="backToLessons">→ الرجوع للمحاضرات</button>
+
+      <h2 class="watch-title" id="lessonTitle"></h2>
+      <p class="watch-subtitle" id="lessonTime"></p>
+
+      <div class="watch-files">
+        <button type="button" class="file-btn" id="lectureFileBtn">
+          <span>ملف<br>المحاضرة</span>
+        </button>
+        <button type="button" class="file-btn" id="boardFileBtn">
+          <span>ملف<br>السبورة</span>
+        </button>
+      </div>
+
+      <div class="watch-card">
+        <div class="player" id="player"></div>
+      </div>
+
+      <div class="lesson-description">
+        <h3>تفاصيل المحاضرة</h3>
+        <p id="lessonDesc"></p>
+      </div>
+
+      <div class="watch-navigation">
+        <button id="prevLesson">المحاضرة السابقة</button>
+        <button id="nextLesson">المحاضرة التالية</button>
+      </div>
+    </div>
+
+    <!-- الشمال: قايمة المحاضرات -->
+    <aside class="watch-sidebar">
+      <h3>الدروس</h3>
+      <p class="sidebar-month" id="sidebarMonth"></p>
+      <div id="sidebarLessons"></div>
+    </aside>
+
+  </div>
+</section>
+
+  </main>
+
+  <footer>
+    <strong>مستر محمود طه</strong>
+    <p>جميع الحقوق محفوظة © 2026</p>
+    <strong>Nuqta</strong>
+  </footer>
+  <script src="site-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="catalog.js"></script>
+  <script src="progress.js"></script>
+  <script src="student-demo.js"></script>
+  <script>
+    (async function () {
+await CATALOG_READY;
+    const $ = (selector) => document.querySelector(selector);
+
+    const params = new URLSearchParams(location.search);
+    const courseId = params.get("id");
+    const grade = GRADES[courseId];
+        const studentReady = loadStudent({ required: false });
+            $("#topBack").href = "months.html?id=" + encodeURIComponent(courseId);
+            let P = await loadProgress();
+
+    let monthIndex = 0;
+    let lessonIndex = 0;
+
+    const lessonsView = $("#lessonsView");
+    const watchView = $("#watchView");
+
+    function showLessonCards() {
+      lessonsView.style.display = "block";
+      watchView.style.display = "none";
+    }
+function openActivity(lessonIdx, type) {
+  const mid = grade.months[monthIndex].id;
+  if (!canLesson(P, courseId, mid, lessonIdx) || (type === "quiz" && !canQuiz(P, courseId, mid, lessonIdx))) {
+    alert("ده لسه مقفول. لازم تجيب " + MIN_PCT + "% على الأقل في الجزء اللي قبله.");
+    return;
+  }
+  location.href = "quiz.html?id=" + encodeURIComponent(courseId) +
+    "&month=" + encodeURIComponent(mid) +
+    "&lesson=" + lessonIdx + "&type=" + type;
+}
+
+/* رسالة الملفات: بتظهر فوق الصفحة في الحالتين */
+function showFileNotice(text, warn) {
+  const box = document.querySelector("#fileNotice");
+  if (!box) { alert(text); return; }
+  box.textContent = text;
+  box.className = "file-notice show" + (warn ? " warn" : "");
+  box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function hideFileNotice() {
+  const box = document.querySelector("#fileNotice");
+  if (!box) return;
+  box.className = "file-notice";
+  box.textContent = "";
+}
+
+/* ملف المحاضرة / ملف السبورة: اللينك مابقاش في الكتالوج،
+   بيتجاب من الدالة اللي بتتأكد من الاشتراك وقفل المحاضرة. */
+async function openLessonFile(index, kind) {
+  const month = grade.months[monthIndex];
+  const lesson = month && month.lessons[index];
+  if (!lesson) return;
+
+  if (!canLesson(P, courseId, month.id, index)) {
+    showFileNotice("المحاضرة دي لسه مقفولة. حل كويز المحاضرة اللي قبلها وهات " + MIN_PCT + "% على الأقل.", true);
+    return;
+  }
+
+  const { data, error } = await sb.rpc("open_lesson_file", {
+    p_grade: courseId, p_month: String(month.id), p_lesson: index, p_kind: kind
+  });
+  const status = (!error && data && data.status) ? data.status : "error";
+
+  if (status === "ok" && data.url) {
+    /* اللينك لازم يبقى رابط حقيقي. الصفوف المؤقتة في الداتابيز بتخزن نص عربي
+       (زي «رابط-حل-واجب-1»)، ولو فتحناه هيبقى صفحة 404 جوه المتصفح. */
+    if (!/^https?:\/\//i.test(String(data.url))) return showFileNotice("الملف ده هيتضاف قريبًا.");
+    hideFileNotice();
+    window.open(data.url, "_blank", "noopener");
+    return;
+  }
+  if (status === "soon") return showFileNotice("الملف ده هيتضاف قريبًا.");
+  if (status === "locked") return showFileNotice("المحاضرة دي لسه مقفولة. حل كويز المحاضرة اللي قبلها وهات " + MIN_PCT + "% على الأقل.", true);
+  if (status === "login") return showFileNotice("سجّل دخول الأول عشان تفتح الملف.", true);
+  if (status === "no_access") return showFileNotice("ملفات المحاضرات للمشتركين في الشهر ده بس. لو اشتراكك لسه مستني مراجعة، الملفات هتفتح بعد التفعيل.", true);
+  if (status === "not_found") return showFileNotice("المحاضرة دي مش متاحة دلوقتي.", true);
+  return showFileNotice("مش قادرين نفتح الملف دلوقتي. جرّب تاني بعد شوية.", true);
+}
+
+/* بيرسم خانات المحاضرة (شرح / PDF / واجب / حل الواجب / كويز / حل الكويز) جوه container */
+function buildItemRows(container, lessonIdx, small) {
+  const month = grade.months[monthIndex];
+  const lesson = month.lessons[lessonIdx];
+
+  lectureItems(P, courseId, month.id, lessonIdx, lesson).forEach((it) => {
+    const row = document.createElement("div");
+    row.className = small ? "side-section-row" : "lesson-section-row";
+
+    const label = document.createElement("strong");
+    label.textContent = it.label + (!it.done ? "" :
+      it.pct >= MIN_PCT ? " ✔ " + it.pct + "%" : " (أعلى نتيجة " + it.pct + "% — محتاج " + MIN_PCT + "%)");
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = small ? "side-section-open" : "section-open";
+    btn.disabled = it.locked;
+
+    if (it.locked) btn.innerHTML = "<span>🔒 " + it.reason + "</span>";
+    else if (it.type === "video") btn.innerHTML = '<span class="play-ico"></span><span>مشاهدة</span>';
+    else if (it.type === "pdf") btn.innerHTML = "<span>📄 فتح الملف</span>";
+    else if (it.type === "homework") btn.innerHTML = "<span>✍️ " + (it.done ? "حلّه تاني" : "حل الواجب") + "</span>";
+    else btn.innerHTML = "<span>📝 " + (it.done ? "افتح الكويز" : "ابدأ الكويز") + "</span>";
+
+    btn.addEventListener("click", () => {
+      if (it.type === "video") openLesson(lessonIdx, it.key);
+      else if (it.type === "pdf") openLessonFile(lessonIdx, "file");
+      else openActivity(lessonIdx, it.type);
+    });
+
+    row.append(label, btn);
+    container.appendChild(row);
+  });
+}
+const expandedLessons = new Set();
+
+function renderSidebar() {
+  const month = grade.months[monthIndex];
+  $("#sidebarMonth").textContent = month.title;
+
+  const box = $("#sidebarLessons");
+  const savedScroll = box.scrollTop;
+  box.innerHTML = "";
+
+  // المحاضرة الحالية تفضل مفتوحة
+  expandedLessons.add(monthIndex + "-" + lessonIndex);
+
+  month.lessons.forEach((lesson, i) => {
+    const key = monthIndex + "-" + i;
+    const isActive = i === lessonIndex;
+    const isOpen = expandedLessons.has(key);
+        const unlocked = canLesson(P, courseId, month.id, i);
+    const quizUnlocked = canQuiz(P, courseId, month.id, i);
+
+    const item = document.createElement("div");
+    item.className = "side-lesson" + (isActive ? " active" : "");
+
+    const head = document.createElement("button");
+    head.type = "button";
+        head.className = "side-lesson-head";
+     const num = document.createElement("span");
+    num.className = "side-lesson-num";
+    num.textContent = i + 1;
+
+    const title = document.createElement("span");
+    title.className = "side-lesson-title";
+        title.textContent = (unlocked ? "" : "🔒 ") + lesson.title;
+
+    const arrow = document.createElement("span");
+    arrow.className = "side-lesson-arrow";
+    arrow.textContent = isOpen ? "⌃" : "⌄";
+
+    head.append(num, title);
+
+    if (isActive) {
+      const here = document.createElement("span");
+      here.className = "side-lesson-here";
+      here.textContent = "أنت هنا";
+      head.append(here);
+    }
+
+    head.append(arrow);
+
+    // التفاصيل: شرح / حل الواجب / حل الكويز
+    const sections = document.createElement("div");
+    sections.className = "side-lesson-sections";
+    sections.hidden = !isOpen;
+
+    buildItemRows(sections, i, true);
+
+    // الدوس على المحاضرة = فتح/قفل التفاصيل (مش دخول المحاضرة)
+    head.addEventListener("click", () => {
+      const willOpen = sections.hidden;
+      sections.hidden = !willOpen;
+      arrow.textContent = willOpen ? "⌃" : "⌄";
+      if (willOpen) expandedLessons.add(key);
+      else expandedLessons.delete(key);
+    });
+
+    item.append(head, sections);
+    box.append(item);
+  });
+
+  box.scrollTop = savedScroll;
+}
+     let videoReq = 0;
+    let currentKind = "explain";
+    const KIND_LABEL = { explain: "الشرح", hw_sol: "حل الواجب", quiz_sol: "حل الكويز" };
+
+    /* kind = explain | hw_sol | quiz_sol */
+    async function loadLessonVideo(gradeId, monthId, idx, kind) {
+      const args = { p_grade: gradeId, p_month: String(monthId), p_lesson: idx };
+      const { data, error } = await sb.rpc("open_lesson_video", { ...args, p_kind: kind });
+      if (!error && data) return data;
+      // لو دالة SQL الجديدة لسه متشغلتش، الشرح يفضل شغال بالدالة القديمة
+      if (kind === "explain") {
+        const old = await sb.rpc("open_video", args);
+        return old.error || !old.data ? { status: "error" } : old.data;
+      }
+      return { status: "error" };
+    }
+    let wmTimer = null;
+    function addWatermark(player, student) {
+      clearInterval(wmTimer);
+      if (!student) return;
+
+      const wm = document.createElement("div");
+      wm.className = "student-watermark";
+      const name = document.createElement("span");
+      name.textContent = student.name;
+      const phone = document.createElement("small");
+      phone.textContent = student.phone;
+      wm.append(name, phone);
+      player.appendChild(wm);
+
+      const move = () => {
+        wm.style.left = (15 + Math.random() * 70) + "%";
+        wm.style.top = (15 + Math.random() * 70) + "%";
+      };
+      move();
+      wmTimer = setInterval(() => {
+        if (!wm.isConnected) { clearInterval(wmTimer); return; }
+        move();
+      }, 6000);
+
+      const fs = document.createElement("button");
+      fs.type = "button";
+      fs.className = "player-fs";
+      fs.textContent = "ملء الشاشة ⛶";
+      fs.addEventListener("click", () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (player.requestFullscreen) player.requestFullscreen();
+      });
+      player.appendChild(fs);
+    }
+    function openLesson(index, kind) {
+      kind = kind || "explain";
+      const month = grade.months[monthIndex];
+      const lesson = month.lessons[index];
+
+      if (!lesson) return;
+      if (!canLesson(P, courseId, month.id, index)) {
+        alert("المحاضرة دي لسه مقفولة. حل كويز المحاضرة اللي قبلها وهات " + MIN_PCT + "% على الأقل.");
+        return;
+      }
+      if (kind === "hw_sol" && !passed(P, courseId, month.id, index, "homework")) {
+        alert("حل الواجب الأول وهات " + MIN_PCT + "% على الأقل عشان يتفتح الحل.");
+        return;
+      }
+      if (kind === "quiz_sol" && !passed(P, courseId, month.id, index, "quiz")) {
+        alert("حل الكويز الأول وهات " + MIN_PCT + "% على الأقل عشان يتفتح الحل.");
+        return;
+      }
+
+      lessonIndex = index;
+      currentKind = kind;
+      hideFileNotice();
+      renderSidebar();
+      $("#lessonTitle").textContent = lesson.title + (kind === "explain" ? "" : " — " + KIND_LABEL[kind]);
+      $("#lessonTime").textContent = kind === "explain" ? "مدة المحاضرة: " + lesson.time : KIND_LABEL[kind];
+      $("#lessonDesc").textContent = lesson.desc;
+
+      const player = $("#player");
+      player.innerHTML = "";
+
+      const reqId = ++videoReq;
+      const note = document.createElement("div");
+      note.className = "empty";
+      note.textContent = "جاري تحميل الفيديو...";
+      player.appendChild(note);
+
+      loadLessonVideo(courseId, month.id, index, kind).then(async (res) => {
+        if (reqId !== videoReq) return;   // الطالب انتقل لفيديو تاني
+        player.innerHTML = "";
+        const say = (t) => { note.textContent = t; player.appendChild(note); };
+
+        if (res.status === "limit") return say("وصلت للحد الأقصى من مشاهدات هذه المحاضرة (" + res.max + "). كلّم الدعم لو محتاج مشاهدات إضافية.");
+        if (res.status === "locked" || res.status === "locked_prev") return say("المحاضرة دي لسه مقفولة. حل كويز المحاضرة اللي قبلها وهات " + MIN_PCT + "% على الأقل.");
+        if (res.status === "locked_item") return say("لسه مقفول. حل الواجب أو الكويز الأول وهات " + MIN_PCT + "% على الأقل.");
+        if (res.status === "login") return say("سجّل دخول الأول عشان تشوف الفيديو.");
+        if (res.status === "not_subscribed") return say("الفيديو ده للمشتركين بس.");
+        if (res.status === "not_approved") return say("الحساب محتاج موافقة الإدارة عشان تشوف الفيديو.");
+        if (res.status === "soon") return say("الفيديو ده لسه هيتضاف قريبًا.");
+        if (res.status !== "ok" || !res.url) return say("الفيديو متاح للمشتركين بس، أو لسه هيتضاف قريبًا.");
+        /* نفس الحكاية: لينك مش رابط حقيقي = مفيش فيديو، بدل ما الإطار يفتح صفحة فاضية. */
+        if (!/^https?:\/\//i.test(String(res.url))) return say("الفيديو ده لسه هيتضاف قريبًا.");
+
+        const student = await studentReady;
+        if (reqId !== videoReq) return;
+        const frame = document.createElement("iframe");
+        frame.src = res.url;
+        frame.title = lesson.title;
+        frame.allow = "encrypted-media";
+        player.appendChild(frame);
+        addWatermark(player, student);
+        if (kind === "explain" && res.max > 0) {
+          $("#lessonTime").textContent = "مدة المحاضرة: " + lesson.time +
+            " | المشاهدات المتبقية: " + (res.max - res.used) + " من " + res.max;
+        }
+      });
+
+      $("#prevLesson").disabled = index === 0;
+      $("#nextLesson").disabled = index === month.lessons.length - 1 || !canLesson(P, courseId, month.id, index + 1);
+
+      lessonsView.style.display = "none";
+      watchView.style.display = "block";
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showMonth(index) {
+      monthIndex = index;
+      const month = grade.months[index];
+
+      $("#monthTitle").textContent = month.title;
+      $("#monthPrice").textContent = month.price || "—";
+
+      $("#coursePoster").replaceChildren(createCatalogCover(courseId, month, { eager: true, heading: "strong" }));
+
+      const subscribe = $("#subscribeBtn");
+      subscribe.hidden = P.admin;
+      subscribe.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" +
+        encodeURIComponent(`أهلاً مستر محمود، عايز أشترك في "${grade.title}" - ${month.title} (${grade.grade}).`);
+      subscribe.target = "_blank";
+      subscribe.rel = "noopener noreferrer";
+      studentReady.then((student) => {
+        if (!student || grade.months[monthIndex] !== month) return;
+        subscribe.hidden = P.admin || isSubscribed(courseId, month.id);
+        subscribe.href = "subscribe.html?" + new URLSearchParams({ id: courseId, month: month.id });
+        subscribe.removeAttribute("target");
+      });
+
+      // ملخص الدروس في كارت الكورس (أول 3 دروس)
+      const summary = $("#posterLessons");
+      summary.innerHTML = "";
+      month.lessons.slice(0, 3).forEach((lesson) => {
+        const li = document.createElement("li");
+        li.textContent = lesson.title;
+        summary.appendChild(li);
+      });
+      $("#showMoreLessons").style.display = month.lessons.length > 3 ? "inline" : "none";
+
+      const tabs = $("#monthTabs");
+      tabs.innerHTML = "";
+
+      grade.months.forEach((item, i) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "month-tab" + (i === index ? " active" : "");
+        button.textContent = item.title;
+        button.addEventListener("click", () => showMonth(i));
+        tabs.appendChild(button);
+      });
+
+      const list = $("#lessonList");
+      list.innerHTML = "";
+
+         month.lessons.forEach((lesson, i) => {
+        const unlocked = canLesson(P, courseId, month.id, i);
+        const quizUnlocked = canQuiz(P, courseId, month.id, i);
+
+        const item = document.createElement("article");
+        item.className = "lesson-item";
+
+        const header = document.createElement("button");
+        header.type = "button";
+        header.className = "lesson-header";
+
+        const title = document.createElement("span");
+        title.textContent = (unlocked ? "" : "🔒 ") + lesson.title;
+
+        const arrow = document.createElement("span");
+        arrow.className = "lesson-arrow";
+        arrow.textContent = "⌄";
+
+        header.append(title, arrow);
+
+        const content = document.createElement("div");
+        content.className = "lesson-content";
+        content.hidden = true;
+
+        if (!unlocked) {
+          const note = document.createElement("p");
+          note.className = "lock-note";
+          note.textContent = "المحاضرة دي هتفتح بعد ما تجيب " + MIN_PCT + "% على الأقل في كويز المحاضرة اللي قبلها.";
+          content.appendChild(note);
+        }
+
+        buildItemRows(content, i, false);
+
+        header.addEventListener("click", () => {
+          const isOpen = !content.hidden;
+          content.hidden = isOpen;
+          arrow.textContent = isOpen ? "⌄" : "⌃";
+          item.classList.toggle("expanded", !isOpen);
+        });
+
+        item.append(header, content);
+        list.appendChild(item);
+      });
+
+      showLessonCards();
+    }
+
+    $("#backToLessons").addEventListener("click", showLessonCards);
+
+    // أبدأ الكورس = يفتح أول محاضرة | عرض المزيد = ينزل لقايمة الدروس
+    $("#startCourse").addEventListener("click", () => openLesson(0));
+    $("#showMoreLessons").addEventListener("click", () => {
+      $("#lessonsSide").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    $("#prevLesson").addEventListener("click", () => {
+      if (lessonIndex > 0) openLesson(lessonIndex - 1);
+    });
+
+    $("#nextLesson").addEventListener("click", () => {
+      if (lessonIndex < grade.months[monthIndex].lessons.length - 1) {
+        openLesson(lessonIndex + 1);
+      }
+    });
+
+        window.addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
+    if (!grade) {
+      $("#lessonsView").innerHTML =
+        '<div class="empty-message">اللينك مش صحيح أو الكورس اتشال. <a href="index.html#courses">الرجوع للكورسات</a></div>';
+      $("#courseTitle").textContent = "الكورس غير موجود";
+    } else {
+      $("#courseTitle").textContent = grade.title;
+      $("#courseGrade").textContent = grade.grade;
+      if (!grade.months.length) {
+        $("#lessonsView").textContent = "لسه مفيش شهور متاحة للكورس ده.";
+        return;
+      }
+
+      const wantedMonth = grade.months.findIndex(
+        (month) => String(month.id) === params.get("month")
+      );
+
+      showMonth(wantedMonth >= 0 ? wantedMonth : 0);
+
+      /* لينك «كمّل من حيث وقفت» من اللوحة: ?lesson=N بيفتح نفس المحاضرة */
+      const lessonParam = params.get("lesson");
+      const wantedLesson = (lessonParam === null || lessonParam === "") ? -1 : Number(lessonParam);
+      const mLesson = (Number.isInteger(wantedLesson) && wantedLesson >= 0) ? grade.months[monthIndex] : null;
+      if (mLesson && mLesson.lessons[wantedLesson] && canLesson(P, courseId, mLesson.id, wantedLesson)) {
+        openLesson(wantedLesson);
+      }
+    }
+    /* ===== تصغير القايمة الجانبية + زراير الملفات ===== */
+(function () {
+  const layout = $("#watchLayout");
+
+  try {
+    if (localStorage.getItem("navCollapsed") === "1") layout.classList.add("nav-collapsed");
+  } catch (e) {}
+
+  $("#sideNavToggle").addEventListener("click", () => {
+    const collapsed = layout.classList.toggle("nav-collapsed");
+    try { localStorage.setItem("navCollapsed", collapsed ? "1" : "0"); } catch (e) {}
+  });
+
+  // لينك باقات الكورس بيرجع لنفس الكورس
+  $("#navMonths").href = "months.html?id=" + encodeURIComponent(courseId);
+
+  // ملف المحاضرة / ملف السبورة
+  $("#lectureFileBtn").addEventListener("click", () => openLessonFile(lessonIndex, "file"));
+  $("#boardFileBtn").addEventListener("click", () => openLessonFile(lessonIndex, "board"));
+})();
+})();
+  </script>
+
+<script src="nuqta-ui.js"></script>
+</body>
+</html>

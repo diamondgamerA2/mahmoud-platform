@@ -1,0 +1,52 @@
+/* effects.css: تأثيرات خفيفة. حركة بـ transform و opacity بس */
+@property --p { syntax: "<number>"; inherits: false; initial-value: 0; }
+.perf-ring, .ring { transition: --p 1.4s cubic-bezier(.2, .8, .2, 1); }
+
+body { animation: fx-page .5s ease both; }
+@keyframes fx-page { from { opacity: 0; } to { opacity: 1; } }
+
+/* ظهور العناصر */
+.fx-hidden { opacity: 0; transform: translateY(26px) scale(.98); }
+.fx-in { animation: fx-rise .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+@keyframes fx-rise { from { opacity: 0; transform: translateY(26px) scale(.98); } }
+
+/* شريط التقدم */
+#fxProgress {
+  position: fixed; top: 0; right: 0; left: 0; height: 3px; z-index: 9999;
+  transform-origin: right center; transform: scaleX(0);
+  background: linear-gradient(90deg, #c6a45c, #f8d878); pointer-events: none;
+}
+
+/* الهيدر */
+.site-header { transition: box-shadow .3s, background .3s; }
+.site-header.fx-scrolled { box-shadow: 0 10px 30px rgba(0, 0, 0, .35); background: rgba(23, 13, 38, .98); }
+
+/* لمعة الأزرار */
+.btn, .continue-btn, .open-month, .go, .poster-btn--main { position: relative; overflow: hidden; }
+.btn::after, .continue-btn::after, .open-month::after, .go::after, .poster-btn--main::after {
+  content: ""; position: absolute; top: 0; left: -130%; width: 55%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: skewX(-20deg); transition: left .7s ease; pointer-events: none;
+}
+.btn:hover::after, .continue-btn:hover::after, .open-month:hover::after, .go:hover::after, .poster-btn--main:hover::after { left: 150%; }
+.btn:active, .continue-btn:active, .open-month:active, .go:active, .poster-btn--main:active { transform: scale(.97); }
+
+/* لمعة اللوجو */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .fx-shimmer {
+    background: linear-gradient(100deg, #e4c46f 0%, #e4c46f 40%, #fff6d6 50%, #e4c46f 60%, #e4c46f 100%);
+    background-size: 250% 100%; -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent; animation: fx-shimmer 5s linear infinite;
+  }
+}
+@keyframes fx-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* عنصر عايم (اختياري): ضيف data-fx-float على أي عنصر */
+[data-fx-float] { animation: fx-float 6s ease-in-out infinite; }
+@keyframes fx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  body, .fx-in, .fx-shimmer, [data-fx-float] { animation: none !important; }
+  .fx-hidden { opacity: 1 !important; transform: none !important; }
+  #fxProgress { display: none; }
+}

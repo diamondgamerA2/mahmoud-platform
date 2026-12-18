@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%23211331"/><g fill="none" stroke="%23e4c46f" stroke-width="1.6"><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(30 16 16)"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(-30 16 16)"/></g><circle cx="16" cy="16" r="2.6" fill="%23f8d878"/></svg>'>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حسابي | مستر محمود طه</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-900: #170d26; --purple-800: #211331; --purple-700: #35204f;
+      --gold-300: #f8d878; --gold-400: #e4c46f; --gold-500: #c6a45c;
+      --cream: #fffaf0; --muted: #6f6575; --soft: #e5d9ee; --bad: #b3261e; --good: #1e7a46;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Cairo", Tahoma, sans-serif; background: #f4f1f7; color: var(--purple-800); }
+    :focus-visible { outline: 3px solid var(--gold-500); outline-offset: 2px; }
+    .topbar { background: var(--purple-800); border-bottom: 2px solid var(--gold-500); padding: 14px 6%;
+              display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .logo { color: var(--gold-400); font-weight: 800; font-size: 22px; text-decoration: none; }
+    .top-link { color: #f5eee2; text-decoration: none; font-weight: 700; font-size: 14px; padding: 7px 14px;
+                border: 1px solid rgba(198,164,92,.5); border-radius: 999px; transition: .25s; }
+    .top-link:hover { background: var(--gold-500); color: var(--purple-900); }
+    .hero { background: linear-gradient(135deg, var(--purple-900), var(--purple-700)); color: var(--cream);
+            padding: 30px 6%; border-bottom: 3px solid var(--gold-500); }
+    .hero h1 { margin: 0 0 4px; color: var(--gold-400); font-size: clamp(24px, 4vw, 32px); }
+    .hero p { margin: 0; color: var(--soft); }
+    .wrap { width: min(680px, 92%); margin: 26px auto 60px; display: grid; gap: 18px; }
+    .card { background: #fff; border: 1px solid #e8dcc5; border-radius: 20px; padding: 22px; box-shadow: 0 8px 24px rgba(33,19,49,.08); }
+    .card h2 { margin: 0 0 14px; font-size: 20px; color: var(--purple-700); }
+    label { display: block; font-weight: 700; font-size: 14px; margin: 12px 0 6px; }
+    input, select { width: 100%; padding: 12px 14px; font: inherit; color: var(--purple-800); background: #fff;
+                    border: 1.5px solid #dccfb3; border-radius: 12px; transition: .2s; }
+    input:focus, select:focus { border-color: var(--gold-500); outline: none; box-shadow: 0 0 0 3px rgba(198,164,92,.25); }
+    input[readonly] { background: #f4f1ea; color: var(--muted); }
+    input.invalid, select.invalid { border-color: var(--bad); }
+    .ltr { direction: ltr; text-align: right; }
+    .hint { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .err { font-size: 13px; color: var(--bad); margin-top: 4px; }
+    .input-wrap { position: relative; }
+    .input-wrap input { padding-left: 44px; }
+    .eye { position: absolute; top: 50%; left: 10px; transform: translateY(-50%); border: 0; background: none; cursor: pointer; font-size: 18px; padding: 4px; }
+    .btn { width: 100%; margin-top: 16px; padding: 13px; border: 1px solid var(--gold-400); border-radius: 12px;
+           background: linear-gradient(135deg, var(--gold-300), var(--gold-500)); color: var(--purple-800);
+           font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; box-shadow: 0 6px 16px rgba(198,164,92,.3);
+           transition: transform .25s, box-shadow .25s; }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(198,164,92,.45); }
+    .btn:disabled { opacity: .6; cursor: wait; }
+    .btn.ghost { background: #fff; border-color: var(--purple-700); color: var(--purple-700); box-shadow: none; }
+    .msg { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: 14px; display: none; }
+    .msg.show { display: block; }
+    .msg.ok { background: #e6f4ec; color: var(--good); }
+    .msg.no { background: #fbeaea; color: var(--bad); }
+    .demo { text-align: center; font-size: 12.5px; color: var(--muted); }
+    footer { background: var(--purple-900); color: var(--soft); text-align: center; padding: 20px; }
+    footer strong { color: var(--gold-400); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    .performance-card {
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: linear-gradient(145deg, #211633, #302044);
+  color: #fff;
+}
+
+.performance-card h2 {
+  color: #e5c46b;
+  margin-bottom: 8px;
+}
+
+.performance-desc {
+  color: #c9bfd5;
+  margin-bottom: 22px;
+}
+
+.performance-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(229, 196, 107, 0.2);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.stat-box span {
+  display: block;
+  color: #c9bfd5;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.stat-box strong {
+  color: #e5c46b;
+  font-size: 28px;
+}
+
+.course-progress-item {
+  margin-top: 18px;
+}
+
+.course-progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+  color: #eee7f5;
+}
+
+.course-progress-info strong {
+  color: #e5c46b;
+}
+
+.progress-track {
+  height: 9px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #b38a32, #f1d889);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+@media (max-width: 500px) {
+  .performance-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .course-progress-info {
+    font-size: 13px;
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html">مستر محمود طه</a>
+    <a class="top-link" href="dashboard.html">كورساتي</a>
+  </header>
+
+  <section class="hero">
+    <h1>حسابي</h1>
+    <p>عدّل بياناتك أو غيّر كلمة السر.</p>
+  </section>
+
+  <main class="wrap">
+    <form class="card" id="profileForm" novalidate>
+      <h2>بياناتي</h2>
+
+      <label for="pName">الاسم</label>
+      <input id="pName" type="text" autocomplete="name">
+      <div class="err" id="pNameErr"></div>
+
+      <label for="pPhone">رقم التليفون</label>
+      <input id="pPhone" type="tel" class="ltr" readonly>
+      <div class="hint">لتغيير رقمك كلّمنا على واتساب عشان نتأكد من هويتك.</div>
+
+      <label for="pParent">رقم ولي الأمر</label>
+      <input id="pParent" type="tel" inputmode="numeric" maxlength="11" class="ltr" placeholder="01XXXXXXXXX">
+      <div class="err" id="pParentErr"></div>
+
+      <label for="pGrade">الصف</label>
+      <select id="pGrade"></select>
+      <div class="err" id="pGradeErr"></div>
+            <label for="pGender">أنت</label>
+      <select id="pGender">
+        <option value="">اختار</option>
+        <option value="male">طالب (ولد)</option>
+        <option value="female">طالبة (بنت)</option>
+      </select>
+      <div class="err" id="pGenderErr"></div>
+            <label for="pTrack">نوع التعليم</label>
+      <select id="pTrack">
+        <option value="">اختار</option>
+        <option value="general">عام</option>
+        <option value="azhar">أزهر</option>
+      </select>
+      <div class="err" id="pTrackErr"></div>
+
+      <button class="btn" type="submit">حفظ التعديلات</button>
+      <div class="msg" id="profileMsg" role="status" aria-live="polite"></div>
+    </form>
+
+    <form class="card" id="passForm" novalidate>
+      <h2>تغيير كلمة السر</h2>
+
+      <label for="oldPass">كلمة السر الحالية</label>
+      <div class="input-wrap">
+        <input id="oldPass" type="password" autocomplete="current-password">
+        <button class="eye" type="button" data-eye="oldPass" aria-label="إظهار أو إخفاء">👁</button>
+      </div>
+      <div class="err" id="oldPassErr"></div>
+
+      <label for="newPass">كلمة السر الجديدة</label>
+      <div class="input-wrap">
+        <input id="newPass" type="password" autocomplete="new-password">
+        <button class="eye" type="button" data-eye="newPass" aria-label="إظهار أو إخفاء">👁</button>
+      </div>
+      <div class="hint">8 حروف أو أرقام على الأقل.</div>
+      <div class="err" id="newPassErr"></div>
+
+      <label for="newPass2">تأكيد كلمة السر الجديدة</label>
+      <input id="newPass2" type="password" autocomplete="new-password">
+      <div class="err" id="newPass2Err"></div>
+
+      <button class="btn" type="submit">تغيير كلمة السر</button>
+      <div class="msg" id="passMsg" role="status" aria-live="polite"></div>
+    </form>
+<section class="card performance-card">
+  <h2>أدائي الدراسي</h2>
+  <p class="performance-desc">
+    تابع تقدمك ومستوى إنجازك في الكورسات.
+  </p>
+
+  <div class="performance-stats">
+    <div class="stat-box">
+      <span>الكورسات المشترك فيها</span>
+      <strong id="totalCourses">0</strong>
+    </div>
+
+    <div class="stat-box">
+      <span>متوسط إنجاز الدروس</span>
+      <strong id="overallProgress">0%</strong>
+    </div>
+  </div>
+
+  <a href="dashboard.html" class="btn">عرض تفاصيل تقدمي الدراسي</a>
+</section>
+    <div class="card">
+      <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:0">تسجيل الخروج</button>
+    </div>
+    <p class="demo" id="demoNote"></p>
+  </main>
+
+  <footer>
+    <strong>مستر محمود طه</strong>
+    <p>جميع الحقوق محفوظة © 2026</p>
+  </footer>
+
+   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="catalog.js"></script>
+  <script src="student-demo.js"></script>
+  <script>
+(async function () {
+    const STUDENT = await loadStudent();
+    if (!STUDENT) return;
+// عرض إحصائيات الطالب
+const totalCourses = STUDENT.subscriptions.length;
+
+const overallProgress = totalCourses
+  ? Math.round(
+      STUDENT.subscriptions.reduce((sum, sub) => sum + sub.progress, 0) / totalCourses
+    )
+  : 0;
+
+document.getElementById("totalCourses").textContent = totalCourses;
+document.getElementById("overallProgress").textContent = overallProgress + "%";
+
+
+    async function updateProfile(data) {
+      const { error } = await sb.from("students")
+                    .update({ name: data.name, parent_phone: data.parentPhone, grade: data.grade, gender: data.gender, track: data.track })
+        .eq("id", STUDENT.id);
+      if (error) return { ok: false, message: "مقدرناش نحفظ، جرّب تاني." };
+      return { ok: true };
+    }
+
+    async function changePassword(oldPassword, newPassword) {
+      const check = await sb.auth.signInWithPassword({ email: phoneToEmail(STUDENT.phone), password: oldPassword });
+      if (check.error) return { ok: false, message: "كلمة السر الحالية غلط." };
+      const { error } = await sb.auth.updateUser({ password: newPassword });
+      if (error) return { ok: false, message: "مقدرناش نغيّر كلمة السر، جرّب تاني." };
+      return { ok: true };
+    }
+
+    async function logout() {
+      await sb.auth.signOut();
+      location.href = "login.html";
+    }
+
+    const $ = (s) => document.querySelector(s);
+    function digitsOnly(v) {
+      return v.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "");
+    }
+    const PHONE_OK = /^01[0125][0-9]{8}$/;
+    function setErr(id, text) {
+      const input = document.getElementById(id);
+      $("#" + id + "Err").textContent = text || "";
+      if (input) input.classList.toggle("invalid", !!text);
+    }
+    function showMsg(el, text, ok) {
+      el.textContent = text;
+      el.className = "msg show " + (ok ? "ok" : "no");
+    }
+
+    /* تعبئة البيانات */
+    Object.keys(GRADES).forEach((id) => {
+      const o = document.createElement("option");
+      o.value = id;
+      o.textContent = GRADES[id].grade;
+      $("#pGrade").append(o);
+    });
+    $("#pName").value = STUDENT.name || "";
+    $("#pPhone").value = STUDENT.phone || "";
+    $("#pParent").value = STUDENT.parentPhone || "";
+    if (STUDENT.grade && GRADES[STUDENT.grade]) $("#pGrade").value = STUDENT.grade;
+      const gRow = await sb.from("students").select("gender,track").eq("id", STUDENT.id).maybeSingle();
+    if (gRow.data && gRow.data.gender) $("#pGender").value = gRow.data.gender;
+    if (gRow.data && gRow.data.track) $("#pTrack").value = gRow.data.track;
+    if (DEMO_MODE) $("#demoNote").textContent = "نسخة تجريبية: التعديلات مش بتتحفظ.";
+
+    $("#pParent").addEventListener("input", (e) => { e.target.value = digitsOnly(e.target.value).slice(0, 11); });
+    document.querySelectorAll("[data-eye]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const i = document.getElementById(b.dataset.eye);
+        i.type = i.type === "password" ? "text" : "password";
+      });
+    });
+
+    /* حفظ البيانات */
+    $("#profileForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = $("#pName").value.trim();
+      const parent = digitsOnly($("#pParent").value);
+      const grade = $("#pGrade").value;
+            const gender = $("#pGender").value;
+                  const track = $("#pTrack").value;
+      let ok = true;
+            ["pName", "pParent", "pGrade", "pGender", "pTrack"].forEach((id) => setErr(id, ""));
+      if (name.length < 3) { setErr("pName", "اكتب اسمك (3 حروف على الأقل)."); ok = false; }
+      if (!PHONE_OK.test(parent)) { setErr("pParent", "اكتب رقم ولي الأمر صح (11 رقم بيبدأ بـ 01)."); ok = false; }
+      else if (parent === $("#pPhone").value) { setErr("pParent", "رقم ولي الأمر لازم يكون مختلف عن رقمك."); ok = false; }
+      if (!grade) { setErr("pGrade", "اختار الصف."); ok = false; }
+            if (!gender) { setErr("pGender", "اختار ولد ولا بنت."); ok = false; }
+                  if (!track) { setErr("pTrack", "اختار عام ولا أزهر."); ok = false; }
+      if (!ok) return;
+
+      const btn = e.submitter; btn.disabled = true;
+      try {
+                 const res = await updateProfile({ name, parentPhone: parent, grade, gender, track });
+        showMsg($("#profileMsg"), res.ok ? "اتحفظت التعديلات ✓" : (res.message || "مقدرناش نحفظ، جرّب تاني."), res.ok);
+      } catch (err) {
+        showMsg($("#profileMsg"), "حصلت مشكلة في الاتصال، جرّب تاني.", false);
+      }
+      btn.disabled = false;
+    });
+
+    /* تغيير كلمة السر */
+    $("#passForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const oldP = $("#oldPass").value;
+      const newP = $("#newPass").value;
+      const newP2 = $("#newPass2").value;
+      let ok = true;
+      ["oldPass", "newPass", "newPass2"].forEach((id) => setErr(id, ""));
+      if (!oldP) { setErr("oldPass", "اكتب كلمة السر الحالية."); ok = false; }
+      if (newP.length < 8) { setErr("newPass", "كلمة السر لازم 8 حروف أو أرقام على الأقل."); ok = false; }
+      else if (newP === oldP) { setErr("newPass", "كلمة السر الجديدة لازم تختلف عن القديمة."); ok = false; }
+      if (newP2 !== newP) { setErr("newPass2", "كلمتين السر مش متطابقين."); ok = false; }
+      if (!ok) return;
+
+      const btn = e.submitter; btn.disabled = true;
+      try {
+        const res = await changePassword(oldP, newP);
+        if (res.ok) { showMsg($("#passMsg"), "اتغيّرت كلمة السر ✓", true); e.target.reset(); }
+        else showMsg($("#passMsg"), res.message || "كلمة السر الحالية غلط.", false);
+      } catch (err) {
+        showMsg($("#passMsg"), "حصلت مشكلة في الاتصال، جرّب تاني.", false);
+      }
+      btn.disabled = false;
+    });
+
+    $("#logoutBtn").addEventListener("click", logout);
+  })();
+  </script>
+</body>
+</html>

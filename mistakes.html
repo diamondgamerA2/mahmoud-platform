@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%23211331"/><g fill="none" stroke="%23e4c46f" stroke-width="1.6"><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(30 16 16)"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(-30 16 16)"/></g><circle cx="16" cy="16" r="2.6" fill="%23f8d878"/></svg>'>
+  <title>أخطائي | مستر محمود طه</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; --background: #100819; --panel: #211331; --option: #2d1c41;
+      --gold: #f8d878; --text: #fffaf0; --muted: #d3c5de; --border: #594469;
+      --good: #99e3af; --bad: #ffb4af; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-height: 100vh; background: var(--background); color: var(--text);
+      font: 1rem/1.7 "Cairo", Tahoma, sans-serif; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 12px; padding: 14px 6%; background: var(--panel); border-bottom: 1px solid var(--border); }
+    .topbar a { text-decoration: none; }
+    .logo { color: var(--gold); font-size: 1.25rem; font-weight: 800; }
+    .back { color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 5px 14px; }
+    .hero { padding: 32px 6%; background: linear-gradient(120deg, #170d26, #35204f);
+      border-bottom: 1px solid #a78b55; }
+    .hero h1 { color: var(--gold); font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 4px; }
+    .hero p, .status, .meta { color: var(--muted); margin: 0; }
+    main { width: min(880px, 90%); margin: 28px auto 60px; }
+    .lesson { margin-block: 12px; border: 1px solid var(--border); border-radius: 16px;
+      background: var(--panel); }
+    summary { padding: 16px 20px; cursor: pointer; color: var(--gold); font-weight: 800; }
+    .meta { padding-inline: 20px; font-size: .9rem; }
+    .question { padding: 18px 20px; border-top: 1px solid var(--border); margin-top: 12px; }
+    .question h2 { margin: 0 0 12px; font-size: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .question img { display: block; max-width: 100%; max-height: 360px; object-fit: contain; margin-bottom: 12px; }
+    .options { display: grid; gap: 8px; }
+    .option { padding: 9px 13px; text-align: start; background: var(--option); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; font: inherit; cursor: pointer;
+      white-space: pre-wrap; overflow-wrap: anywhere; }
+    .option:not(:disabled):hover { border-color: var(--gold); }
+    .option.correct, .feedback.correct { color: var(--good); }
+    .option.incorrect, .feedback.incorrect { color: var(--bad); }
+    .option.correct { border-color: var(--good); }
+    .option.incorrect { border-color: var(--bad); }
+    .option:disabled { cursor: default; }
+    .feedback { margin: 8px 0 0; white-space: pre-wrap; }
+    .feedback:empty { margin: 0; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="dashboard.html">مستر محمود طه</a>
+    <a class="back" href="results.html">الرجوع للنتائج</a>
+  </header>
+  <section class="hero">
+    <h1>أخطائي</h1>
+    <p>راجع الأسئلة اللي غلطت فيها بعد اجتياز الكويز. الحل هنا للمراجعة ودرجتك بتفضل زي ما هي.</p>
+  </section>
+  <main>
+    <p class="status" id="status" role="status">بنحمّل أسئلتك…</p>
+    <div id="lessons"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script>
+    (async function () {
+      if (!await requireLogin()) return;
+
+      const status = document.getElementById("status");
+      const { data: mistakes, error } = await sb.rpc("list_quiz_mistakes");
+      if (error) {
+        status.textContent = "مقدرناش نحمّل الأسئلة دلوقتي. حدّث الصفحة وجرّب تاني.";
+        return;
+      }
+      if (!mistakes.length) {
+        status.textContent = "لسه مفيش أسئلة للمراجعة. أخطاء كل كويز هتظهر هنا بعد ما تجتازه.";
+        return;
+      }
+
+      function el(tag, cls, text) {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function questionCard(mistake) {
+        const card = el("article", "question");
+        card.append(el("h2", "", mistake.question));
+        if (mistake.image && /^https?:\/\//i.test(mistake.image)) {
+          const image = el("img");
+          image.alt = "صورة مرفقة بالسؤال";
+          image.loading = "lazy";
+          image.referrerPolicy = "no-referrer";
+          image.addEventListener("error", () => image.remove());
+          image.src = mistake.image;
+          card.append(image);
+        }
+
+        const options = el("div", "options");
+        const feedback = el("p", "feedback");
+        feedback.setAttribute("role", "status");
+        mistake.options.forEach((text, index) => {
+          const button = el("button", "option", text);
+          button.type = "button";
+          button.addEventListener("click", () => {
+            const correct = index === mistake.correct;
+            button.classList.add(correct ? "correct" : "incorrect");
+            feedback.className = "feedback " + (correct ? "correct" : "incorrect");
+            feedback.textContent = correct
+              ? "إجابة صحيحة ✓" + (mistake.explanation ? "\n" + mistake.explanation : "")
+              : "الإجابة دي غلط. جرّب اختيار تاني.";
+            if (correct) {
+              for (const option of options.children) option.disabled = true;
+              feedback.tabIndex = -1;
+              feedback.focus();
+            }
+          });
+          options.append(button);
+        });
+        card.append(options, feedback);
+        return card;
+      }
+
+      const groups = new Map();
+      for (const mistake of mistakes) {
+        const key = JSON.stringify([mistake.course_id, mistake.month_id, mistake.lesson_index]);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(mistake);
+      }
+
+      status.hidden = true;
+      const lessons = document.getElementById("lessons");
+      for (const group of groups.values()) {
+        const lesson = group[0];
+        const details = el("details", "lesson");
+        details.open = groups.size === 1;
+        details.append(
+          el("summary", "", lesson.lesson_title),
+          el("p", "meta", lesson.course_title + " · " + lesson.month_title),
+          ...group.map(questionCard)
+        );
+        lessons.append(details);
+      }
+    })();
+  </script>
+</body>
+</html>

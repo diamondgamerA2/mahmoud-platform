@@ -1,0 +1,665 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%23211331"/><g fill="none" stroke="%23e4c46f" stroke-width="1.6"><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(30 16 16)"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(-30 16 16)"/></g><circle cx="16" cy="16" r="2.6" fill="%23f8d878"/></svg>'>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="catalog-covers.css">
+  <title>كورساتي | مستر محمود طه</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-950: #100819;
+      --purple-900: #170d26;
+      --purple-800: #211331;
+      --purple-700: #35204f;
+      --gold-300: #f8d878;
+      --gold-400: #e4c46f;
+      --gold-500: #c6a45c;
+      --cream: #fffaf0;
+      --muted: #b9aec4;
+      --soft: #e5d9ee;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Cairo", Tahoma, sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(101, 69, 130, .22), transparent 32%),
+        radial-gradient(ellipse at 88% 42%, rgba(198, 164, 92, .08), transparent 28%),
+        var(--purple-950);
+      min-height: 100vh;
+    }
+    a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--gold-300); outline-offset: 3px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(33, 19, 49, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(198, 164, 92, .48);
+      padding: 13px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      color: var(--gold-400);
+      font-weight: 800;
+      font-size: 22px;
+      text-decoration: none;
+      letter-spacing: .2px;
+    }
+    .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .top-link {
+      color: #f5eee2;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 7px 14px;
+      border: 1px solid rgba(198,164,92,.42);
+      border-radius: 999px;
+      transition: .25s;
+    }
+    .top-link:hover {
+      background: var(--gold-500);
+      color: var(--purple-950);
+      border-color: var(--gold-500);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(118deg, #170d26 0%, #35204f 62%, #49345d 100%);
+      color: var(--cream);
+      padding: 44px 6% 40px;
+      border-bottom: 1px solid rgba(228,196,111,.65);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(228,196,111,.2);
+      border-radius: 50%;
+      left: 7%;
+      top: -125px;
+      box-shadow: 0 0 0 22px rgba(228,196,111,.035), 0 0 0 48px rgba(228,196,111,.025);
+      pointer-events: none;
+    }
+    .hero h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 7px;
+      font-size: clamp(25px, 4vw, 36px);
+      color: var(--gold-300);
+      line-height: 1.5;
+    }
+    .hero p { position: relative; z-index: 1; margin: 0; color: #e5d9ee; font-size: 15px; }
+    .demo-badge {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      margin-top: 15px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(228,196,111,.12);
+      border: 1px solid rgba(228,196,111,.65);
+      color: var(--gold-300);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .container { width: min(1200px, 90%); margin: 34px auto 64px; }
+    .section-title {
+      font-size: 24px;
+      margin: 0 0 19px;
+      color: var(--gold-300);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .continue-box {
+  background: linear-gradient(120deg, #35204f, #211331);
+  border: 1px solid rgba(228, 196, 111, .55);
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 38px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .18);
+}
+
+.continue-info h3 {
+  color: var(--gold-300);
+  margin: 0 0 7px;
+  font-size: 19px;
+}
+
+.continue-info p {
+  color: #e5d9ee;
+  margin: 0;
+  font-size: 13px;
+}
+
+.continue-btn {
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+  color: var(--purple-950);
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 11px;
+  font-weight: 800;
+  transition: .25s;
+}
+
+.continue-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* حالة الطالب: طلب مستني المراجعة / مرفوض / لسه مش مشترك */
+.state-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: linear-gradient(145deg, #2a1a3b, #211331);
+  border: 1px solid rgba(228, 196, 111, .55);
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 38px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .18);
+}
+.state-card .state-ico {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 19px;
+  background: rgba(228, 196, 111, .14);
+  border: 1px solid rgba(228, 196, 111, .5);
+}
+.state-card h3 { margin: 0 0 7px; color: var(--gold-300); font-size: 19px; }
+.state-card p { margin: 0; color: #e5d9ee; font-size: 14px; line-height: 1.9; }
+.state-card .state-meta { display: block; margin-top: 9px; color: #b9aec4; font-size: 12.5px; }
+.state-card .state-reason {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(255, 250, 240, .06);
+  border-inline-start: 3px solid var(--gold-400);
+  color: #f3e8d8;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.state-card .state-actions { margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap; }
+.state-card .btn-main.small { padding: 9px 18px; font-size: 13.5px; }
+.state-card.rejected { border-color: rgba(201, 106, 92, .65); }
+.state-card.rejected h3 { color: #f0a99e; }
+.state-card.rejected .state-ico {
+  background: rgba(201, 106, 92, .16);
+  border-color: rgba(201, 106, 92, .55);
+  color: #f0a99e;
+}
+.state-card.rejected .state-reason { border-inline-start-color: #c96a5c; }
+
+/* سطر صغير لما يكون عند الطالب اشتراك فعّال وطلب تاني مستني */
+.pending-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: rgba(228, 196, 111, .1);
+  border: 1px dashed rgba(228, 196, 111, .5);
+  border-radius: 14px;
+  padding: 11px 16px;
+  margin-bottom: 22px;
+  color: #e5d9ee;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.pending-note a { color: var(--gold-300); font-weight: 800; }
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 25px;
+      border-radius: 5px;
+      background: linear-gradient(var(--gold-300), var(--gold-500));
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-bottom: 38px;
+    }
+    .stat {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(53,32,79,.96), rgba(33,19,49,.98));
+      border: 1px solid rgba(198,164,92,.34);
+      border-radius: 17px;
+      padding: 17px 19px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.17);
+    }
+    .stat::after {
+      content: "";
+      position: absolute;
+      width: 65px;
+      height: 65px;
+      border: 1px solid rgba(228,196,111,.14);
+      border-radius: 50%;
+      left: -22px;
+      bottom: -35px;
+    }
+    .stat b { display: block; font-size: 29px; color: var(--gold-300); line-height: 1.5; }
+    .stat span { color: #d0c4d9; font-size: 13px; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+    .card {
+      background: var(--cream);
+      color: var(--purple-800);
+      border: 1px solid rgba(228,196,111,.55);
+      border-radius: 19px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0,0,0,.2);
+      transition: transform .28s, box-shadow .28s, border-color .28s;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-300);
+      box-shadow: 0 17px 34px rgba(0,0,0,.3);
+    }
+    .body { padding: 19px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .card-course { color: var(--purple-700); font-size: 16px; font-weight: 800; }
+    .progress { height: 8px; background: #e8e1d3; border-radius: 99px; overflow: hidden; margin-top: 5px; }
+    .progress > i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-500), var(--gold-300)); border-radius: 99px; }
+    .progress-label { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; color: #62536b; }
+    .go {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 11px 16px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+      color: var(--purple-950);
+      box-shadow: 0 4px 12px rgba(198,164,92,.27);
+      transition: .25s;
+    }
+    .go:hover {
+      background: linear-gradient(135deg, var(--purple-700), var(--purple-800));
+      color: var(--gold-300);
+      transform: translateY(-2px);
+    }
+
+    .empty {
+      text-align: center;
+      background: linear-gradient(145deg, #2a1a3b, #211331);
+      border: 1px dashed rgba(228,196,111,.65);
+      border-radius: 20px;
+      padding: 42px 20px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.16);
+    }
+    .empty h3 { margin: 0 0 8px; color: var(--gold-300); }
+    .empty p { margin: 0 0 18px; color: #d0c4d9; }
+    .btn-main {
+      display: inline-block;
+      padding: 11px 23px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+      color: var(--purple-950);
+      transition: .25s;
+    }
+    .btn-main:hover { background: var(--cream); transform: translateY(-2px); }
+
+    footer {
+      background: #0d0614;
+      border-top: 1px solid rgba(198,164,92,.35);
+      color: #c9bdd2;
+      text-align: center;
+      padding: 23px 15px;
+    }
+    footer strong { color: var(--gold-300); }
+    footer p { margin: 6px 0 0; font-size: 13px; }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 12px 5%; }
+      .logo { font-size: 19px; }
+      .top-actions { gap: 7px; }
+      .top-link { font-size: 12px; padding: 6px 10px; }
+      .hero { padding: 34px 5% 31px; }
+      .container { width: 90%; margin-top: 26px; }
+      .section-title { font-size: 21px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .stat { padding: 13px; }
+      .stat b { font-size: 25px; }
+      .stat span { font-size: 12px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html">مستر محمود طه</a>
+    <div class="top-actions">
+  <a class="top-link" href="index.html#courses">تصفح الكورسات</a>
+  <a class="top-link" href="account.html">حسابي</a>
+  <a class="top-link" href="results.html">نتائجك</a>
+  <a class="top-link" href="login.html" id="logoutLink">تسجيل الخروج</a>
+</div>
+  </header>
+
+  <section class="hero">
+    <h1 id="hello">أهلاً بيك 👋</h1>
+    <p>كمّل من حيث وقفت، وخلّي كل يوم خطوة نحو التفوق.</p>
+    <span class="demo-badge" id="demoBadge"></span>
+  </section>
+
+  <main class="container">
+    <div id="continueSection"></div>
+    <div id="statusCard"></div>
+    <div class="stats" id="stats"></div>
+        <div id="perfCard"></div>
+    <h2 class="section-title">كورساتي</h2>
+    <div id="myCourses"></div>
+  </main>
+
+  <footer>
+    <strong>مستر محمود طه</strong>
+    <p>جميع الحقوق محفوظة © 2026</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <!-- الكتالوج من سوبابيز زي باقي الموقع (index / months / course / البانل) -->
+  <script src="catalog.js"></script>
+  <script src="student-demo.js"></script>
+  <script src="progress.js"></script>
+  <script src="performance.js"></script>
+  <script>
+    (async function () {
+    await CATALOG_READY;
+    const STUDENT = await loadStudent();
+    if (!STUDENT) { location.replace("login.html"); return; }
+    const MY_SUBSCRIPTIONS = STUDENT.subscriptions;
+    window.addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
+
+    document.getElementById("logoutLink").addEventListener("click", async (e) => {
+      e.preventDefault();
+      await sb.auth.signOut();
+      location.href = "login.html";
+    });
+
+    const $ = (s) => document.querySelector(s);
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    $("#hello").textContent = "أهلاً بيك يا " + STUDENT.name + " 👋";
+    if (DEMO_MODE) $("#demoBadge").textContent = "نسخة تجريبية: البيانات دي للشكل فقط";
+
+    // لو الكتالوج مجاش من سوبابيز (نت أو صلاحيات) منعرضش "لسه مش مشترك" بالغلط
+    if (!Object.keys(GRADES).length) {
+      const box = el("div", "empty");
+      box.append(
+        el("h3", "", "مش قادرين نحمّل كورساتك دلوقتي"),
+        el("p", "", "حدّث الصفحة وجرّب تاني.")
+      );
+      $("#myCourses").append(box);
+      return;
+    }
+
+    // نجمع الاشتراكات اللي ليها كورس حقيقي في الكتالوج (catalog.js)
+    const items = MY_SUBSCRIPTIONS.map((sub) => {
+      const grade = GRADES[sub.id];
+      const month = grade && grade.months.find((m) => String(m.id) === String(sub.month));
+      return grade && month ? { sub, grade, month } : null;
+    }).filter(Boolean);
+
+    /* ===== حالة الطالب: اشتراك فعّال / طلب مستني / مرفوض / ولا حاجة ===== */
+    const MONTH_NAMES = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    function dateText(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      return d.getDate() + " " + MONTH_NAMES[d.getMonth()] + " " + d.getFullYear();
+    }
+    function latestOf(list) {
+      return (list || []).slice().sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")))[0] || null;
+    }
+    function catalogMonth(gradeId, monthId) {
+      const g = GRADES[gradeId];
+      return g ? g.months.find((x) => String(x.id) === String(monthId)) : null;
+    }
+
+    function nextStep(results, progress) {
+      const findItem = (id, month, index) => items.find(({ sub, month: entry }) =>
+        sub.id === id && String(entry.id) === String(month) && entry.lessons[index]);
+      const lastView = STUDENT.lastView;
+      const viewed = lastView && findItem(lastView.id, lastView.month, lastView.lesson);
+      let activity = viewed ? { item: viewed, index: lastView.lesson, at: lastView.at } : null;
+
+      // Results arrive oldest first, so the first eligible match from the end is the most recent.
+      for (let i = results.length - 1; i >= 0; i--) {
+        const attempt = results[i];
+        if (activity && Date.parse(attempt.created_at) < Date.parse(activity.at)) break;
+        if (attempt.type !== "homework" && attempt.type !== "quiz") continue;
+        const item = findItem(attempt.grade_id, attempt.month, attempt.lesson_index);
+        if (item) {
+          activity = { item, index: attempt.lesson_index, at: attempt.created_at };
+          break;
+        }
+      }
+
+      if (activity && !canLesson(progress, activity.item.sub.id, activity.item.month.id, activity.index)) {
+        activity = null;
+      }
+      const { sub, grade, month } = activity?.item || items.find((item) => item.month.lessons[0]) || items[0];
+      let index = activity?.index ?? 0;
+
+      const courseParams = new URLSearchParams({ id: sub.id, month: month.id });
+      let label = "افتح محاضرات الشهر";
+      let href = "course.html?" + courseParams;
+
+      if (month.lessons[index]) {
+        courseParams.set("lesson", index);
+        href = "course.html?" + courseParams;
+        label = activity ? "كمّل الشرح" : "ابدأ المحاضرة";
+
+        const quizKey = [sub.id, month.id, index, "quiz"].join("|");
+        if (progress.passedQuizzes.has(quizKey)) {
+          if (month.lessons[index + 1] && canLesson(progress, sub.id, month.id, index + 1)) {
+            index++;
+            courseParams.set("lesson", index);
+            href = "course.html?" + courseParams;
+            label = "افتح المحاضرة اللي بعدها";
+          } else {
+            href = "results.html";
+            label = "شوف نتائجك";
+          }
+        } else if (activity && QAVAIL && !isIntroLesson(month.lessons[index])) {
+          const homeworkKey = [sub.id, month.id, index, "homework"].join("|");
+          if (hasQuestions(sub.id, month.id, index, "homework") &&
+              !passed(progress, sub.id, month.id, index, "homework") && !(quizKey in progress.best)) {
+            courseParams.set("type", "homework");
+            href = "quiz.html?" + courseParams;
+            label = homeworkKey in progress.best ? "أعد حل الواجب" : "حل الواجب";
+          } else if (hasQuestions(sub.id, month.id, index, "quiz") && canQuiz(progress, sub.id, month.id, index)) {
+            courseParams.set("type", "quiz");
+            href = "quiz.html?" + courseParams;
+            label = quizKey in progress.best ? "أعد الكويز" : "ابدأ الكويز";
+          }
+        }
+      }
+      return { label, href, lesson: month.lessons[index], grade, month };
+    }
+
+    function renderNextStep(results, progress) {
+      const { label, href, lesson, grade, month } = nextStep(results, progress);
+      const box = el("section", "continue-box");
+      const info = el("div", "continue-info");
+      info.append(
+        el("h3", "", "الخطوة الجاية"),
+        el("p", "", (lesson ? lesson.title + " — " : "") + grade.title + " / " + month.title)
+      );
+      const link = el("a", "continue-btn", label + " ←");
+      link.href = href;
+      box.append(info, link);
+      $("#continueSection").append(box);
+    }
+
+    /* حالة واحدة واضحة بدل «لسه مش مشترك» في كل الحالات */
+    function renderState() {
+      const box = $("#statusCard");
+      box.innerHTML = "";
+      const pend = latestOf(STUDENT.pending);
+      const rej = latestOf(STUDENT.rejected);
+      const card = el("section", "state-card");
+      const ico = el("div", "state-ico");
+      const body = el("div", "state-body");
+      const acts = el("div", "state-actions");
+      const g = pend ? GRADES[pend.id] : (rej ? GRADES[rej.id] : null);
+      const m = pend ? catalogMonth(pend.id, pend.month) : (rej ? catalogMonth(rej.id, rej.month) : null);
+      const what = (g ? g.title : "") + (m ? " — " + m.title : "");
+
+      if (pend) {
+        card.classList.add("pending");
+        ico.textContent = "⏳";
+        body.append(el("h3", "", "طلبك وصل ومستني مراجعة"));
+        body.append(el("p", "", (what ? "طلب اشتراكك في " + what : "طلب اشتراكك") + " وصل ومستني مراجعة الأدمن. أول ما يتفعّل هيفتح لك الكورس تلقائي."));
+        if (dateText(pend.at)) body.append(el("span", "state-meta", "تاريخ الطلب: " + dateText(pend.at)));
+        const a = el("a", "btn-main small", "شوف تفاصيل الطلب");
+        a.href = "subscribe.html?id=" + encodeURIComponent(pend.id) + "&month=" + encodeURIComponent(pend.month);
+        acts.append(a);
+        body.append(acts);
+      } else if (rej) {
+        card.classList.add("rejected");
+        ico.textContent = "!";
+        body.append(el("h3", "", "طلبك اترفض"));
+        body.append(el("p", "", (what ? "طلب اشتراكك في " + what : "طلب اشتراكك") + " اترفض."));
+        body.append(el("div", "state-reason", "السبب: " + (rej.reason || "مفيش سبب مسجل — كلّم الدعم على واتساب.")));
+        if (dateText(rej.at)) body.append(el("span", "state-meta", "تاريخ الطلب: " + dateText(rej.at)));
+        const a = el("a", "btn-main small", "ابعت الطلب تاني");
+        a.href = "subscribe.html?id=" + encodeURIComponent(rej.id) + "&month=" + encodeURIComponent(rej.month);
+        acts.append(a);
+        body.append(acts);
+      } else {
+        ico.textContent = "📚";
+        body.append(el("h3", "", "لسه مش مشترك في أي شهر"));
+        body.append(el("p", "", "اختار الصف والشهر المناسب وابدأ رحلتك."));
+        const a = el("a", "btn-main small", "تصفح الكورسات");
+        a.href = "index.html#courses";
+        acts.append(a);
+        body.append(acts);
+      }
+
+      card.append(ico, body);
+      box.append(card);
+    }
+
+    if (items.length) {
+      /* الإحصائيات + مستوى الأداء (للمشترك بس) */
+      const results = await loadResults(STUDENT.id);
+      renderPerfMini($("#perfCard"), computePerformance(results, STUDENT.subscriptions));
+      renderNextStep(results, await loadProgress(results));
+      const totalLessons = items.reduce((n, it) => n + it.month.lessons.length, 0);
+      const averageProgress = Math.round(
+        items.reduce((sum, it) => sum + (Number(it.sub.progress) || 0), 0) / items.length
+      );
+      [
+        [items.length, "شهر مشترك فيه"],
+        [totalLessons, "محاضرة متاحة"],
+        [averageProgress + "%", "متوسط التقدم"]
+      ].forEach(([value, label]) => {
+        const box = el("div", "stat");
+        box.append(el("b", "", String(value)), el("span", "", label));
+        $("#stats").append(box);
+      });
+      /* عندك اشتراك فعّال وطلب تاني مستني — مابنخبّيهوش */
+      const pend = latestOf(STUDENT.pending);
+      if (pend) {
+        const note = el("div", "pending-note");
+        note.append(el("span", "", "عندك طلب اشتراك كمان مستني مراجعة."));
+        const a = el("a", "", "شوف الطلب");
+        a.href = "subscribe.html?id=" + encodeURIComponent(pend.id) + "&month=" + encodeURIComponent(pend.month);
+        note.append(a);
+        $("#statusCard").append(note);
+      }
+    } else {
+      renderState();
+    }
+    // الكروت
+    const wrap = $("#myCourses");
+    if (items.length === 0) {
+      /* مفيش اشتراك فعّال: الحالة اللي فوق هي اللي بتقول كل حاجة،
+         فمابنكرّرش «لسه مش مشترك» تاني تحت. */
+      const title = document.querySelector(".section-title");
+      if (title) title.style.display = "none";
+    } else {
+      const cards = el("div", "cards");
+      items.forEach(({ sub, grade, month }) => {
+        const card = el("article", "card");
+
+        const body = el("div", "body");
+        const progress = Math.max(0, Math.min(100, Number(sub.progress) || 0));
+        const totalLessons = month.lessons.filter(Boolean).length;
+        const completedLessons = Math.round(totalLessons * progress / 100);
+        const bar = el("div", "progress");
+        bar.setAttribute("role", "progressbar");
+        bar.setAttribute("aria-label", "التقدم في " + month.title);
+        bar.setAttribute("aria-valuenow", progress);
+        const fill = document.createElement("i");
+        fill.style.width = progress + "%";
+        bar.append(fill);
+        const progressLabel = el("div", "progress-label");
+        progressLabel.append(el("span", "", "نشاط في " + completedLessons + " من " + totalLessons + " محاضرة"),
+          el("strong", "", progress + "%"));
+
+        const go = el("a", "go");
+        go.href = "course.html?id=" + encodeURIComponent(sub.id) + "&month=" + encodeURIComponent(month.id);
+        go.append(
+          el("span", "", "افتح المحاضرات"),
+          el("span", "", "←")
+        );
+
+        body.append(el("div", "card-course", grade.title), progressLabel, bar, go);
+        card.append(createCatalogCover(sub.id, month), body);
+        cards.append(card);
+      });
+      wrap.append(cards);
+    }
+    })();
+
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,54 @@
+/* pick-cards.css: كروت الكورسات الجديدة (تتحمّل بعد pick.css) */
+.pick-head { margin: 0 auto 36px; text-align: center; }
+.pick-tabs { justify-content: center; }
+
+.cc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 390px));
+  justify-content: center;
+  gap: 26px;
+  margin-inline: auto;
+}
+.cc-empty { grid-column: 1 / -1; text-align: center; color: #b9aac8; }
+
+.cc {
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 18px; text-decoration: none; color: #fffaf0;
+  background: #1b1226;
+  border: 1px solid #4b3859;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .24);
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1), border-color .3s, box-shadow .3s;
+  animation: ccIn .55s cubic-bezier(.2, .7, .2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+.cc:hover, .cc:focus-visible { transform: translateY(-4px); border-color: #e4c46f; box-shadow: 0 16px 32px rgba(0, 0, 0, .36); }
+.cc:focus-visible { outline: 3px solid #e4c46f; outline-offset: 3px; }
+@keyframes ccIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+.cc .catalog-cover img { transition: transform .5s ease; }
+.cc:hover .catalog-cover img { transform: scale(1.025); }
+.cc-body { display: flex; flex-direction: column; gap: 12px; padding: 15px 18px 17px; flex: 1; }
+.cc-meta { color: #ded1e6; font-size: 15px; font-weight: 700; line-height: 1.6; }
+.cc-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(228, 196, 111, .22);
+}
+.cc-action { margin-inline-start: auto; font-size: 14px; font-weight: 800; color: #f8d878; }
+.cc-price {
+  padding: 4px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; color: #f8d878;
+  background: rgba(228, 196, 111, .10); border: 1px solid rgba(228, 196, 111, .35);
+}
+
+html[data-theme="light"] .cc { color: #2a1939; background: #fffdfa; border-color: #e5d7eb; box-shadow: 0 10px 24px #371c4d16; }
+html[data-theme="light"] .cc-meta, html[data-theme="light"] .cc-empty { color: #66546d; }
+html[data-theme="light"] .cc-action, html[data-theme="light"] .cc-price { color: #6b4816; }
+html[data-theme="light"] .cc-foot { border-color: #e9ddea; }
+
+@media (max-width: 640px) {
+  .pick-head { margin-bottom: 26px; }
+  .cc-grid { gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc { animation: none; transition: none; }
+  .cc .catalog-cover img { transition: none; }
+}

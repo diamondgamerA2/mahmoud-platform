@@ -1,0 +1,2338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%23211331"/><g fill="none" stroke="%23e4c46f" stroke-width="1.6"><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(30 16 16)"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(-30 16 16)"/></g><circle cx="16" cy="16" r="2.6" fill="%23f8d878"/></svg>'>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="catalog-covers.css">
+  <title>لوحة التحكم | مستر محمود طه</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-900: #170d26; --purple-800: #211331; --purple-700: #35204f;
+      --gold-300: #f8d878; --gold-400: #e4c46f; --gold-500: #c6a45c;
+      --cream: #fffaf0; --muted: #6f6575; --soft: #e5d9ee; --bad: #b3261e; --good: #1e7a46;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Cairo", Tahoma, sans-serif; background: #f4f1f7; color: var(--purple-800); }
+    :focus-visible { outline: 3px solid var(--gold-500); outline-offset: 2px; }
+    .topbar { background: var(--purple-800); border-bottom: 2px solid var(--gold-500); padding: 14px 6%;
+              display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .logo { color: var(--gold-400); font-weight: 800; font-size: 22px; text-decoration: none; }
+    .tag { color: var(--cream); font-weight: 700; font-size: 14px; }
+    .top-right { display: flex; align-items: center; gap: 12px; }
+    .pending-badge { display: none; align-items: center; gap: 6px; background: var(--bad); color: #fff;
+                     border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 800; text-decoration: none; }
+    .pending-badge.show { display: inline-flex; }
+    .pending-badge:hover { filter: brightness(1.12); }
+    .hero { background: linear-gradient(135deg, var(--purple-900), var(--purple-700)); color: var(--cream);
+            padding: 28px 6%; border-bottom: 3px solid var(--gold-500); }
+    .hero h1 { margin: 0 0 4px; color: var(--gold-400); font-size: clamp(22px, 4vw, 30px); }
+    .hero p { margin: 0; color: var(--soft); }
+    .admin-nav { position: sticky; top: 0; z-index: 10; background: var(--purple-800); border-bottom: 1px solid #705680; }
+    .admin-nav div { width: min(1200px, 94%); margin: auto; display: flex; gap: 6px; overflow-x: auto; padding: 9px 2px; }
+    .admin-nav a { flex: none; padding: 5px 12px; border-radius: 8px; color: #f9edf9; text-decoration: none; font-size: 14px; }
+    .admin-nav a:hover, .admin-nav a:focus-visible { background: #49345c; color: var(--gold-300); }
+    .panel[id], .sub-h[id] { scroll-margin-top: 76px; }
+    .wrap { width: min(1200px, 94%); margin: 24px auto 60px; display: grid; gap: 20px; }
+    .warn { padding: 12px 16px; border-radius: 12px; background: #fbf1d6; border: 1px solid var(--gold-500);
+            color: #7a5b12; font-weight: 700; font-size: 14px; line-height: 1.8; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .stat { background: #fff; border: 1px solid #e8dcc5; border-radius: 16px; padding: 14px 18px; box-shadow: 0 6px 18px rgba(33,19,49,.07); }
+    .stat b { display: block; font-size: 28px; color: var(--purple-700); }
+    .stat span { color: var(--muted); font-size: 14px; }
+    .panel { background: #fff; border: 1px solid #e8dcc5; border-radius: 20px; padding: 20px; box-shadow: 0 8px 24px rgba(33,19,49,.08); }
+    .panel h2 { margin: 0 0 14px; font-size: 20px; color: var(--purple-700); }
+    .empty { color: var(--muted); margin: 0; }
+    .filter-count { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+    .month-cover-editor { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; align-items: start; margin-top: 16px; }
+    .month-cover-editor label { display: block; font-weight: 800; margin-bottom: 6px; }
+    .month-cover-editor input { display: block; width: 100%; margin-bottom: 12px; }
+    .month-cover-preview { max-width: 390px; }
+    .month-cover-preview .catalog-cover { border-radius: 14px; }
+    .ready-table { min-width: 510px; }
+    .ready-state { font-weight: 800; white-space: nowrap; }
+    .ready-state.good { color: var(--good); }
+    .ready-state.missing { color: var(--bad); }
+    .ready-state.skipped { color: var(--muted); }
+    .ready-edit { color: var(--purple-700); font-weight: 700; }
+    .req { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+           padding: 12px 14px; border: 1px solid #e8e1d3; border-radius: 12px; background: #fbf8f0; margin-bottom: 8px; }
+    .req-info strong { display: block; }
+    .req-info span { color: var(--muted); font-size: 14px; }
+    .req-info { flex: 1; min-width: 200px; }
+    .req-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; font-size: 13px; color: var(--muted); }
+    .req-meta b { color: var(--purple-700); }
+    .req-ref { direction: ltr; unicode-bidi: plaintext; display: inline-block; }
+    .receipt-holder { flex-shrink: 0; }
+    .receipt-thumb { width: 66px; height: 66px; object-fit: cover; border-radius: 10px; border: 1px solid #e8dcc5;
+                     background: #fff; display: block; cursor: zoom-in; }
+    .receipt-thumb.loading { opacity: .4; }
+    .receipt-none { width: 66px; height: 66px; border-radius: 10px; border: 1px dashed #dccfb3; display: grid;
+                    place-items: center; font-size: 10.5px; line-height: 1.5; color: var(--muted); text-align: center;
+                    padding: 4px; background: #fff; }
+    .req-actions { display: flex; gap: 8px; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    input[type="search"], select { padding: 10px 14px; font: inherit; border: 1.5px solid #dccfb3; border-radius: 12px; background: #fff; color: var(--purple-800); }
+    input[type="search"] { flex: 1; min-width: 200px; }
+    input:focus, select:focus { border-color: var(--gold-500); outline: none; box-shadow: 0 0 0 3px rgba(198,164,92,.25); }
+    .btn { padding: 10px 18px; border: 1px solid var(--gold-400); border-radius: 12px; font: inherit; font-weight: 800; cursor: pointer;
+           background: linear-gradient(135deg, var(--gold-300), var(--gold-500)); color: var(--purple-800);
+           box-shadow: 0 4px 12px rgba(198,164,92,.3); transition: transform .25s, box-shadow .25s; text-decoration: none; display: inline-block; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(198,164,92,.45); }
+    .btn.ghost { background: #fff; border-color: var(--purple-700); color: var(--purple-700); box-shadow: none; }
+    .btn.small { padding: 6px 14px; font-size: 13.5px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td { text-align: right; padding: 12px 10px; border-bottom: 1px solid #eee5d3; font-size: 14.5px; vertical-align: middle; }
+    th { color: var(--purple-700); background: #fbf8f0; font-weight: 800; }
+    td.num { direction: ltr; unicode-bidi: plaintext; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { background: #eee5f5; color: var(--purple-700); border: 1px solid var(--gold-500); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 700; }
+    .none { color: var(--muted); font-size: 13px; }
+        .btn.danger { background: #fff; border-color: var(--bad); color: var(--bad); box-shadow: none; }
+    .btn.danger:hover { background: var(--bad); color: #fff; }
+    .chip-x { margin-inline-start: 4px; border: 0; background: none; color: var(--bad); font: inherit; font-weight: 800; cursor: pointer; padding: 0 2px; }
+    .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+    dialog { border: 2px solid var(--gold-500); border-radius: 18px; padding: 22px; width: min(420px, 92%); color: var(--purple-800); }
+    dialog::backdrop { background: rgba(10, 5, 18, .6); }
+    dialog h3 { margin: 0 0 12px; color: var(--purple-700); }
+    dialog label { display: block; font-weight: 700; font-size: 14px; margin: 10px 0 6px; }
+    dialog select { width: 100%; }
+    .dlg-actions { display: flex; gap: 8px; margin-top: 16px; justify-content: flex-end; }
+        #resDialog { width: min(680px, 94%); max-height: 85vh; overflow: auto; }
+    #resDialog table { min-width: 0; }
+        .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+        .vform { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    input[type="url"] { padding: 10px 14px; font: inherit; border: 1.5px solid #dccfb3; border-radius: 12px; background: #fff; color: var(--purple-800); }
+    input[type="url"]:focus { border-color: var(--gold-500); outline: none; box-shadow: 0 0 0 3px rgba(198,164,92,.25); }
+        input[type="number"] { padding: 10px 14px; font: inherit; border: 1.5px solid #dccfb3; border-radius: 12px; background: #fff; color: var(--purple-800); }
+            input[type="text"], textarea { padding: 10px 14px; font: inherit; border: 1.5px solid #dccfb3; border-radius: 12px; background: #fff; color: var(--purple-800); }
+    input[type="text"]:focus, textarea:focus { border-color: var(--gold-500); outline: none; box-shadow: 0 0 0 3px rgba(198,164,92,.25); }
+    input[type="file"] { font: inherit; padding: 8px; border: 1.5px dashed #dccfb3; border-radius: 12px; background: #fff; }
+    textarea { width: 100%; margin: 10px 0; resize: vertical; }
+    .sub-h { margin: 24px 0 10px; color: var(--purple-700); font-size: 17px; }
+    .rej-sub { margin: 0 0 4px; color: var(--muted); font-size: 13.5px; }
+    .rej-hint { font-size: 12.5px; color: var(--muted); margin-top: -4px; }
+    .rej-hint.bad { color: var(--bad); font-weight: 700; }
+    .rej-hint.ok { color: var(--good); font-weight: 700; }
+    #rejDialog textarea { min-height: 84px; }
+    .toast { position: fixed; bottom: 22px; right: 50%; transform: translateX(50%); background: var(--purple-800); color: var(--cream);
+             padding: 12px 20px; border-radius: 12px; border: 1px solid var(--gold-500); font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .toast.show { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    .q-option-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding: 10px; border: 1px solid #e8dcc5; border-radius: 10px; background: #fbf8f0; }
+.q-option-row input[type="radio"] { width: 20px; height: 20px; accent-color: var(--good); flex-shrink: 0; }
+.q-option-row input[type="text"] { flex: 1; min-width: 120px; }
+.q-option-row input[type="file"] { flex: 0 0 160px; }
+.q-option-row img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; display: none; }
+.q-option-row .chip-x { flex-shrink: 0; font-size: 20px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html">مستر محمود طه</a>
+    <div class="top-right">
+      <a class="pending-badge" id="pendingBadge" href="#requestsPanel" title="طلبات اشتراك مستنية المراجعة"></a>
+      <span class="tag">لوحة التحكم</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>لوحة التحكم</h1>
+    <p>الطلاب والاشتراكات في مكان واحد.</p>
+  </section>
+
+  <nav class="admin-nav" aria-label="أقسام لوحة التحكم">
+    <div>
+      <a href="#requestsPanel">طلبات الدفع</a>
+      <a href="#studentsPanel">الطلاب</a>
+      <a href="#centerPendingPanel">السنتر</a>
+      <a href="#readinessPanel">جاهزية المحاضرات</a>
+      <a href="#catalogPanel">إدارة الكورسات</a>
+      <a href="#statsPanel">التقارير</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <div class="stats" id="stats"></div>
+        <section class="panel" id="statsPanel">
+      <h2>إحصائيات الشهر</h2>
+      <div class="toolbar">
+        <input type="month" id="statMonth" aria-label="الشهر" style="padding:10px 14px;font:inherit;border:1.5px solid #dccfb3;border-radius:12px">
+      </div>
+      <div id="monthStats"></div>
+    </section>
+
+    <section class="panel" id="requestsPanel">
+      <h2>طلبات الاشتراك المنتظرة</h2>
+      <div class="toolbar">
+        <input type="search" id="requestSearch" aria-label="ابحث في طلبات الدفع" placeholder="ابحث برقم العملية أو تليفون الطالب">
+        <select id="requestGrade" aria-label="الصف في طلبات الدفع"><option value="">كل الصفوف</option></select>
+        <select id="requestMonth" aria-label="الشهر في طلبات الدفع"><option value="">كل الشهور</option></select>
+        <select id="requestMethod" aria-label="طريقة الدفع"><option value="">كل طرق الدفع</option></select>
+        <select id="requestOrder" aria-label="ترتيب طلبات الدفع"><option value="oldest">الأقدم أولًا</option><option value="newest">الأحدث أولًا</option></select>
+      </div>
+      <p class="filter-count" id="requestCount" role="status"></p>
+      <div id="requests"></div>
+    </section>
+    <section class="panel" id="centerPendingPanel">
+  <h2>طلبات طلاب السنتر المنتظرة</h2>
+  <div id="centerPending"></div>
+</section>
+
+<section class="panel" id="groupsPanel">
+  <h2>مجموعات السنتر</h2>
+  <div id="groupsList"></div>
+  <div class="vform" style="margin-top:14px">
+    <input type="text" id="newGroupName" placeholder="اسم المجموعة (مثال: مجموعة الثلاثاء)">
+    <input type="text" id="newGroupCode" placeholder="كود المجموعة" dir="ltr">
+    <button class="btn" id="addGroupBtn" type="button">إضافة مجموعة</button>
+  </div>
+</section>
+
+    <section class="panel" id="studentsPanel">
+      <h2>الطلاب</h2>
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="ابحث بالاسم أو رقم الطالب أو رقم ولي الأمر" aria-label="بحث">
+        <select id="gradeFilter" aria-label="تصفية بالصف"><option value="">كل الصفوف</option></select>
+                <select id="genderFilter" aria-label="النوع"><option value="">ولد وبنت</option><option value="male">ولد</option><option value="female">بنت</option></select>
+        <select id="trackFilter" aria-label="نوع التعليم"><option value="">عام وأزهر</option><option value="general">عام</option><option value="azhar">أزهر</option></select>
+        <select id="statusFilter" aria-label="الحالة"><option value="">كل الطلاب</option><option value="late">المتأخرين (مفيش نشاط من 7 أيام)</option><option value="weak">متوسطهم تحت 50%</option></select>
+        <select id="sortBy" aria-label="الترتيب"><option value="new">الأحدث تسجيلًا</option><option value="inactive">الأقل نشاطًا أولًا</option><option value="active">الأكتر نشاطًا أولًا</option><option value="weak">الأضعف أداءً أولًا</option><option value="strong">الأقوى أداءً أولًا</option><option value="name">بالاسم</option></select>
+        <button class="btn" id="exportBtn" type="button">تصدير Excel (CSV)</button>
+      </div>
+            <div id="bulkBar" style="display:none;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <strong id="bulkCount"></strong>
+        <button class="btn small" id="bulkActivate" type="button">تفعيل المحدّدين في شهر</button>
+        <button class="btn small ghost" id="bulkClear" type="button">إلغاء التحديد</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th><input type="checkbox" id="selAll" aria-label="تحديد الكل"></th><th>الاسم</th><th>رقم الطالب</th><th>رقم ولي الأمر</th><th>الصف</th><th>آخر نشاط</th><th>المتوسط</th><th>الاشتراكات</th><th>إجراءات</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+            <section class="panel" id="adminsPanel">
+      <h2>الأدمنز</h2>
+      <div id="adminList"></div>
+      <div class="vform" style="margin-top:14px">
+        <input type="text" id="newAdminPhone" inputmode="numeric" maxlength="11" placeholder="رقم تليفون الطالب (01XXXXXXXXX)" dir="ltr">
+        <button class="btn" id="addAdminBtn" type="button">إضافة أدمن</button>
+      </div>
+    </section>
+    <section class="panel" id="readinessPanel">
+      <h2>جاهزية المحاضرات</h2>
+      <div class="toolbar">
+        <select id="readyCourse" aria-label="الكورس في تقرير الجاهزية"></select>
+        <select id="readyMonth" aria-label="الشهر في تقرير الجاهزية"></select>
+        <button class="btn small ghost" id="readyRefresh" type="button">تحديث الجاهزية</button>
+      </div>
+      <p class="filter-count" id="readyStatus" role="status"></p>
+      <div class="table-wrap" id="readyLessons"></div>
+    </section>
+
+      <section class="panel" id="catalogPanel">
+      <h2>إدارة الكورسات والمحاضرات</h2>
+
+      <h3 class="sub-h">الكورسات الحالية</h3>
+      <div id="cList"></div>
+
+      <h3 class="sub-h">➕ إضافة كورس</h3>
+      <div class="vform">
+        <input type="text" id="cGrade" placeholder="اسم الصف (مثال: الصف الأول الثانوي)">
+        <input type="text" id="cTitle" placeholder="اسم الكورس">
+        <input type="number" id="cPrice" min="1" placeholder="السعر بالجنيه">
+        <input type="text" id="cSummary" placeholder="وصف قصير">
+        <input type="text" id="cGoal" placeholder="هدف الكورس">
+        <input type="file" id="cImage" accept="image/jpeg,image/png,image/webp" aria-label="صورة الكورس">
+      </div>
+      <textarea id="cContent" rows="3" placeholder="محتوى الكورس: اكتب كل نقطة في سطر"></textarea>
+      <button class="btn" id="cAdd" type="button">إضافة الكورس</button>
+
+      <h3 class="sub-h">➕ إضافة شهر</h3>
+      <div class="vform">
+        <select id="mCourse" aria-label="الكورس"></select>
+        <input type="text" id="mTitle" placeholder="اسم الشهر (مثال: كورس الشهر الثالث)">
+        <input type="number" id="mPrice" min="1" placeholder="سعر الشهر بالجنيه">
+        <input type="file" id="mImage" accept="image/jpeg,image/png,image/webp" aria-label="صورة الشهر (اختياري)">
+        <button class="btn" id="mAdd" type="button">إضافة الشهر</button>
+      </div>
+
+      <h3 class="sub-h">➕ إضافة محاضرة (بتتضاف في آخر الشهر)</h3>
+      <div class="vform">
+        <select id="lCourse" aria-label="الكورس"></select>
+        <select id="lMonth" aria-label="الشهر"></select>
+        <input type="text" id="lTitle" placeholder="اسم المحاضرة">
+        <input type="number" id="lTime" min="1" placeholder="المدة بالدقايق">
+        <input type="url" id="lFile" placeholder="لينك ملف المحاضرة (اختياري)" dir="ltr">
+        <input type="url" id="lBoard" placeholder="لينك ملف السبورة (اختياري)" dir="ltr">
+      </div>
+      <textarea id="lDesc" rows="2" placeholder="وصف المحاضرة (اختياري)"></textarea>
+      <button class="btn" id="lAdd" type="button">إضافة المحاضرة</button>
+      
+      <h3 class="sub-h" id="editMonth">تعديل شهر أو تغيير غلافه</h3>
+      <div class="vform">
+        <select id="emCourse" aria-label="الكورس"></select>
+        <select id="emMonth" aria-label="الشهر"></select>
+        <input type="text" id="emTitle" placeholder="اسم الشهر">
+        <input type="number" id="emPrice" min="1" placeholder="سعر الشهر بالجنيه">
+        <button class="btn" id="emSave" type="button">حفظ تعديل الشهر</button>
+      </div>
+      <div class="month-cover-editor">
+        <div>
+          <label for="emCoverFile">صورة الغلاف</label>
+          <input id="emCoverFile" type="file" accept="image/jpeg,image/png,image/webp">
+          <button class="btn" id="emCoverSave" type="button" disabled>حفظ الغلاف</button>
+          <p class="filter-count" id="emCoverStatus" role="status">الصيغ المتاحة JPG وPNG وWebP بحد أقصى ٣ ميجا.</p>
+        </div>
+        <div class="month-cover-preview" id="emCoverPreview" aria-label="معاينة غلاف الشهر"></div>
+      </div>
+
+      <h3 class="sub-h" id="editLesson">تعديل محاضرة</h3>
+      <div class="vform">
+        <select id="elCourse" aria-label="الكورس"></select>
+        <select id="elMonth" aria-label="الشهر"></select>
+        <select id="elLesson" aria-label="المحاضرة"></select>
+        <input type="text" id="elTitle" placeholder="اسم المحاضرة">
+        <input type="number" id="elTime" min="1" placeholder="المدة بالدقايق">
+        <input type="url" id="elFile" placeholder="لينك ملف المحاضرة" dir="ltr">
+        <input type="url" id="elBoard" placeholder="لينك ملف السبورة" dir="ltr">
+      </div>
+      <textarea id="elDesc" rows="2" placeholder="وصف المحاضرة"></textarea>
+      <button class="btn" id="elSave" type="button">حفظ تعديل المحاضرة</button>
+    </section>
+            <section class="panel" id="videosPanel">
+      <h2>فيديوهات الدروس</h2>
+      <div class="vform">
+        <select id="vGrade" aria-label="الصف"></select>
+        <select id="vMonth" aria-label="الشهر"></select>
+        <select id="vLesson" aria-label="الدرس"></select>
+        <input type="url" id="vUrl" placeholder="رابط الفيديو من Bunny" dir="ltr" aria-label="رابط الفيديو">
+        <input type="number" id="vMax" min="0" max="100" value="5" title="أقصى عدد مشاهدات (0 = بلا حد)" aria-label="أقصى عدد مشاهدات">
+        <button class="btn" id="vSave" type="button">حفظ الفيديو</button>
+      </div>
+      <div id="vList" style="margin-top:16px"></div>
+
+      <h3 style="margin:22px 0 10px;color:var(--purple-700)">مشاهدات طالب معيّن</h3>
+      <div class="vform">
+        <select id="vStudent" aria-label="الطالب"></select>
+        <button class="btn ghost" id="vCheck" type="button">عرض مشاهداته للدرس المختار</button>
+        <button class="btn danger" id="vReset" type="button">تصفير مشاهداته للدرس</button>
+      </div>
+      <p id="vInfo" class="empty" style="margin-top:10px"></p>
+    </section>
+    <section class="panel" id="questionsPanel">
+  <h2>الواجبات والكويزات (الأسئلة)</h2>
+  <div class="vform">
+    <select id="qGrade" aria-label="الصف"></select>
+    <select id="qMonth" aria-label="الشهر"></select>
+    <select id="qLesson" aria-label="المحاضرة"></select>
+    <select id="qType" aria-label="النوع">
+      <option value="homework">واجب</option>
+      <option value="quiz">كويز</option>
+    </select>
+  </div>
+
+  <h3 class="sub-h">الأسئلة الحالية</h3>
+  <div id="qList"></div>
+
+  <h3 class="sub-h" id="qFormTitle">➕ إضافة سؤال</h3>
+  <input type="hidden" id="qEditId">
+  <textarea id="qText" rows="2" placeholder="نص السؤال (اختياري لو هتحط صورة بدل النص)"></textarea>
+  <div class="vform">
+    <input type="file" id="qImageFile" accept="image/jpeg,image/png,image/webp" aria-label="صورة السؤال (اختياري)">
+    <button class="btn ghost small" id="qImageClear" type="button">مسح صورة السؤال</button>
+  </div>
+  <img id="qImagePreview" alt="" style="max-width:200px;border-radius:10px;margin:8px 0;display:none">
+
+  <h4 style="margin:14px 0 8px;color:var(--purple-700)">الاختيارات</h4>
+  <div id="qOptionsList"></div>
+  <button class="btn ghost small" id="qAddOption" type="button">➕ ضيف اختيار</button>
+
+  <div class="vform" style="margin-top:14px">
+    <textarea id="qExplanation" rows="2" placeholder="شرح الإجابة (اختياري)"></textarea>
+  </div>
+
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn" id="qSave" type="button">حفظ السؤال</button>
+    <button class="btn ghost" id="qCancelEdit" type="button" hidden>إلغاء التعديل</button>
+  </div>
+</section>
+        <section class="panel" id="auditPanel">
+      <h2>سجل الأحداث (آخر 100)</h2>
+      <div class="toolbar">
+        <select id="auditFilter" aria-label="نوع الحدث"><option value="">كل الأحداث</option></select>
+        <button class="btn small ghost" id="auditRefresh" type="button">تحديث</button>
+      </div>
+      <div id="auditList"></div>
+    </section>
+  </main>
+
+  <dialog id="rejDialog">
+    <h3 id="rejTitle">رفض طلب اشتراك</h3>
+    <p class="rej-sub" id="rejSub"></p>
+    <label for="rejReason">سبب الرفض (الطالب هيشوفه في لوحته)</label>
+    <textarea id="rejReason" rows="3" maxlength="200" placeholder="مثال: صورة الإيصال مش واضحة، أو رقم العملية مش مطابق"></textarea>
+    <p class="rej-hint" id="rejHint">اكتب سبب قصير — ٣ حروف على الأقل.</p>
+    <div class="dlg-actions">
+      <button class="btn ghost small" id="rejCancel" type="button">إلغاء</button>
+      <button class="btn small danger" id="rejOk" type="button" disabled>رفض الطلب</button>
+    </div>
+  </dialog>
+
+  <dialog id="actDialog">
+    <h3 id="actTitle">تفعيل اشتراك</h3>
+    <label for="actGrade">الصف</label>
+    <select id="actGrade"></select>
+    <label for="actMonth">الشهر</label>
+    <select id="actMonth"></select>
+    <div class="dlg-actions">
+      <button class="btn ghost small" id="actCancel" type="button">إلغاء</button>
+      <button class="btn small" id="actOk" type="button">تفعيل</button>
+    </div>
+  </dialog>
+  
+  <dialog id="resDialog">
+    <h3 id="resTitle">النتايج</h3>
+    <div id="resBody"></div>
+    <div class="dlg-actions">
+      <button class="btn small" id="resClose" type="button">إغلاق</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="recoveryDialog" aria-labelledby="recoveryTitle">
+    <h3 id="recoveryTitle">رابط استرجاع كلمة السر</h3>
+    <p>اتأكد إنك بتبعت الرابط لصاحب الحساب. الرابط صالح لمدة ٣٠ دقيقة ولمرة واحدة.</p>
+    <label for="recoveryUrl">رابط الاسترجاع</label>
+    <input id="recoveryUrl" type="url" readonly dir="ltr" style="width:100%">
+    <div class="dlg-actions">
+      <button class="btn small ghost" id="recoveryClose" type="button">إغلاق</button>
+      <a class="btn small" id="recoveryWhatsApp" target="_blank" rel="noopener noreferrer">افتح واتساب</a>
+    </div>
+  </dialog>
+
+   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="catalog.js"></script>
+  <script>
+    (async function () {
+await CATALOG_READY;
+    /* =========================================================
+       عمرو: كل البيانات هنا تجريبية.
+       1) الصفحة دي لازم تتحمي (مدير بس) من السيرفر.
+       2) STUDENTS و REQUESTS تيجي من قاعدة البيانات.
+       3) دالة activate تكلّم السيرفر وتفعّل الاشتراك فعليًا.
+       ========================================================= */
+       let STUDENTS = [];
+    let REQUESTS = [];
+        let ADMIN_IDS = new Set();
+    let MY_ID = null;
+        const SELECTED = new Set();
+
+    async function loadData() {
+      const { data, error } = await sb.from("students")
+             .select("id,name,phone,parent_phone,grade,gender,track,subscriptions(id,grade_id,month,status,payment_method,receipt_path,receipt_ref,created_at,rejection_reason,review_version)")
+        .order("created_at", { ascending: false });
+      if (error) { toast("مش مسموحلك أو حصلت مشكلة"); return; }
+            const { data: adm } = await sb.from("admins").select("user_id");
+      ADMIN_IDS = new Set((adm || []).map((a) => a.user_id));
+            const { data: stt, error: sterr } = await sb.rpc("admin_student_stats");
+      if (sterr) console.error(sterr.message);
+      const STAT = {};
+      (stt || []).forEach((r) => { STAT[r.student_id] = r; });
+      STUDENTS = data.map((s) => ({
+        id: s.id, name: s.name, phone: s.phone, parent: s.parent_phone, grade: s.grade, gender: s.gender, track: s.track,
+        last: STAT[s.id] ? STAT[s.id].last_active : null,
+        attempts: STAT[s.id] ? STAT[s.id].attempts : 0,
+        avg: STAT[s.id] ? STAT[s.id].avg_pct : null,
+        subs: s.subscriptions.filter((x) => x.status === "active").map((x) => ({ id: x.grade_id, month: x.month }))
+      }));
+            SELECTED.forEach((id) => { if (!STUDENTS.some((s) => s.id === id)) SELECTED.delete(id); });
+      REQUESTS = data.flatMap((s) => s.subscriptions.filter((x) => x.status === "pending")
+        .map((x) => ({ subId: x.id, version: x.review_version, studentId: s.id, studentName: s.name, studentPhone: s.phone,
+          grade: x.grade_id, month: x.month, method: x.payment_method || "-",
+          receiptPath: x.receipt_path || "", receiptRef: x.receipt_ref || "", at: x.created_at || null })));
+      refillRequestFilters();
+  renderAll();
+      loadStats();
+  loadAudit();
+  loadCenterPending();
+  loadGroups();
+}
+
+    async function init() {
+      const session = await requireLogin();
+      if (!session) return;
+      MY_ID = session.user.id;
+      const { data: isAdmin } = await sb.rpc("is_admin");
+      if (!isAdmin) { location.replace("dashboard.html"); return; }
+      await refreshCatalog();
+      vFillMonths();
+      await loadData();
+      await loadVideos();
+    }
+    
+    const $ = (s) => document.querySelector(s);
+    function el(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined) n.textContent = text;
+      return n;
+    }
+    function digitsOnly(v) {
+      return String(v).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "");
+    }
+    function gradeName(id) { return GRADES[id] ? GRADES[id].grade : id; }
+    function hasSub(st, gradeId, monthId) {
+      return st.subs.some((s) => s.id === gradeId && String(s.month) === String(monthId));
+    }
+    function waLink(phone, text) {
+      const base = "https://wa.me/20" + String(phone || "").replace(/^0/, "");
+      return text ? base + "?text=" + encodeURIComponent(text) : base;
+    }
+
+    /* رسالة تأكيد التفعيل: بتتبني من الشهور المفعّلة فعلاً للطالب */
+    function waActivateLink(st, gradeId, monthId) {
+      if (!st || !st.phone) return "";
+      const months = (gradeId != null && monthId != null)
+        ? [{ id: gradeId, month: monthId }]
+        : (st.subs || []);
+      if (!months.length) return "";
+      const parts = months.map((m) => gradeName(m.id) + " - شهر " + m.month).join("، ");
+      const msg = "أهلاً " + st.name + "، تم تفعيل اشتراكك في " + parts +
+        ". تقدر تدخل المنصة وتكمل من هنا: " + location.origin;
+      return waLink(st.phone, msg);
+    }
+
+    let toastTimer;
+    function toast(text, link) {
+      const t = $("#toast");
+      t.textContent = "";
+      t.append(document.createTextNode(text));
+      if (link) {
+        const a = el("a", "toast-link", " — ابعت تأكيد واتساب");
+        a.href = link;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.style.color = "inherit";
+        a.style.textDecoration = "underline";
+        t.append(a);
+      }
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), link ? 9000 : 2200);
+    }
+
+    /* ---------- التفعيل ---------- */
+    function showActivation(studentId, gradeId, monthId) {
+      const st = STUDENTS.find((s) => s.id === studentId);
+      const link = st ? waActivateLink(st, gradeId, monthId) : "";
+      toast("تم تفعيل الاشتراك لـ " + (st ? st.name : "الطالب"), link);
+    }
+
+    async function grantSubscriptions(ids, gradeId, monthId) {
+      const { error } = await sb.rpc("admin_grant_subscriptions", {
+        p_students: ids, p_course: gradeId, p_month: Number(monthId)
+      });
+      if (error) {
+        if (error.code === "PT409") {
+          toast("في طلب سابق للشهر ده. راجع الطلب المعلّق أو اطلب من الطالب يعيد إرسال الطلب المرفوض.");
+        } else {
+          console.error(error.message);
+          toast("تعذر التفعيل");
+        }
+        return false;
+      }
+      await loadData();
+      return true;
+    }
+
+    async function reviewRequest(request, approve, reason = null) {
+      const { data, error } = await sb.rpc("admin_review_subscription", {
+        p_sub_id: request.subId, p_version: request.version, p_approve: approve, p_reason: reason
+      });
+      if (error) { console.error(error.message); toast("تعذر حفظ القرار"); return false; }
+      await loadData();
+      if (!data) toast("الطلب اتغيّر بعد ما فتحته. راجع الطلب والإيصال من القائمة المحدّثة.");
+      else if (approve) showActivation(request.studentId, request.grade, request.month);
+      else toast("اترفض الطلب");
+      return true;
+    }
+
+    /* ---------- رفض طلب اشتراك: لازم سبب قصير ---------- */
+    let rejectTarget = null;
+    const rejDlg = $("#rejDialog");
+
+    function openReject(r) {
+      const st = STUDENTS.find((s) => s.id === r.studentId);
+      rejectTarget = r;
+      $("#rejTitle").textContent = "رفض طلب اشتراك" + (st ? ": " + st.name : "");
+      $("#rejSub").textContent = gradeName(r.grade) + " - شهر " + r.month + (st ? " - " + st.phone : "");
+      $("#rejReason").value = "";
+      $("#rejHint").className = "rej-hint";
+      $("#rejHint").textContent = "اكتب سبب قصير — ٣ حروف على الأقل.";
+      $("#rejOk").disabled = true;
+      rejDlg.showModal();
+      $("#rejReason").focus();
+    }
+
+    $("#rejReason").addEventListener("input", () => {
+      const n = $("#rejReason").value.trim().length;
+      $("#rejOk").disabled = n < 3;
+      $("#rejHint").className = "rej-hint" + (n === 0 ? "" : n < 3 ? " bad" : " ok");
+      $("#rejHint").textContent = n === 0
+        ? "اكتب سبب قصير — ٣ حروف على الأقل."
+        : n < 3
+          ? "السبب قصير أوي — باقي " + (3 - n) + " حروف."
+          : "الطالب هيشوف السبب ده في لوحته.";
+    });
+
+    $("#rejCancel").addEventListener("click", () => { rejDlg.close(); rejectTarget = null; });
+
+    $("#rejOk").addEventListener("click", async () => {
+      if (!rejectTarget) return;
+      const reason = $("#rejReason").value.trim();
+      if (reason.length < 3) return;
+      const btn = $("#rejOk");
+      btn.disabled = true;
+      const ok = await reviewRequest(rejectTarget, false, reason);
+      btn.disabled = false;
+      if (ok) { rejDlg.close(); rejectTarget = null; }
+    });
+    
+    /* ---------- إلغاء اشتراك / حذف حساب ---------- */
+    async function revokeSub(st, gradeId, monthId) {
+      if (!confirm("إلغاء اشتراك " + st.name + " في " + gradeName(gradeId) + " - شهر " + monthId + "؟")) return;
+      const { data, error } = await sb.from("subscriptions").delete()
+        .eq("student_id", st.id).eq("grade_id", gradeId).eq("month", Number(monthId))
+        .select();
+      if (error || !data || !data.length) { console.error(error && error.message); toast("تعذر إلغاء الاشتراك"); return; }
+      await loadData();
+      toast("اتلغى الاشتراك");
+    }
+
+    async function deleteStudent(st) {
+      const typed = prompt(
+        "حذف حساب " + st.name + " نهائيًا. كل اشتراكاته ونتايجه هتتمسح ومينفعش تتراجع.\nاكتب رقم الطالب للتأكيد: " + st.phone
+      );
+      if (typed === null) return;
+      if (digitsOnly(typed) !== st.phone) { toast("الرقم غلط، اتلغى الحذف"); return; }
+      const { error } = await sb.rpc("admin_delete_student", { target: st.id });
+      if (error) { console.error(error.message); toast("تعذر حذف الحساب"); return; }
+      await loadData();
+      toast("اتحذف الحساب");
+    }
+    
+    const recoveryDialog = $("#recoveryDialog");
+    $("#recoveryClose").addEventListener("click", () => recoveryDialog.close());
+    recoveryDialog.addEventListener("close", () => {
+      $("#recoveryUrl").value = "";
+      $("#recoveryWhatsApp").removeAttribute("href");
+    });
+
+    async function resetPassword(st, button) {
+      button.disabled = true;
+      try {
+        const { data: token, error } = await sb.rpc("admin_issue_student_password_reset", { p_student: st.id });
+        if (error || !token) { toast("تعذر إنشاء رابط الاسترجاع"); return; }
+        const link = new URL("reset-password.html", location.href);
+        link.hash = token;
+        const message = "أهلاً " + st.name + "، افتح الرابط ده عشان تختار كلمة سر جديدة لحسابك. الرابط صالح لمدة ٣٠ دقيقة.\n" + link.href;
+        $("#recoveryTitle").textContent = "استرجاع كلمة السر — " + st.name;
+        $("#recoveryUrl").value = link.href;
+        $("#recoveryWhatsApp").href = waLink(st.phone, message);
+        if (!recoveryDialog.open) recoveryDialog.showModal();
+      } finally {
+        button.disabled = false;
+      }
+    }
+    
+    /* ---------- تشغيل / فصل الأدمن ---------- */
+    async function toggleAdmin(st) {
+      const makeAdmin = !ADMIN_IDS.has(st.id);
+      const ok = confirm(makeAdmin
+        ? "تشغيل صلاحية الأدمن لـ " + st.name + "؟\nهيقدر يشوف كل الطلاب ويفعّل ويلغي الاشتراكات ويغيّر كلمات السر ويحذف الحسابات."
+        : "فصل صلاحية الأدمن عن " + st.name + "؟ هيرجع طالب عادي.");
+      if (!ok) return;
+      const { error } = await sb.rpc("admin_set_admin", { target: st.id, make_admin: makeAdmin });
+      if (error) { console.error(error.message); toast("تعذر تغيير الصلاحية"); return; }
+      await loadData();
+      toast(makeAdmin ? st.name + " بقى أدمن" : st.name + " رجع طالب عادي");
+    }
+    
+    /* ---------- قايمة الأدمنز ---------- */
+    function renderAdmins() {
+      const box = $("#adminList");
+      box.innerHTML = "";
+      const ids = [...ADMIN_IDS];
+      if (!ids.length) { box.append(el("p", "empty", "مفيش أدمنز.")); return; }
+      ids.forEach((id) => {
+        const st = STUDENTS.find((s) => s.id === id);
+        const row = el("div", "req");
+        const info = el("div", "req-info");
+        info.append(
+          el("strong", "", st ? st.name : "حساب بدون بيانات طالب"),
+          el("span", "", (st ? st.phone : id) + (id === MY_ID ? " | ده حسابك" : ""))
+        );
+        const acts = el("div", "req-actions");
+        const b = el("button", "btn small danger", "فصل الأدمن");
+        b.type = "button";
+        if (id === MY_ID) { b.disabled = true; b.title = "مينفعش تفصل نفسك"; }
+        b.addEventListener("click", () => removeAdmin(id, st ? st.name : id));
+        acts.append(b);
+        row.append(info, acts);
+        box.append(row);
+      });
+    }
+
+    async function removeAdmin(id, label) {
+      if (!confirm("فصل صلاحية الأدمن عن " + label + "؟ هيرجع حساب عادي.")) return;
+      const { error } = await sb.rpc("admin_remove_admin", { target: id });
+      if (error) { console.error(error.message); toast("تعذر فصل الأدمن"); return; }
+      await loadData();
+      toast("اتفصل الأدمن");
+    }
+        async function addAdminByPhone() {
+      const phone = digitsOnly($("#newAdminPhone").value);
+      const st = STUDENTS.find((s) => s.phone === phone);
+      if (!st) { toast("مفيش طالب بالرقم ده"); return; }
+      if (ADMIN_IDS.has(st.id)) { toast("ده أدمن بالفعل"); return; }
+      if (!confirm("تشغيل صلاحية الأدمن لـ " + st.name + " (" + st.phone + ")؟")) return;
+      const { error } = await sb.rpc("admin_set_admin", { target: st.id, make_admin: true });
+      if (error) { console.error(error.message); toast("تعذر إضافة الأدمن"); return; }
+      $("#newAdminPhone").value = "";
+      await loadData();
+      toast(st.name + " بقى أدمن");
+    }
+    $("#addAdminBtn").addEventListener("click", addAdminByPhone);
+    
+    /* ---------- نتايج الكويزات ---------- */
+     function lessonLabel(gradeId, month, idx) {
+      const g = GRADES[gradeId];
+      const m = g && g.months.find((x) => String(x.id) === String(month));
+      const base = (g ? g.grade : gradeId) + " - " + (m ? m.title : "شهر " + month);
+      if (idx === null || idx === undefined) return base + " - شامل على الشهر";
+      const l = m && m.lessons[idx];
+      return base + " - " + (l ? l.title : "درس " + (idx + 1));
+    }
+
+    async function openResults(st) {
+      $("#resTitle").textContent = "نتايج: " + st.name;
+      const box = $("#resBody");
+      box.innerHTML = "";
+      box.append(el("p", "empty", "جاري التحميل..."));
+      $("#resDialog").showModal();
+
+      const { data, error } = await sb.from("quiz_results").select("*").eq("student_id", st.id);
+      box.innerHTML = "";
+      if (error) { console.error(error.message); box.append(el("p", "empty", "تعذر تحميل النتايج (اتأكد إنك شغّلت SQL الصلاحية)")); return; }
+      if (!data.length) { box.append(el("p", "empty", "الطالب لسه ما حلّش أي كويز.")); return; }
+
+      const pct = (r) => r.total > 0 ? Math.round((r.score / r.total) * 100) : 0;
+      const rows = data.slice().sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+      const avg = Math.round(rows.reduce((n, r) => n + pct(r), 0) / rows.length);
+
+      const byLesson = {};
+      rows.forEach((r) => {
+        const k = r.grade_id + "|" + r.month + "|" + r.lesson_index;
+        (byLesson[k] = byLesson[k] || { r, list: [] }).list.push(pct(r));
+      });
+      let worst = null;
+      Object.values(byLesson).forEach((x) => {
+        const a = x.list.reduce((n, v) => n + v, 0) / x.list.length;
+        if (!worst || a < worst.a) worst = { a, r: x.r };
+      });
+
+      box.append(el("p", "", "عدد المحاولات: " + rows.length + " | المتوسط: " + avg + "%"));
+      box.append(el("p", "", "أضعف درس: " + lessonLabel(worst.r.grade_id, worst.r.month, worst.r.lesson_index) + " (" + Math.round(worst.a) + "%)"));
+
+      const wrap = el("div", "table-wrap");
+      const table = el("table");
+      const head = el("tr");
+      ["الدرس", "النوع", "الدرجة", "%", "التاريخ"].forEach((h) => head.append(el("th", "", h)));
+      table.append(head);
+      const types = { homework: "واجب", quiz: "كويز", comprehensive: "شامل" };
+      rows.forEach((r) => {
+        const tr = el("tr");
+        tr.append(
+          el("td", "", lessonLabel(r.grade_id, r.month, r.lesson_index)),
+          el("td", "", types[r.type] || r.type || "-"),
+          el("td", "num", r.score + " / " + r.total),
+          el("td", "num", pct(r) + "%"),
+          el("td", "", r.created_at ? new Date(r.created_at).toLocaleDateString("ar-EG") : "-")
+        );
+        table.append(tr);
+      });
+      wrap.append(table);
+      box.append(wrap);
+    }
+    $("#resClose").addEventListener("click", () => $("#resDialog").close());
+    $("#resDialog").addEventListener("click", (e) => { if (e.target === $("#resDialog")) $("#resDialog").close(); });
+    
+    /* ---------- تقرير ولي الأمر ---------- */
+    async function sendParentReport(st) {
+      if (!st.parent) { toast("مفيش رقم ولي أمر للطالب ده"); return; }
+      const { data, error } = await sb.from("quiz_results").select("*").eq("student_id", st.id);
+      if (error) { console.error(error.message); toast("تعذر تحميل النتايج"); return; }
+
+      const pct = (r) => r.total > 0 ? Math.round((r.score / r.total) * 100) : 0;
+        const doneSet = new Set(data.filter((r) => r.type !== "comprehensive").map((r) => r.grade_id + "|" + r.month + "|" + r.lesson_index));
+      let total = 0, done = 0;
+      st.subs.forEach((s) => {
+        const g = GRADES[s.id];
+        const m = g && g.months.find((x) => String(x.id) === String(s.month));
+        const n = m ? m.lessons.length : 0;
+        total += n;
+        for (let i = 0; i < n; i++) if (doneSet.has(s.id + "|" + s.month + "|" + i)) done++;
+      });
+
+            const f = st.gender === "female";
+      const who = f ? "الطالبة" : st.gender === "male" ? "الطالب" : "الطالب/ة";
+      const lines = ["السلام عليكم ولي أمر " + who + " " + st.name + "،", "تقرير مستر محمود طه عن مستوى " + who + " على المنصة:", ""];
+      if (total) lines.push("التقدم: " + done + " من " + total + " درس (" + Math.round((done / total) * 100) + "%)");
+      else lines.push("التقدم: مفيش اشتراك مفعّل حاليًا");
+
+      if (data.length) {
+        const avg = Math.round(data.reduce((n, r) => n + pct(r), 0) / data.length);
+        lines.push("متوسط درجات الكويزات: " + avg + "% (عدد المحاولات: " + data.length + ")");
+        const byLesson = {};
+        data.forEach((r) => {
+          const k = r.grade_id + "|" + r.month + "|" + r.lesson_index;
+          (byLesson[k] = byLesson[k] || { r, list: [] }).list.push(pct(r));
+        });
+        let worst = null;
+        Object.values(byLesson).forEach((x) => {
+          const a = x.list.reduce((n, v) => n + v, 0) / x.list.length;
+          if (!worst || a < worst.a) worst = { a, r: x.r };
+        });
+        if (worst && worst.a < 70) {
+          lines.push("الدرس ده محتاج مراجعة: " + lessonLabel(worst.r.grade_id, worst.r.month, worst.r.lesson_index) + " (" + Math.round(worst.a) + "%)");
+        }
+      } else {
+               lines.push(f ? "لسه ما حلّتش أي كويز." : "لسه ما حلّش أي كويز.");
+      }
+          lines.push("", "مع تمنياتنا" + (f ? " لها" : st.gender === "male" ? " له" : "") + " بالتوفيق.");
+
+      window.open(waLink(st.parent) + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+    }
+
+    /* ---------- العرض ---------- */
+    function renderStats() {
+      const total = STUDENTS.reduce((n, s) => n + s.subs.length, 0);
+      const box = $("#stats");
+      box.innerHTML = "";
+      [[STUDENTS.length, "طالب مسجّل"], [total, "اشتراك مفعّل"], [REQUESTS.length, "طلب منتظر"]].forEach(([v, l]) => {
+        const s = el("div", "stat");
+        s.append(el("b", "", String(v)), el("span", "", l));
+        box.append(s);
+      });
+    }
+
+    /* وقت الطلب بصيغة مقروءة */
+    function stampText(iso) {
+      if (!iso) return "مش معروف";
+      try {
+        return new Date(iso).toLocaleString("ar-EG", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+      } catch (e) { return String(iso); }
+    }
+
+    const receiptLinks = new Map();
+
+    function receiptLink(path) {
+      const cached = receiptLinks.get(path);
+      if (cached && cached.expires > Date.now()) return cached.request;
+      const entry = { expires: Date.now() + 55 * 60 * 1000 };
+      entry.request = sb.storage.from("receipts").createSignedUrl(path, 3600).then(({ data, error }) => {
+        if (error || !data?.signedUrl) {
+          if (receiptLinks.get(path) === entry) receiptLinks.delete(path);
+          return null;
+        }
+        return data.signedUrl;
+      });
+      receiptLinks.set(path, entry);
+      return entry.request;
+    }
+
+    function receiptBox(r) {
+      const holder = el("div", "receipt-holder");
+      if (!r.receiptPath) { holder.append(el("div", "receipt-none", "بدون صورة")); return holder; }
+      const img = el("img", "receipt-thumb loading");
+      img.alt = "إيصال التحويل";
+      holder.append(img);
+      receiptLink(r.receiptPath).then((signedUrl) => {
+        img.classList.remove("loading");
+        if (!signedUrl) {
+          img.replaceWith(el("div", "receipt-none", "الصورة مش متاحة"));
+          return;
+        }
+        img.src = signedUrl;
+        img.title = "دوس لتكبير الصورة";
+        img.addEventListener("click", () => window.open(signedUrl, "_blank", "noopener"));
+      });
+      return holder;
+    }
+
+    function renderPendingBadge() {
+      const b = $("#pendingBadge");
+      const n = REQUESTS.length;
+      b.textContent = n ? n + " طلب منتظر" : "";
+      b.classList.toggle("show", n > 0);
+    }
+
+    function refillRequestFilter(selector, values, label) {
+      const select = $(selector);
+      const previous = select.value;
+      while (select.options.length > 1) select.remove(1);
+      for (const value of values) {
+        const option = el("option", "", label(value));
+        option.value = value;
+        select.append(option);
+      }
+      if (values.includes(previous)) select.value = previous;
+    }
+
+    function refillRequestFilters() {
+      refillRequestFilter("#requestGrade", [...new Set(REQUESTS.map((r) => r.grade))], gradeName);
+      refillRequestFilter("#requestMethod", [...new Set(REQUESTS.map((r) => r.method))].sort(),
+        (value) => value === "-" ? "طريقة غير مسجلة" : value);
+      refillRequestMonths();
+    }
+
+    function refillRequestMonths() {
+      const grade = $("#requestGrade").value;
+      const months = [...new Set(REQUESTS.filter((r) => !grade || r.grade === grade).map((r) => String(r.month)))];
+      months.sort((a, b) => Number(a) - Number(b));
+      refillRequestFilter("#requestMonth", months, (value) =>
+        GRADES[grade]?.months.find((m) => String(m.id) === value)?.title || "شهر " + value);
+    }
+
+    function normalizeRequestSearch(value) {
+      return String(value || "").toLowerCase().replace(/[٠-٩۰-۹]/g, (digit) =>
+        String(digit.charCodeAt(0) & 15)).replace(/[^\p{L}\p{N}]/gu, "");
+    }
+
+    function filteredRequests() {
+      const query = normalizeRequestSearch($("#requestSearch").value);
+      const grade = $("#requestGrade").value;
+      const month = $("#requestMonth").value;
+      const method = $("#requestMethod").value;
+      const direction = $("#requestOrder").value === "newest" ? -1 : 1;
+      return REQUESTS.filter((r) => (!grade || r.grade === grade) && (!month || String(r.month) === month)
+        && (!method || r.method === method) && (!query || [r.receiptRef, r.studentPhone, r.studentName]
+          .some((value) => normalizeRequestSearch(value).includes(query))))
+        .sort((a, b) => {
+          if (!a.at || !b.at) return Number(Boolean(b.at)) - Number(Boolean(a.at));
+          return direction * (Date.parse(a.at) - Date.parse(b.at) || a.subId - b.subId);
+        });
+    }
+
+    $("#requestSearch").addEventListener("input", renderRequests);
+    $("#requestGrade").addEventListener("change", () => { refillRequestMonths(); renderRequests(); });
+    ["#requestMonth", "#requestMethod", "#requestOrder"].forEach((selector) => $(selector).addEventListener("change", renderRequests));
+
+    function renderRequests() {
+      const box = $("#requests");
+      box.innerHTML = "";
+      const matches = filteredRequests();
+      $("#requestCount").textContent = REQUESTS.length ? "عرض " + matches.length + " من " + REQUESTS.length + " طلب" : "";
+      if (!REQUESTS.length) { box.append(el("p", "empty", "مفيش طلبات منتظرة.")); return; }
+      if (!matches.length) { box.append(el("p", "empty", "مفيش طلبات مطابقة للبحث والفلاتر.")); return; }
+      matches.forEach((r) => {
+        const row = el("div", "req");
+        const info = el("div", "req-info");
+        info.append(
+          el("strong", "", r.studentName || "طالب"),
+          el("span", "", gradeName(r.grade) + " - شهر " + r.month + " - " + r.method)
+        );
+
+        const meta = el("div", "req-meta");
+        const refWrap = el("span", "");
+        refWrap.append(document.createTextNode("رقم العملية: "), el("b", "req-ref", r.receiptRef || "مش مكتوب"));
+        const timeWrap = el("span", "");
+        timeWrap.append(document.createTextNode("وقت الطلب: "), el("b", "", stampText(r.at)));
+        const phoneWrap = el("span", "");
+        phoneWrap.append(document.createTextNode("تليفون الطالب: "), el("b", "req-ref", r.studentPhone || "-"));
+        meta.append(refWrap, timeWrap, phoneWrap);
+        info.append(meta);
+
+        const acts = el("div", "req-actions");
+        const ok = el("button", "btn small", "تفعيل");
+        ok.type = "button";
+        ok.addEventListener("click", async () => {
+          ok.disabled = true;
+          try { await reviewRequest(r, true); } finally { ok.disabled = false; }
+        });
+        const no = el("button", "btn small ghost", "رفض");
+        no.type = "button";
+              no.addEventListener("click", () => openReject(r));
+        acts.append(ok, no);
+        row.append(receiptBox(r), info, acts);
+        box.append(row);
+      });
+    }
+
+    const WEEK = 7 * 24 * 60 * 60 * 1000;
+    function isLate(st) {
+      if (!st.subs.length) return false;
+      return !st.last || Date.now() - new Date(st.last).getTime() > WEEK;
+    }
+    function agoText(iso) {
+      if (!iso) return "لسه ماشافش";
+      const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+      return d === 0 ? "النهارده" : d === 1 ? "امبارح" : "من " + d + " يوم";
+    }
+    function updateBulkBar() {
+      const n = SELECTED.size;
+      $("#bulkBar").style.display = n ? "flex" : "none";
+      $("#bulkCount").textContent = "المحدّدين: " + n;
+      const vis = visibleStudents();
+      $("#selAll").checked = vis.length > 0 && vis.every((s) => SELECTED.has(s.id));
+    }
+
+    function visibleStudents() {
+      const q = $("#search").value.trim().toLowerCase();
+      const digits = digitsOnly(q);
+      const g = $("#gradeFilter").value;
+      const gen = $("#genderFilter").value;
+      const trk = $("#trackFilter").value;
+      const flt = $("#statusFilter").value;
+      const list = STUDENTS.filter((st) => {
+        if (g && st.grade !== g) return false;
+        if (gen && st.gender !== gen) return false;
+        if (trk && st.track !== trk) return false;
+        if (flt === "late" && !isLate(st)) return false;
+        if (flt === "weak" && !(st.avg != null && 50 > st.avg)) return false;
+        if (!q) return true;
+        return st.name.toLowerCase().includes(q) ||
+               (digits && ((st.phone || "").includes(digits) || (st.parent || "").includes(digits)));
+      });
+      const t = (x) => (x.last ? new Date(x.last).getTime() : 0);
+      const s = $("#sortBy").value;
+      if (s === "inactive") list.sort((a, b) => t(a) - t(b));
+      else if (s === "active") list.sort((a, b) => t(b) - t(a));
+      else if (s === "weak") list.sort((a, b) => (a.avg == null ? 101 : a.avg) - (b.avg == null ? 101 : b.avg));
+      else if (s === "strong") list.sort((a, b) => (b.avg == null ? -1 : b.avg) - (a.avg == null ? -1 : a.avg));
+      else if (s === "name") list.sort((a, b) => a.name.localeCompare(b.name, "ar"));
+      return list;
+    }
+
+    function renderTable() {
+      const body = $("#rows");
+      body.innerHTML = "";
+      const list = visibleStudents();
+      if (!list.length) {
+        const tr = el("tr");
+        const td = el("td", "", "مفيش نتايج.");
+             td.colSpan = 9;
+        tr.append(td);
+        body.append(tr);
+        return;
+      }
+            list.forEach((st) => {
+          const tr = el("tr");
+        const cbTd = el("td");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = SELECTED.has(st.id);
+        cb.setAttribute("aria-label", "تحديد " + st.name);
+        cb.addEventListener("change", () => {
+          if (cb.checked) SELECTED.add(st.id); else SELECTED.delete(st.id);
+          updateBulkBar();
+        });
+        cbTd.append(cb);
+        const nameTd = el("td", "", st.name);
+        if (ADMIN_IDS.has(st.id)) nameTd.append(" ", el("span", "chip", "أدمن"));
+        const lastTd = el("td", "", agoText(st.last));
+        if (isLate(st)) { lastTd.style.color = "var(--bad)"; lastTd.style.fontWeight = "700"; }
+        const avgTd = el("td", "num", st.avg == null ? "-" : st.avg + "%");
+        if (st.avg != null && 50 > st.avg) { avgTd.style.color = "var(--bad)"; avgTd.style.fontWeight = "700"; }
+        tr.append(cbTd, nameTd, el("td", "num", st.phone), el("td", "num", st.parent),
+          el("td", "", gradeName(st.grade) + (st.track ? " - " + (st.track === "azhar" ? "أزهر" : "عام") : "")),
+          lastTd, avgTd);
+
+        const subsTd = el("td");
+        if (st.subs.length) {
+          const chips = el("div", "chips");
+                    st.subs.forEach((s) => {
+            const chip = el("span", "chip", gradeName(s.id) + " - شهر " + s.month + " ");
+            const x = el("button", "chip-x", "×");
+            x.type = "button";
+            x.title = "إلغاء الاشتراك";
+            x.setAttribute("aria-label", "إلغاء اشتراك " + gradeName(s.id) + " شهر " + s.month);
+            x.addEventListener("click", () => revokeSub(st, s.id, s.month));
+            chip.append(x);
+            chips.append(chip);
+          });
+          subsTd.append(chips);
+        } else {
+          subsTd.append(el("span", "none", "مفيش اشتراكات"));
+        }
+
+        const actTd = el("td");
+        const acts = el("div", "acts");
+        const add = el("button", "btn small", "تفعيل اشتراك");
+        add.type = "button";
+        add.addEventListener("click", () => openActivate(st));
+        const wa = el("a", "btn small ghost", "واتساب");
+        wa.href = waLink(st.phone);
+        wa.target = "_blank";
+        wa.rel = "noopener noreferrer";
+                  const reset = el("button", "btn small ghost", "كلمة السر");
+        reset.type = "button";
+        reset.addEventListener("click", () => resetPassword(st, reset));
+        const del = el("button", "btn small danger", "حذف الحساب");
+        del.type = "button";
+        del.addEventListener("click", () => deleteStudent(st));
+               const res = el("button", "btn small ghost", "📊 النتايج");
+        res.type = "button";
+        res.addEventListener("click", () => openResults(st));
+              const rep = el("button", "btn small ghost", "تقرير لولي الأمر");
+        rep.type = "button";
+        rep.addEventListener("click", () => sendParentReport(st));
+        const adm = el("button", "btn small " + (ADMIN_IDS.has(st.id) ? "danger" : "ghost"), ADMIN_IDS.has(st.id) ? "فصل الأدمن" : "تشغيل أدمن");
+        adm.type = "button";
+        if (st.id === MY_ID) { adm.disabled = true; adm.title = "مينفعش تشيل الأدمن عن نفسك"; }
+        adm.addEventListener("click", () => toggleAdmin(st));
+        const conf = el("a", "btn small ghost", "تأكيد التفعيل");
+        const confHref = waActivateLink(st);
+        if (confHref) {
+          conf.href = confHref;
+          conf.target = "_blank";
+          conf.rel = "noopener noreferrer";
+          conf.title = "يبعت واتساب للطالب برسالة إن اشتراكه اتفعل";
+          acts.append(add, conf, res, rep, wa, reset, adm, del);
+        } else {
+          acts.append(add, res, rep, wa, reset, adm, del);
+        }
+        actTd.append(acts);
+
+        tr.append(subsTd, actTd);
+        body.append(tr);
+      });
+            updateBulkBar();
+    }
+
+      function renderAll() { renderStats(); renderPendingBadge(); renderRequests(); renderTable(); fillVStudents(); renderAdmins(); }
+
+    /* ---------- نافذة التفعيل ---------- */
+    let currentStudent = null;
+    let bulkIds = null;
+    const dlg = $("#actDialog");
+
+    function fillMonths() {
+      const g = GRADES[$("#actGrade").value];
+      const sel = $("#actMonth");
+      sel.innerHTML = "";
+      g.months.forEach((m) => {
+        const o = document.createElement("option");
+        o.value = m.id;
+        o.textContent = m.title + " - " + m.price;
+        sel.append(o);
+      });
+    }
+    function openActivate(st) {
+           currentStudent = st; bulkIds = null;
+      $("#actTitle").textContent = "تفعيل اشتراك: " + st.name;
+      $("#actGrade").value = GRADES[st.grade] ? st.grade : Object.keys(GRADES)[0];
+      fillMonths();
+      dlg.showModal();
+    }
+        function openBulkActivate() {
+      if (!SELECTED.size) return;
+      currentStudent = null;
+      bulkIds = [...SELECTED];
+      $("#actTitle").textContent = "تفعيل اشتراك لـ " + bulkIds.length + " طالب";
+      $("#actGrade").value = Object.keys(GRADES)[0];
+      fillMonths();
+      dlg.showModal();
+    }
+
+    async function activateMany(ids, gradeId, monthId) {
+      const g = GRADES[gradeId];
+      const m = g && g.months.find((x) => String(x.id) === String(monthId));
+      if (!confirm("تفعيل " + gradeName(gradeId) + " - " + (m ? m.title : "شهر " + monthId) + " لـ " + ids.length + " طالب؟")) return;
+      if (!await grantSubscriptions(ids, gradeId, monthId)) return;
+      SELECTED.clear();
+      renderTable();
+      toast("تم تفعيل الاشتراك لـ " + ids.length + " طالب");
+    }
+    Object.keys(GRADES).forEach((id) => {
+      const o = document.createElement("option");
+      o.value = id;
+      o.textContent = GRADES[id].grade;
+      $("#actGrade").append(o);
+      const f = document.createElement("option");
+      f.value = id;
+      f.textContent = GRADES[id].grade;
+      $("#gradeFilter").append(f);
+    });
+    $("#actGrade").addEventListener("change", fillMonths);
+    $("#actCancel").addEventListener("click", () => dlg.close());
+      $("#actOk").addEventListener("click", async () => {
+      if (bulkIds) activateMany(bulkIds, $("#actGrade").value, $("#actMonth").value);
+      else if (currentStudent) {
+        const id = currentStudent.id, grade = $("#actGrade").value, month = $("#actMonth").value;
+        dlg.close();
+        if (await grantSubscriptions([id], grade, month)) showActivation(id, grade, month);
+        return;
+      }
+      dlg.close();
+    });
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+    /* ---------- بحث وتصفية ---------- */
+    $("#search").addEventListener("input", renderTable);
+    ["#gradeFilter", "#genderFilter", "#trackFilter", "#statusFilter", "#sortBy"].forEach((s) => $(s).addEventListener("change", renderTable));
+    $("#bulkActivate").addEventListener("click", openBulkActivate);
+    $("#bulkClear").addEventListener("click", () => { SELECTED.clear(); renderTable(); });
+    $("#selAll").addEventListener("change", (e) => {
+      visibleStudents().forEach((st) => { if (e.target.checked) SELECTED.add(st.id); else SELECTED.delete(st.id); });
+      renderTable();
+    });
+
+    /* ---------- تصدير CSV (بيفتح في Excel) ---------- */
+    function csvCell(value, isPhone) {
+      let s = String(value == null ? "" : value);
+      if (isPhone && /^\d+$/.test(s)) return '="' + s + '"';      // يحافظ على الصفر في أول الرقم
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;                    // حماية من حقن معادلات Excel
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    $("#exportBtn").addEventListener("click", () => {
+      const head = ["الاسم", "رقم الطالب", "رقم ولي الأمر", "الصف", "النوع", "التعليم", "الاشتراكات", "المتوسط %", "عدد المحاولات", "آخر نشاط"];
+      const rows = visibleStudents().map((st) => [
+        st.name, st.phone, st.parent, gradeName(st.grade),
+        st.gender === "female" ? "بنت" : st.gender === "male" ? "ولد" : "",
+        st.track === "azhar" ? "أزهر" : st.track === "general" ? "عام" : "",
+        st.subs.map((s) => gradeName(s.id) + " - شهر " + s.month).join(" | "),
+        st.avg == null ? "" : st.avg, st.attempts || 0,
+        st.last ? new Date(st.last).toLocaleDateString("en-CA") : ""
+      ]);
+      const lines = [head.map((h) => csvCell(h, false)).join(",")]
+        .concat(rows.map((r) => r.map((c, i) => csvCell(c, i === 1 || i === 2)).join(",")));
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "students-" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast("تم تحميل الملف");
+    });
+    /* ---------- فيديوهات الدروس ---------- */
+    let VIDEOS = [];
+
+    function normalizeVideoUrl(raw) {
+      const m = String(raw).trim().match(
+        /^https:\/\/(?:player|iframe)\.mediadelivery\.net\/(?:play|embed)\/(\d+)\/([0-9a-f-]{36})/i
+      );
+      return m ? "https://iframe.mediadelivery.net/embed/" + m[1] + "/" + m[2] : null;
+    }
+
+    function vFillLessons() {
+      const g = GRADES[$("#vGrade").value];
+      const m = g && g.months.find((x) => String(x.id) === $("#vMonth").value);
+      const sel = $("#vLesson");
+      sel.innerHTML = "";
+      (m ? m.lessons : []).forEach((l, i) => {
+        const o = document.createElement("option");
+        o.value = i;
+        o.textContent = (i + 1) + ". " + l.title;
+        sel.append(o);
+      });
+    }
+    function vFillMonths() {
+      const g = GRADES[$("#vGrade").value];
+      const sel = $("#vMonth");
+      sel.innerHTML = "";
+      g.months.forEach((m) => {
+        const o = document.createElement("option");
+        o.value = m.id;
+        o.textContent = m.title;
+        sel.append(o);
+      });
+      vFillLessons();
+    }
+
+    async function loadVideos() {
+      const { data, error } = await sb.from("lesson_videos")
+      .select("grade_id,month,lesson_index,video_url,max_views") 
+        .order("grade_id").order("month").order("lesson_index");
+      if (error) { console.error(error.message); return; }
+      VIDEOS = data;
+      renderVideos();
+    }
+
+    function pickVideo(v) {
+      $("#vGrade").value = v.grade_id;
+      vFillMonths();
+      $("#vMonth").value = String(v.month);
+      vFillLessons();
+      $("#vLesson").value = String(v.lesson_index);
+      $("#vUrl").value = v.video_url;
+      $("#vMax").value = v.max_views;
+      $("#vUrl").focus();
+    }
+
+    function renderVideos() {
+      const box = $("#vList");
+      box.innerHTML = "";
+      if (!VIDEOS.length) { box.append(el("p", "empty", "لسه مفيش فيديوهات متسجّلة.")); return; }
+      VIDEOS.forEach((v) => {
+        const g = GRADES[v.grade_id];
+        const m = g && g.months.find((x) => String(x.id) === String(v.month));
+        const l = m && m.lessons[v.lesson_index];
+        const row = el("div", "req");
+        const info = el("div", "req-info");
+        info.append(
+          el("strong", "", (g ? g.grade : v.grade_id) + " - " + (m ? m.title : "شهر " + v.month)),
+                  el("span", "", (l ? (v.lesson_index + 1) + ". " + l.title : "درس " + (v.lesson_index + 1)) +
+            " | الحد: " + (v.max_views > 0 ? v.max_views + " مشاهدات" : "بلا حد"))
+        );
+        const acts = el("div", "req-actions");
+        const edit = el("button", "btn small ghost", "تعديل");
+        edit.type = "button";
+        edit.addEventListener("click", () => pickVideo(v));
+        const del = el("button", "btn small danger", "حذف");
+        del.type = "button";
+        del.addEventListener("click", () => deleteVideo(v));
+        acts.append(edit, del);
+        row.append(info, acts);
+        box.append(row);
+      });
+    }
+
+    async function saveVideo() {
+      const url = normalizeVideoUrl($("#vUrl").value);
+      if (!url) { toast("الرابط لازم يكون رابط Bunny (mediadelivery)"); return; }
+            const maxViews = $("#vMax").value === "" ? 5 : Math.max(0, Math.floor(Number($("#vMax").value)));
+      const row = {
+        grade_id: $("#vGrade").value,
+        month: String($("#vMonth").value),
+        lesson_index: Number($("#vLesson").value),
+                video_url: url,
+        max_views: maxViews
+      };
+      const { error } = await sb.from("lesson_videos").upsert(row, { onConflict: "grade_id,month,lesson_index" });
+      if (error) { console.error(error.message); toast("تعذر حفظ الفيديو"); return; }
+      $("#vUrl").value = "";
+      await loadVideos();
+      loadReadiness();
+      toast("اتحفظ الفيديو");
+    }
+
+    async function deleteVideo(v) {
+      if (!confirm("حذف الفيديو ده؟")) return;
+      const { data, error } = await sb.from("lesson_videos").delete()
+        .eq("grade_id", v.grade_id).eq("month", v.month).eq("lesson_index", v.lesson_index).select();
+      if (error || !data || !data.length) { console.error(error && error.message); toast("تعذر حذف الفيديو"); return; }
+      await loadVideos();
+      loadReadiness();
+      toast("اتحذف الفيديو");
+    }
+    function fillVStudents() {
+      const sel = $("#vStudent");
+      const keep = sel.value;
+      sel.innerHTML = "";
+      STUDENTS.forEach((s) => {
+        const o = document.createElement("option");
+        o.value = s.id;
+        o.textContent = s.name + " - " + s.phone;
+        sel.append(o);
+      });
+      if (keep) sel.value = keep;
+    }
+
+    async function checkViews() {
+      const sid = $("#vStudent").value;
+      if (!sid) return;
+      const g = $("#vGrade").value, m = String($("#vMonth").value), l = Number($("#vLesson").value);
+      const { data, error } = await sb.from("video_views").select("views")
+        .eq("student_id", sid).eq("grade_id", g).eq("month", m).eq("lesson_index", l).maybeSingle();
+      if (error) { toast("تعذر قراءة المشاهدات"); return; }
+      const v = VIDEOS.find((x) => x.grade_id === g && String(x.month) === m && x.lesson_index === l);
+      $("#vInfo").textContent = "استخدم " + (data ? data.views : 0) + " مشاهدة" +
+        (v ? " من " + (v.max_views > 0 ? v.max_views : "بلا حد") : "");
+    }
+
+    async function resetViews() {
+      const sid = $("#vStudent").value;
+      if (!sid || !confirm("تصفير مشاهدات الطالب لهذا الدرس؟")) return;
+      const { data, error } = await sb.from("video_views").delete()
+        .eq("student_id", sid).eq("grade_id", $("#vGrade").value)
+        .eq("month", String($("#vMonth").value)).eq("lesson_index", Number($("#vLesson").value)).select();
+      if (error) { console.error(error.message); toast("تعذر التصفير"); return; }
+      toast(data && data.length ? "اتصفّرت المشاهدات" : "الطالب لسه ما شافش الدرس ده");
+      await checkViews();
+    }
+    Object.keys(GRADES).forEach((id) => {
+      const o = document.createElement("option");
+      o.value = id;
+      o.textContent = GRADES[id].grade;
+      $("#vGrade").append(o);
+    });
+    $("#vGrade").addEventListener("change", vFillMonths);
+    $("#vMonth").addEventListener("change", vFillLessons);
+    $("#vSave").addEventListener("click", saveVideo);
+        $("#vCheck").addEventListener("click", checkViews);
+    $("#vReset").addEventListener("click", resetViews);
+        /* ---------- إدارة الكورسات والمحاضرات ---------- */
+    function priceText(v) {
+      const n = Math.floor(Number(v));
+      return n > 0 ? n + " جنيه" : null;
+    }
+
+    function catalogImageError(file) {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return "الصورة لازم تكون JPG أو PNG أو WebP";
+      if (file.size > 3 * 1024 * 1024) return "الصورة أكبر من 3 ميجا";
+      return "";
+    }
+
+    async function uploadImage(file, folder) {
+      if (!file) return null;
+      const invalid = catalogImageError(file);
+      if (invalid) { toast(invalid); throw new Error(invalid); }
+      const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+      const path = folder + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
+      const { error } = await sb.storage.from("catalog").upload(path, file, { contentType: file.type });
+      if (error) { console.error(error.message); toast("تعذر رفع الصورة"); throw error; }
+      return sb.storage.from("catalog").getPublicUrl(path).data.publicUrl;
+    }
+
+    function fillCourseSelect(sel) {
+      const box = $(sel);
+      const keep = box.value;
+      box.innerHTML = "";
+      Object.keys(GRADES).forEach((id) => {
+        const o = document.createElement("option");
+        o.value = id;
+          o.textContent = GRADES[id].grade + " - " + GRADES[id].title + (GRADES[id].active === false ? " (مخفي)" : "");
+        box.append(o);
+      });
+      if (keep && GRADES[keep]) box.value = keep;
+    }
+
+    function lFillMonths() {
+      const g = GRADES[$("#lCourse").value];
+      const sel = $("#lMonth");
+      const keep = sel.value;
+      sel.innerHTML = "";
+      (g ? g.months : []).forEach((m) => {
+        const o = document.createElement("option");
+        o.value = m.id;
+        o.textContent = m.title + " (" + m.lessons.length + " محاضرة)";
+        sel.append(o);
+      });
+      if (keep && [...sel.options].some((o) => o.value === keep)) sel.value = keep;
+    }
+
+       function renderCourseList() {
+      const box = $("#cList");
+      box.innerHTML = "";
+      const ids = Object.keys(GRADES);
+      if (!ids.length) { box.append(el("p", "empty", "مفيش كورسات.")); return; }
+      ids.forEach((id) => {
+        const g = GRADES[id];
+        const lessons = g.months.reduce((n, m) => n + m.lessons.length, 0);
+        const hidden = g.active === false;
+        const row = el("div", "req");
+        const info = el("div", "req-info");
+        info.append(
+          el("strong", "", g.grade + " - " + g.title),
+          el("span", "", g.months.length + " شهر | " + lessons + " محاضرة | " + g.price + " | " + (hidden ? "مخفي عن الطلاب" : "ظاهر للطلاب"))
+        );
+        if (g.months.length) {
+          const mchips = el("div", "chips");
+          mchips.style.marginTop = "8px";
+          g.months.forEach((m) => {
+            const chip = el("span", "chip", "شهر " + m.id + " - " + m.title + " (" + m.lessons.length + " محاضرة) ");
+            const cover = el("a", "ready-edit", "تغيير الغلاف");
+            cover.href = "#editMonth";
+            cover.addEventListener("click", () => {
+              if ($("#emCourse").disabled) return;
+              $("#emCourse").value = id;
+              fillMonthSelect("#emCourse", "#emMonth");
+              $("#emMonth").value = String(m.id);
+              emLoad();
+            });
+            const x = el("button", "chip-x", "×");
+            x.type = "button";
+            x.title = "حذف الشهر";
+            x.setAttribute("aria-label", "حذف " + m.title);
+            x.addEventListener("click", () => deleteMonth(id, m));
+            chip.append(cover, x);
+            mchips.append(chip);
+          });
+          info.append(mchips);
+        }
+        const acts = el("div", "req-actions");
+        const t = el("button", "btn small" + (hidden ? "" : " ghost"), hidden ? "إظهار" : "إخفاء");
+        t.type = "button";
+        t.addEventListener("click", () => toggleCourse(id, hidden));
+        const d = el("button", "btn small danger", "حذف الكورس");
+        d.type = "button";
+        d.addEventListener("click", () => deleteCourse(id));
+        acts.append(t, d);
+        row.append(info, acts);
+        box.append(row);
+      });
+    }
+
+    function deleteErrMsg(error, what) {
+      return /active subscribers/.test(error.message || "")
+        ? "في طلاب مشتركين فعلًا. الغي اشتراكاتهم الأول من جدول الطلاب (أو اخفي الكورس بدل المسح)"
+        : "تعذر حذف " + what;
+    }
+
+    async function deleteCourse(id) {
+      const g = GRADES[id];
+      const typed = prompt(
+        "حذف الكورس \"" + g.title + "\" نهائيًا بكل شهوره ومحاضراته وفيديوهاته ونتايجه، ومينفعش تتراجع.\nاكتب كلمة: حذف"
+      );
+      if (typed === null || typed.trim() !== "حذف") return;
+      const { error } = await sb.rpc("admin_delete_course", { p_course: id });
+      if (error) { console.error(error.message); toast(deleteErrMsg(error, "الكورس")); return; }
+      await refreshCatalog();
+      await loadData();
+      await loadVideos();
+      toast("اتحذف الكورس");
+    }
+
+    async function deleteMonth(courseId, m) {
+      const typed = prompt(
+        "حذف \"" + m.title + "\" نهائيًا بمحاضراته وفيديوهاته ونتايجه، ومينفعش تتراجع.\nاكتب كلمة: حذف"
+      );
+      if (typed === null || typed.trim() !== "حذف") return;
+      const { error } = await sb.rpc("admin_delete_month", { p_course: courseId, p_month: m.id });
+      if (error) { console.error(error.message); toast(deleteErrMsg(error, "الشهر")); return; }
+      await refreshCatalog();
+      await loadData();
+      await loadVideos();
+      toast("اتحذف الشهر");
+    }
+
+    function refillCatalogUI() {
+      ["#actGrade", "#vGrade", "#mCourse", "#lCourse", "#emCourse", "#elCourse", "#qGrade", "#readyCourse"].forEach(fillCourseSelect);
+                 refreshEditUI();
+      const gf = $("#gradeFilter");
+      const gkeep = gf.value;
+      while (gf.options.length > 1) gf.remove(1);
+      Object.keys(GRADES).forEach((id) => {
+        const o = document.createElement("option");
+        o.value = id;
+        o.textContent = GRADES[id].grade;
+        gf.append(o);
+      });
+      gf.value = gkeep && GRADES[gkeep] ? gkeep : "";
+      vFillMonths();
+      lFillMonths();
+      qFillMonths();
+      refreshReadinessMonths();
+      renderCourseList();
+    }
+
+    async function refreshCatalog() {
+      await loadCatalog(true);
+      refillCatalogUI();
+    }
+
+    async function toggleCourse(id, makeActive) {
+      if (!makeActive && !confirm("إخفاء الكورس ده؟ المشتركين فيه مش هيشوفوه لحد ما تظهره تاني.")) return;
+      const { data, error } = await sb.from("courses").update({ active: makeActive }).eq("id", id).select();
+      if (error || !data || !data.length) { console.error(error && error.message); toast("تعذر التعديل"); return; }
+      await refreshCatalog();
+      toast(makeActive ? "الكورس ظاهر للطلاب دلوقتي" : "اتخفى الكورس");
+    }
+
+    $("#cAdd").addEventListener("click", async () => {
+      const grade = $("#cGrade").value.trim();
+      const title = $("#cTitle").value.trim();
+      const price = priceText($("#cPrice").value);
+      if (grade.length < 3 || title.length < 3 || !price) { toast("اكتب اسم الصف واسم الكورس والسعر"); return; }
+      const content = $("#cContent").value.split("\n").map((s) => s.trim()).filter(Boolean);
+      const btn = $("#cAdd");
+      btn.disabled = true;
+      try {
+        const image = await uploadImage($("#cImage").files[0], "courses");
+        const { error } = await sb.from("courses").insert({
+          id: "c" + Date.now().toString(36), grade, title,
+          summary: $("#cSummary").value.trim(), goal: $("#cGoal").value.trim(),
+          content, price_text: price, image_url: image,
+          sort: Object.keys(GRADES).length + 1, active: false
+        });
+        if (error) { console.error(error.message); toast("تعذر إضافة الكورس"); return; }
+        ["#cGrade", "#cTitle", "#cPrice", "#cSummary", "#cGoal", "#cContent", "#cImage"].forEach((s) => ($(s).value = ""));
+        await refreshCatalog();
+        toast("اتضاف الكورس (مخفي لحد ما تضيف له شهور ودروس وتظهره)");
+      } catch (e) { /* الرسالة اتعرضت فوق */ } finally { btn.disabled = false; }
+    });
+
+    $("#mAdd").addEventListener("click", async () => {
+      const course = $("#mCourse").value;
+      const title = $("#mTitle").value.trim();
+      const price = priceText($("#mPrice").value);
+      if (!course || title.length < 2 || !price) { toast("اختار الكورس واكتب اسم الشهر والسعر"); return; }
+      const btn = $("#mAdd");
+      btn.disabled = true;
+      try {
+        const poster = await uploadImage($("#mImage").files[0], "months");
+        const { error } = await sb.rpc("admin_add_month", { p_course: course, p_title: title, p_price: price, p_poster: poster || "" });
+        if (error) { console.error(error.message); toast("تعذر إضافة الشهر"); return; }
+        ["#mTitle", "#mPrice", "#mImage"].forEach((s) => ($(s).value = ""));
+        await refreshCatalog();
+        toast("اتضاف الشهر");
+      } catch (e) { /* الرسالة اتعرضت فوق */ } finally { btn.disabled = false; }
+    });
+
+    $("#lAdd").addEventListener("click", async () => {
+      const course = $("#lCourse").value;
+      const month = Number($("#lMonth").value);
+      const title = $("#lTitle").value.trim();
+      const mins = Math.floor(Number($("#lTime").value));
+      const file = $("#lFile").value.trim();
+      const board = $("#lBoard").value.trim();
+      if (!course || !month || title.length < 2) { toast("اختار الكورس والشهر واكتب اسم المحاضرة"); return; }
+      if ((file && !/^https:\/\//i.test(file)) || (board && !/^https:\/\//i.test(board))) { toast("لينكات الملفات لازم تبدأ بـ https://"); return; }
+      const btn = $("#lAdd");
+      btn.disabled = true;
+      const { error } = await sb.rpc("admin_add_lesson", {
+        p_course: course, p_month: month, p_title: title,
+        p_time: mins > 0 ? mins + " دقيقة" : "", p_desc: $("#lDesc").value.trim(),
+        p_file: file, p_board: board
+      });
+      btn.disabled = false;
+      if (error) { console.error(error.message); toast("تعذر إضافة المحاضرة"); return; }
+      ["#lTitle", "#lTime", "#lDesc", "#lFile", "#lBoard"].forEach((s) => ($(s).value = ""));
+      await refreshCatalog();
+      toast("اتضافت المحاضرة في آخر الشهر");
+    });
+
+        /* ---------- إحصائيات الشهر ---------- */
+    function miniTable(heads, rows) {
+      const wrap = el("div", "table-wrap");
+      const t = el("table");
+      t.style.minWidth = "0";
+      const hr = el("tr");
+      heads.forEach((h) => hr.append(el("th", "", h)));
+      t.append(hr);
+      rows.forEach((r) => {
+        const tr = el("tr");
+        r.forEach((c) => tr.append(el("td", "", String(c))));
+        t.append(tr);
+      });
+      wrap.append(t);
+      return wrap;
+    }
+
+    function monthRange() {
+      const v = $("#statMonth").value;
+      const y = Number(v.slice(0, 4)), m = Number(v.slice(5, 7));
+      return [new Date(y, m - 1, 1).toISOString(), new Date(y, m, 1).toISOString()];
+    }
+
+    async function loadStats() {
+      const box = $("#monthStats");
+      if (!$("#statMonth").value) return;
+      const [from, to] = monthRange();
+      const { data, error } = await sb.rpc("admin_month_stats", { p_from: from, p_to: to });
+      box.innerHTML = "";
+      if (error || !data) { console.error(error && error.message); box.append(el("p", "empty", "تعذر تحميل الإحصائيات (اتأكد إنك شغّلت SQL الجزء هـ)")); return; }
+
+      const tiles = el("div", "stats");
+      [[data.new_students, "طالب جديد"], [data.activations, "اشتراك اتفعّل"], [data.revenue + " جنيه", "إيراد تقريبي"]].forEach(([v, l]) => {
+        const s = el("div", "stat");
+        s.append(el("b", "", String(v)), el("span", "", l));
+        tiles.append(s);
+      });
+      box.append(tiles);
+
+      box.append(el("h3", "sub-h", "الاشتراكات حسب الشهر"));
+      if (!data.by_month.length) box.append(el("p", "empty", "مفيش اشتراكات اتفعّلت في الشهر ده."));
+      else box.append(miniTable(["الكورس", "الشهر", "عدد الاشتراكات", "الإيراد (جنيه)"],
+        data.by_month.map((r) => [r.course, r.month_title, r.subs, r.revenue])));
+
+      box.append(el("h3", "sub-h", "أكتر المحاضرات مشاهدة (من أول الموقع)"));
+      if (!data.top_lessons.length) box.append(el("p", "empty", "لسه مفيش مشاهدات."));
+      else box.append(miniTable(["الكورس", "المحاضرة", "المشاهدات", "عدد الطلاب"],
+        data.top_lessons.map((r) => [r.course, r.lesson, r.views, r.students])));
+    }
+
+    /* ---------- سجل الأحداث ---------- */
+    const ACTION_LABEL = {
+      activate_sub: "تفعيل اشتراك", reject_sub: "رفض طلب اشتراك", revoke_sub: "إلغاء اشتراك",
+      change_month_cover: "تغيير غلاف شهر",
+      delete_student: "حذف حساب", issue_password_reset: "إنشاء رابط استرجاع", reset_password: "تغيير كلمة سر",
+      admin_on: "تشغيل أدمن", admin_off: "فصل أدمن",
+      add_course: "إضافة كورس", show_course: "إظهار كورس", hide_course: "إخفاء كورس", delete_course: "حذف كورس",
+      add_month: "إضافة شهر", delete_month: "حذف شهر", add_lesson: "إضافة محاضرة", edit_lesson: "تعديل محاضرة", edit_month: "تعديل شهر"
+    };
+
+    async function loadAudit() {
+      const f = $("#auditFilter").value;
+      let q = sb.from("audit_log").select("*").order("at", { ascending: false }).limit(100);
+      if (f) q = q.eq("action", f);
+      const { data, error } = await q;
+      const box = $("#auditList");
+      box.innerHTML = "";
+      if (error) { console.error(error.message); box.append(el("p", "empty", "تعذر تحميل السجل (اتأكد إنك شغّلت SQL الجزء أ)")); return; }
+      if (!data.length) { box.append(el("p", "empty", "مفيش أحداث لسه.")); return; }
+      box.append(miniTable(["الوقت", "اللي عمل", "الإجراء", "على", "تفاصيل"], data.map((r) => [
+        new Date(r.at).toLocaleString("ar-EG", { dateStyle: "short", timeStyle: "short" }),
+        r.actor_name || "-", ACTION_LABEL[r.action] || r.action, r.target_name || "-", r.details || ""
+      ])));
+    }
+
+    Object.keys(ACTION_LABEL).forEach((k) => {
+      const o = document.createElement("option");
+      o.value = k;
+      o.textContent = ACTION_LABEL[k];
+      $("#auditFilter").append(o);
+    });
+    $("#auditFilter").addEventListener("change", loadAudit);
+    $("#auditRefresh").addEventListener("click", loadAudit);
+    $("#statMonth").addEventListener("change", loadStats);
+    (function () {
+      const d = new Date();
+      $("#statMonth").value = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+    })();
+        /* ---------- تعديل شهر / محاضرة ---------- */
+    function fillMonthSelect(courseSel, monthSel) {
+      const g = GRADES[$(courseSel).value];
+      const sel = $(monthSel);
+      const keep = sel.value;
+      sel.innerHTML = "";
+      (g ? g.months : []).forEach((m) => {
+        const o = document.createElement("option");
+        o.value = m.id;
+        o.textContent = m.title;
+        sel.append(o);
+      });
+      if (keep && [...sel.options].some((o) => o.value === keep)) sel.value = keep;
+    }
+
+    function monthOf(courseSel, monthSel) {
+      const g = GRADES[$(courseSel).value];
+      return g && g.months.find((m) => String(m.id) === $(monthSel).value);
+    }
+
+    let readinessRequest = 0;
+    const readinessColumns = [
+      { key: "video", label: "فيديو الشرح", target: "#videosPanel" },
+      { key: "pdf", label: "ملف الشرح", target: "#editLesson" },
+      { key: "homework", label: "الواجب", target: "#questionsPanel" },
+      { key: "quiz", label: "الكويز", target: "#questionsPanel" }
+    ];
+
+    function openReadinessEditor(course, month, index, key) {
+      if (key === "video") {
+        const current = VIDEOS.find((v) => v.grade_id === course && String(v.month) === month && v.lesson_index === index);
+        pickVideo(current || { grade_id: course, month, lesson_index: index, video_url: "", max_views: 5 });
+      } else if (key === "pdf") {
+        $("#elCourse").value = course;
+        fillMonthSelect("#elCourse", "#elMonth");
+        $("#elMonth").value = month;
+        elFillLessons(String(index));
+      } else {
+        if ($("#qSave").disabled) return;
+        $("#qGrade").value = course;
+        qFillMonths();
+        $("#qMonth").value = month;
+        qFillLessons();
+        $("#qLesson").value = String(index);
+        $("#qType").value = key;
+        resetQuestionForm();
+        loadQuestions();
+      }
+    }
+
+    async function loadReadiness() {
+      const request = ++readinessRequest;
+      const course = $("#readyCourse").value;
+      const month = $("#readyMonth").value;
+      const tableBox = $("#readyLessons");
+      const status = $("#readyStatus");
+      tableBox.replaceChildren();
+      if (!course || !month) {
+        status.textContent = "اختار شهر فيه محاضرات عشان تشوف حالة المحتوى.";
+        return;
+      }
+
+      status.textContent = "بنحمّل حالة المحاضرات…";
+      const { data, error } = await sb.rpc("admin_lesson_readiness", { p_course: course, p_month: Number(month) });
+      if (request !== readinessRequest) return;
+      if (error || !Array.isArray(data)) {
+        status.textContent = "تعذر تحميل حالة المحاضرات. اضغط تحديث وجرّب تاني.";
+        return;
+      }
+      if (!data.length) {
+        status.textContent = "الشهر ده لسه مفيهوش محاضرات.";
+        return;
+      }
+
+      const table = el("table", "ready-table");
+      const head = el("thead");
+      const headers = el("tr");
+      for (const label of ["المحاضرة", ...readinessColumns.map(({ label }) => label)]) {
+        const column = el("th", "", label);
+        column.scope = "col";
+        headers.append(column);
+      }
+      head.append(headers);
+
+      const body = el("tbody");
+      let ready = 0;
+      for (const lesson of data) {
+        const row = el("tr");
+        const name = el("th", "", lesson.title);
+        name.scope = "row";
+        row.append(name);
+        let complete = true;
+        for (const column of readinessColumns) {
+          const cell = el("td");
+          const skipped = /^\s*مقدمة/.test(lesson.title) && (column.key === "quiz" || column.key === "homework");
+          if (skipped) {
+            cell.append(el("span", "ready-state skipped", "غير مطلوب"));
+          } else if (lesson[column.key]) {
+            cell.append(el("span", "ready-state good", "مضاف"));
+          } else {
+            complete = false;
+            const link = el("a", "ready-edit ready-state missing", "ناقص · أضف");
+            link.href = column.target;
+            link.setAttribute("aria-label", "أضف " + column.label + " — " + lesson.title);
+            link.addEventListener("click", () => openReadinessEditor(course, month, lesson.index, column.key));
+            cell.append(link);
+          }
+          row.append(cell);
+        }
+        if (complete) ready++;
+        body.append(row);
+      }
+      table.append(head, body);
+      tableBox.append(table);
+      status.textContent = ready + " من " + data.length + " محاضرة مكتملة المحتوى. الجاهزية مبنية على وجود الرابط أو الأسئلة المسجلة.";
+    }
+
+    function refreshReadinessMonths() {
+      fillMonthSelect("#readyCourse", "#readyMonth");
+      loadReadiness();
+    }
+
+    $("#readyCourse").addEventListener("change", refreshReadinessMonths);
+    $("#readyMonth").addEventListener("change", loadReadiness);
+    $("#readyRefresh").addEventListener("click", loadReadiness);
+
+    let coverPreviewUrl = "";
+    let uploadedMonthCover = "";
+
+    function renderMonthCover() {
+      const preview = $("#emCoverPreview");
+      const status = $("#emCoverStatus");
+      const save = $("#emCoverSave");
+      const month = monthOf("#emCourse", "#emMonth");
+      const file = $("#emCoverFile").files[0];
+      if (coverPreviewUrl) URL.revokeObjectURL(coverPreviewUrl);
+      coverPreviewUrl = "";
+      uploadedMonthCover = "";
+      preview.replaceChildren();
+      save.disabled = true;
+
+      if (!month) {
+        status.textContent = "اختار الكورس والشهر عشان تعاين الغلاف.";
+        return;
+      }
+      const invalid = file && catalogImageError(file);
+      if (file && !invalid) coverPreviewUrl = URL.createObjectURL(file);
+      status.textContent = invalid || (coverPreviewUrl ? "بنجهّز المعاينة…" : "الغلاف الحالي. ارفع صورة جديدة لمعاينتها قبل الحفظ.");
+      const draft = coverPreviewUrl ? { ...month, cover: coverPreviewUrl } : month;
+      const cover = createCatalogCover($("#emCourse").value, draft, { eager: true, heading: "strong" });
+      preview.append(cover);
+      if (!coverPreviewUrl) return;
+
+      const url = coverPreviewUrl;
+      cover.querySelector("img").decode().then(() => {
+        if (coverPreviewUrl !== url) return;
+        status.textContent = "دي المعاينة. اضغط حفظ الغلاف عشان يظهر للطلاب.";
+        save.disabled = false;
+      }, () => {
+        if (coverPreviewUrl === url) status.textContent = "الصورة مش قابلة للعرض. اختار ملف تاني.";
+      });
+    }
+
+    function emLoad() {
+      const m = monthOf("#emCourse", "#emMonth");
+      $("#emTitle").value = m ? m.title : "";
+      $("#emPrice").value = m ? String(m.price).replace(/\D/g, "") : "";
+      $("#emCoverFile").value = "";
+      renderMonthCover();
+    }
+
+    async function elLoad() {
+      const m = monthOf("#elCourse", "#elMonth");
+      const idx = Number($("#elLesson").value);
+      const l = m && m.lessons[idx];
+      $("#elTitle").value = l ? l.title : "";
+      $("#elTime").value = l ? String(l.time || "").replace(/\D/g, "") : "";
+      $("#elFile").value = "";
+      $("#elBoard").value = "";
+      $("#elDesc").value = l ? l.desc : "";
+      if (!m || !l) return;
+      /* لينكات الملفات مابقيتش مقروءة من الجدول، فبنجيبها من نفس الدالة اللي الطالب بيستخدمها.
+         المدير بياخدها على طول من غير شيكات الاشتراك. */
+      const course = $("#elCourse").value;
+      const [f, b] = await Promise.all([
+        sb.rpc("open_lesson_file", { p_grade: course, p_month: String(m.id), p_lesson: idx, p_kind: "file" }),
+        sb.rpc("open_lesson_file", { p_grade: course, p_month: String(m.id), p_lesson: idx, p_kind: "board" })
+      ]);
+      // لو المستخدم غيّر الاختيار وهو مستني، مانكتبش نتيجة قديمة
+      if ($("#elCourse").value !== course || monthOf("#elCourse", "#elMonth") !== m || Number($("#elLesson").value) !== idx) return;
+      if (f.data && f.data.status === "ok") $("#elFile").value = f.data.url || "";
+      if (b.data && b.data.status === "ok") $("#elBoard").value = b.data.url || "";
+    }
+
+    function elFillLessons(selected) {
+      const m = monthOf("#elCourse", "#elMonth");
+      const sel = $("#elLesson");
+      const keep = selected ?? sel.value;
+      sel.innerHTML = "";
+      (m ? m.lessons : []).forEach((l, i) => {
+        const o = document.createElement("option");
+        o.value = i;
+        o.textContent = (i + 1) + ". " + l.title;
+        sel.append(o);
+      });
+      if (keep && [...sel.options].some((o) => o.value === keep)) sel.value = keep;
+      elLoad();
+    }
+
+    function refreshEditUI() {
+      fillMonthSelect("#emCourse", "#emMonth");
+      emLoad();
+      fillMonthSelect("#elCourse", "#elMonth");
+      elFillLessons();
+    }
+
+    $("#emCourse").addEventListener("change", () => { $("#emMonth").innerHTML = ""; fillMonthSelect("#emCourse", "#emMonth"); emLoad(); });
+    $("#emMonth").addEventListener("change", emLoad);
+    $("#emCoverFile").addEventListener("change", renderMonthCover);
+    $("#emCoverSave").addEventListener("click", async () => {
+      const course = $("#emCourse").value;
+      const month = monthOf("#emCourse", "#emMonth");
+      const file = $("#emCoverFile").files[0];
+      if (!month || !file) return;
+      const fields = ["#emCourse", "#emMonth", "#emCoverFile", "#emCoverSave", "#emSave"].map($);
+      fields.forEach((field) => { field.disabled = true; });
+      const status = $("#emCoverStatus");
+      status.textContent = "بنحفظ الغلاف…";
+      let saved = false;
+
+      try {
+        uploadedMonthCover ||= await uploadImage(file, "months");
+        const poster = uploadedMonthCover;
+        const { error } = await sb.rpc("admin_set_month_cover", {
+          p_course: course, p_month: Number(month.id), p_poster: poster, p_previous: month.poster ?? null
+        });
+        if (error) {
+          console.error(error.message);
+          status.textContent = error.code === "40001" ? "الغلاف اتغيّر في مكان تاني. حدّث الصفحة قبل الحفظ."
+            : "تعذر حفظ الغلاف. جرّب تاني.";
+          return;
+        }
+        const currentMonth = GRADES[course]?.months.find((item) => item.id === month.id);
+        if (currentMonth) currentMonth.poster = poster;
+        saved = true;
+        $("#emCoverFile").value = "";
+        renderMonthCover();
+        status.textContent = "اتحفظ الغلاف الجديد.";
+        loadAudit();
+      } catch (error) {
+        status.textContent = "تعذر رفع الصورة. جرّب تاني.";
+      } finally {
+        fields.forEach((field) => { field.disabled = false; });
+        $("#emCoverSave").disabled = saved;
+      }
+    });
+    $("#elCourse").addEventListener("change", () => { $("#elMonth").innerHTML = ""; $("#elLesson").innerHTML = ""; fillMonthSelect("#elCourse", "#elMonth"); elFillLessons(); });
+    $("#elMonth").addEventListener("change", () => { $("#elLesson").innerHTML = ""; elFillLessons(); });
+    $("#elLesson").addEventListener("change", elLoad);
+
+    $("#emSave").addEventListener("click", async () => {
+      const course = $("#emCourse").value;
+      const month = Number($("#emMonth").value);
+      const title = $("#emTitle").value.trim();
+      const price = priceText($("#emPrice").value);
+      if (!course || !month || title.length < 2 || !price) { toast("اكتب اسم الشهر وسعره"); return; }
+      const btn = $("#emSave");
+      btn.disabled = true;
+      const { error } = await sb.rpc("admin_update_month", { p_course: course, p_month: month, p_title: title, p_price: price });
+      btn.disabled = false;
+      if (error) { console.error(error.message); toast("تعذر تعديل الشهر"); return; }
+      await refreshCatalog();
+      toast("اتعدّل الشهر");
+    });
+
+    $("#elSave").addEventListener("click", async () => {
+      const course = $("#elCourse").value;
+      const month = Number($("#elMonth").value);
+      const idx = Number($("#elLesson").value);
+      const title = $("#elTitle").value.trim();
+      const mins = Math.floor(Number($("#elTime").value));
+      const file = $("#elFile").value.trim();
+      const board = $("#elBoard").value.trim();
+      if (!course || !month || $("#elLesson").value === "" || title.length < 2) { toast("اختار المحاضرة واكتب اسمها"); return; }
+      if ((file && !/^https:\/\//i.test(file)) || (board && !/^https:\/\//i.test(board))) { toast("لينكات الملفات لازم تبدأ بـ https://"); return; }
+      const btn = $("#elSave");
+      btn.disabled = true;
+      const { error } = await sb.rpc("admin_update_lesson", {
+        p_course: course, p_month: month, p_idx: idx, p_title: title,
+        p_time: mins > 0 ? mins + " دقيقة" : "", p_desc: $("#elDesc").value.trim(),
+        p_file: file, p_board: board
+      });
+      btn.disabled = false;
+      if (error) { console.error(error.message); toast("تعذر تعديل المحاضرة"); return; }
+      await refreshCatalog();
+      toast("اتعدّلت المحاضرة");
+    });
+    /* ---------- طلاب السنتر المنتظرين ---------- */
+async function loadCenterPending() {
+  const { data, error } = await sb.rpc("admin_pending_center_students");
+  const box = $("#centerPending");
+  box.innerHTML = "";
+  if (error) { console.error(error.message); box.append(el("p", "empty", "تعذر تحميل الطلبات")); return; }
+  if (!data || !data.length) { box.append(el("p", "empty", "مفيش طلبات سنتر منتظرة.")); return; }
+  data.forEach((s) => {
+    const row = el("div", "req");
+    const info = el("div", "req-info");
+    info.append(
+      el("strong", "", s.name),
+      el("span", "", s.phone + " | المجموعة: " + s.group_name)
+    );
+    const acts = el("div", "req-actions");
+    const ok = el("button", "btn small", "قبول");
+    ok.type = "button";
+    ok.addEventListener("click", () => approveCenterStudent(s.id, s.name));
+    const no = el("button", "btn small ghost", "رفض");
+    no.type = "button";
+    no.addEventListener("click", () => rejectCenterStudent(s.id, s.name));
+    const wa = el("a", "btn small ghost", "واتساب");
+    wa.href = waLink(s.phone);
+    wa.target = "_blank";
+    wa.rel = "noopener noreferrer";
+    acts.append(ok, no, wa);
+    row.append(info, acts);
+    box.append(row);
+  });
+}
+
+async function approveCenterStudent(id, name) {
+  if (!confirm("قبول " + name + " كطالب سنتر؟")) return;
+  const { error } = await sb.rpc("admin_approve_center_student", { target: id });
+  if (error) { console.error(error.message); toast("تعذر القبول"); return; }
+  await loadCenterPending();
+  await loadData();
+  toast(name + " اتقبل");
+}
+
+async function rejectCenterStudent(id, name) {
+  if (!confirm("رفض " + name + "؟ الحساب هيفضل موجود بحالة مرفوض.")) return;
+  const { error } = await sb.rpc("admin_reject_center_student", { target: id });
+  if (error) { console.error(error.message); toast("تعذر الرفض"); return; }
+  await loadCenterPending();
+  toast("اترفض الطلب");
+}
+
+/* ---------- مجموعات السنتر ---------- */
+async function loadGroups() {
+  const { data, error } = await sb.rpc("admin_list_groups");
+  const box = $("#groupsList");
+  box.innerHTML = "";
+  if (error) { console.error(error.message); box.append(el("p", "empty", "تعذر تحميل المجموعات")); return; }
+  if (!data || !data.length) { box.append(el("p", "empty", "مفيش مجموعات لسه.")); return; }
+  data.forEach((g) => {
+    const row = el("div", "req");
+    const info = el("div", "req-info");
+    info.append(
+      el("strong", "", g.name + (g.active ? "" : " (معطّلة)")),
+      el("span", "", "الكود: " + g.code + " | عدد الطلاب: " + g.student_count)
+    );
+    const acts = el("div", "req-actions");
+    const del = el("button", "btn small danger", "حذف");
+    del.type = "button";
+    del.addEventListener("click", () => deleteGroup(g.id, g.name, g.student_count));
+    acts.append(del);
+    row.append(info, acts);
+    box.append(row);
+  });
+}
+
+async function deleteGroup(id, name, count) {
+  if (count > 0) { toast("فيه طلاب مرتبطين بالمجموعة دي، مينفعش تتمسح"); return; }
+  if (!confirm("حذف مجموعة \"" + name + "\"؟")) return;
+  const { error } = await sb.rpc("admin_delete_group", { p_id: id });
+  if (error) { console.error(error.message); toast("تعذر الحذف"); return; }
+  await loadGroups();
+  toast("اتحذفت المجموعة");
+}
+
+$("#addGroupBtn").addEventListener("click", async () => {
+  const name = $("#newGroupName").value.trim();
+  const code = $("#newGroupCode").value.trim();
+  if (name.length < 2 || code.length < 2) { toast("اكتب اسم المجموعة والكود"); return; }
+  const { error } = await sb.rpc("admin_add_group", { p_name: name, p_code: code });
+  if (error) {
+    console.error(error.message);
+    toast(/duplicate|unique/i.test(error.message) ? "الكود ده مستخدم قبل كده، اختار كود تاني" : "تعذر إضافة المجموعة");
+    return;
+  }
+  $("#newGroupName").value = ""; $("#newGroupCode").value = "";
+  await loadGroups();
+  toast("اتضافت المجموعة");
+});
+/* ---------- إدارة الأسئلة (واجبات وكويزات) ---------- */
+let Q_OPTIONS = [];   // [{text, image, imageFile}]
+let Q_CORRECT = 0;
+let Q_IMAGE = null;   // صورة السؤال نفسه (URL بعد الرفع)
+let Q_IMAGE_FILE = null;
+let Q_EDIT_ID = null;
+
+function qFillMonths() {
+  const g = GRADES[$("#qGrade").value];
+  const sel = $("#qMonth");
+  const keep = sel.value;
+  sel.innerHTML = "";
+  (g ? g.months : []).forEach((m) => {
+    const o = document.createElement("option");
+    o.value = m.id;
+    o.textContent = m.title;
+    sel.append(o);
+  });
+  if (keep && [...sel.options].some((o) => o.value === keep)) sel.value = keep;
+  qFillLessons();
+}
+
+function qFillLessons() {
+  const g = GRADES[$("#qGrade").value];
+  const m = g && g.months.find((x) => String(x.id) === $("#qMonth").value);
+  const sel = $("#qLesson");
+  const keep = sel.value;
+  sel.innerHTML = "";
+  (m ? m.lessons : []).forEach((l, i) => {
+    const o = document.createElement("option");
+    o.value = i;
+    o.textContent = (i + 1) + ". " + l.title;
+    sel.append(o);
+  });
+  if (keep && [...sel.options].some((o) => o.value === keep)) sel.value = keep;
+}
+
+function renderOptionsEditor() {
+  const box = $("#qOptionsList");
+  box.innerHTML = "";
+  Q_OPTIONS.forEach((opt, i) => {
+    const row = el("div", "q-option-row");
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "qCorrect";
+    radio.checked = i === Q_CORRECT;
+    radio.title = "الإجابة الصح";
+    radio.addEventListener("change", () => { Q_CORRECT = i; });
+
+    const text = document.createElement("input");
+    text.type = "text";
+    text.placeholder = "نص الاختيار " + (i + 1) + " (اختياري لو هتحط صورة)";
+    text.value = opt.text || "";
+    text.addEventListener("input", (e) => { opt.text = e.target.value; });
+
+    const imgPreview = document.createElement("img");
+    if (opt.image) { imgPreview.src = opt.image; imgPreview.style.display = "inline-block"; }
+
+    const file = document.createElement("input");
+    file.type = "file";
+    file.accept = "image/jpeg,image/png,image/webp";
+    file.addEventListener("change", (e) => {
+      opt.imageFile = e.target.files[0] || null;
+      if (opt.imageFile) {
+        imgPreview.src = URL.createObjectURL(opt.imageFile);
+        imgPreview.style.display = "inline-block";
+      }
+    });
+
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "chip-x";
+    del.textContent = "×";
+    del.title = "حذف الاختيار";
+    del.addEventListener("click", () => {
+      if (Q_OPTIONS.length <= 2) { toast("لازم اختيارين على الأقل"); return; }
+      Q_OPTIONS.splice(i, 1);
+      if (Q_CORRECT >= Q_OPTIONS.length) Q_CORRECT = Q_OPTIONS.length - 1;
+      if (Q_CORRECT === i) Q_CORRECT = 0;
+      else if (Q_CORRECT > i) Q_CORRECT--;
+      renderOptionsEditor();
+    });
+
+    row.append(radio, text, file, imgPreview, del);
+    box.append(row);
+  });
+}
+
+$("#qAddOption").addEventListener("click", () => {
+  Q_OPTIONS.push({ text: "", image: null, imageFile: null });
+  renderOptionsEditor();
+});
+
+$("#qImageFile").addEventListener("change", (e) => {
+  Q_IMAGE_FILE = e.target.files[0] || null;
+  if (Q_IMAGE_FILE) {
+    $("#qImagePreview").src = URL.createObjectURL(Q_IMAGE_FILE);
+    $("#qImagePreview").style.display = "block";
+  }
+});
+$("#qImageClear").addEventListener("click", () => {
+  Q_IMAGE = null; Q_IMAGE_FILE = null;
+  $("#qImageFile").value = "";
+  $("#qImagePreview").style.display = "none";
+});
+
+function resetQuestionForm() {
+  Q_EDIT_ID = null;
+  Q_OPTIONS = [{ text: "", image: null, imageFile: null }, { text: "", image: null, imageFile: null }];
+  Q_CORRECT = 0;
+  Q_IMAGE = null; Q_IMAGE_FILE = null;
+  $("#qText").value = "";
+  $("#qExplanation").value = "";
+  $("#qImageFile").value = "";
+  $("#qImagePreview").style.display = "none";
+  $("#qFormTitle").textContent = "➕ إضافة سؤال";
+  $("#qCancelEdit").hidden = true;
+  renderOptionsEditor();
+}
+
+function loadQuestionIntoForm(q) {
+  Q_EDIT_ID = q.id;
+  Q_OPTIONS = (q.options || []).map((o) => ({ text: o.text || "", image: o.image || null, imageFile: null }));
+  Q_CORRECT = q.correct;
+  Q_IMAGE = q.q_image || null;
+  Q_IMAGE_FILE = null;
+  $("#qText").value = q.q || "";
+  $("#qExplanation").value = q.explanation || "";
+  $("#qImageFile").value = "";
+  if (Q_IMAGE) { $("#qImagePreview").src = Q_IMAGE; $("#qImagePreview").style.display = "block"; }
+  else $("#qImagePreview").style.display = "none";
+  $("#qFormTitle").textContent = "✏️ تعديل سؤال #" + q.id;
+  $("#qCancelEdit").hidden = false;
+  renderOptionsEditor();
+  $("#qFormTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+$("#qCancelEdit").addEventListener("click", resetQuestionForm);
+
+async function loadQuestions() {
+  const grade = $("#qGrade").value;
+  const month = $("#qMonth").value;
+  const lesson = Number($("#qLesson").value);
+  const type = $("#qType").value;
+  const box = $("#qList");
+  box.innerHTML = "";
+  if (!grade || !month || $("#qLesson").value === "") { box.append(el("p", "empty", "اختار الصف والشهر والمحاضرة.")); return; }
+
+  const { data, error } = await sb.rpc("admin_list_questions", { p_grade: grade, p_month: month, p_lesson: lesson, p_type: type });
+  if (error) { console.error(error.message); box.append(el("p", "empty", "تعذر تحميل الأسئلة")); return; }
+  if (!data || !data.length) { box.append(el("p", "empty", "مفيش أسئلة لسه.")); return; }
+
+  data.forEach((q) => {
+    const row = el("div", "req");
+    const info = el("div", "req-info");
+    const preview = (q.q || "").slice(0, 60) || (q.q_image ? "(سؤال بصورة)" : "(بدون نص)");
+    info.append(
+      el("strong", "", "#" + q.id + " - " + preview),
+      el("span", "", (q.options || []).length + " اختيارات | الصح: " + ((q.options || [])[q.correct]?.text || "صورة"))
+    );
+    const acts = el("div", "req-actions");
+    const edit = el("button", "btn small ghost", "تعديل");
+    edit.type = "button";
+    edit.addEventListener("click", () => loadQuestionIntoForm(q));
+    const del = el("button", "btn small danger", "حذف");
+    del.type = "button";
+    del.addEventListener("click", () => deleteQuestion(q.id));
+    acts.append(edit, del);
+    row.append(info, acts);
+    box.append(row);
+  });
+}
+
+async function deleteQuestion(id) {
+  if (!confirm("حذف السؤال #" + id + "؟")) return;
+  const { error } = await sb.rpc("admin_delete_question", { p_id: id });
+  if (error) { console.error(error.message); toast("تعذر الحذف"); return; }
+  await loadQuestions();
+  loadReadiness();
+  toast("اتحذف السؤال");
+}
+
+$("#qSave").addEventListener("click", async () => {
+  const text = $("#qText").value.trim();
+  const explanation = $("#qExplanation").value.trim();
+
+  if (Q_OPTIONS.length < 2) { toast("لازم اختيارين على الأقل"); return; }
+  for (const opt of Q_OPTIONS) {
+    if (!opt.text.trim() && !opt.image && !opt.imageFile) { toast("كل اختيار لازم نص أو صورة"); return; }
+  }
+  if (!text && !Q_IMAGE && !Q_IMAGE_FILE) { toast("السؤال لازم نص أو صورة"); return; }
+
+  const btn = $("#qSave");
+  btn.disabled = true;
+  try {
+    // رفع صورة السؤال لو فيه جديدة
+    let qImageUrl = Q_IMAGE;
+    if (Q_IMAGE_FILE) qImageUrl = await uploadImage(Q_IMAGE_FILE, "questions");
+
+    // رفع صور الاختيارات اللي فيها ملف جديد
+    for (const opt of Q_OPTIONS) {
+      if (opt.imageFile) opt.image = await uploadImage(opt.imageFile, "questions");
+    }
+
+    const optionsPayload = Q_OPTIONS.map((o) => ({ text: o.text.trim(), image: o.image || null }));
+
+    if (Q_EDIT_ID) {
+      const { error } = await sb.rpc("admin_update_question", {
+        p_id: Q_EDIT_ID, p_q: text, p_q_image: qImageUrl, p_options: optionsPayload,
+        p_correct: Q_CORRECT, p_explanation: explanation
+      });
+      if (error) { console.error(error.message); toast("تعذر حفظ التعديل"); return; }
+      toast("اتعدّل السؤال");
+    } else {
+      const { error } = await sb.rpc("admin_add_question", {
+        p_grade: $("#qGrade").value, p_month: $("#qMonth").value, p_lesson: Number($("#qLesson").value),
+        p_type: $("#qType").value, p_q: text, p_q_image: qImageUrl, p_options: optionsPayload,
+        p_correct: Q_CORRECT, p_explanation: explanation
+      });
+      if (error) { console.error(error.message); toast("تعذر إضافة السؤال"); return; }
+      toast("اتضاف السؤال");
+    }
+    resetQuestionForm();
+    await loadQuestions();
+    loadReadiness();
+  } catch (e) { /* الرسالة اتعرضت فوق */ } finally { btn.disabled = false; }
+});
+
+$("#qGrade").addEventListener("change", qFillMonths);
+$("#qMonth").addEventListener("change", qFillLessons);
+["#qMonth", "#qLesson", "#qType"].forEach((s) => $(s).addEventListener("change", loadQuestions));
+
+resetQuestionForm();
+    $("#lCourse").addEventListener("change", lFillMonths);
+    init();
+    })();
+  </script>
+</body>
+</html>

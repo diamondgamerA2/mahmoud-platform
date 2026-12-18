@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%23211331"/><g fill="none" stroke="%23e4c46f" stroke-width="1.6"><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(30 16 16)"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(-30 16 16)"/></g><circle cx="16" cy="16" r="2.6" fill="%23f8d878"/></svg>'>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>واجب وكويز | مستر محمود طه</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-900: #170d26; --purple-800: #211331; --purple-700: #35204f;
+      --gold-300: #f8d878; --gold-400: #e4c46f; --gold-500: #c6a45c;
+      --cream: #fffaf0; --muted: #6f6575; --soft: #e5d9ee; --bad: #b3261e; --good: #1e7a46;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; font-family: "Cairo", Tahoma, sans-serif; background: #f4f1f7; color: var(--purple-800); }
+    :focus-visible { outline: 3px solid var(--gold-500); outline-offset: 2px; }
+    .topbar { background: var(--purple-800); border-bottom: 2px solid var(--gold-500); padding: 14px 6%;
+              display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .topbar a { color: var(--gold-400); font-weight: 700; text-decoration: none; }
+    .topbar strong { color: var(--cream); }
+    .wrap { width: min(760px, 92%); margin: 26px auto 60px; display: grid; gap: 16px; }
+    .head { text-align: center; }
+    .chip { display: inline-block; padding: 4px 14px; border-radius: 999px; background: var(--purple-700); color: var(--gold-400);
+            font-size: 13px; font-weight: 800; }
+    .head h1 { margin: 10px 0 4px; font-size: clamp(22px, 4vw, 30px); color: var(--purple-700); }
+    .head p { margin: 0; color: var(--muted); }
+    .demo { display: inline-block; margin-top: 8px; padding: 3px 12px; border-radius: 999px; background: #fbf1d6;
+            border: 1px solid var(--gold-500); color: #7a5b12; font-size: 12.5px; font-weight: 700; }
+    .card { background: #fff; border: 1px solid #e8dcc5; border-radius: 20px; padding: 22px; box-shadow: 0 8px 24px rgba(33,19,49,.08); }
+    .progress { height: 8px; background: #e8e1d3; border-radius: 99px; overflow: hidden; }
+    .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold-500), var(--gold-300)); transition: width .35s; }
+    .count { margin: 10px 0 6px; color: var(--muted); font-size: 14px; font-weight: 700; }
+    .q { margin: 0 0 16px; font-size: 20px; line-height: 1.7; color: var(--purple-800); }
+    .options { display: grid; gap: 10px; }
+    .opt { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; font: inherit; text-align: right;
+           color: var(--purple-800); background: #fff; border: 1.5px solid #dccfb3; border-radius: 14px; cursor: pointer; transition: .2s; }
+    .opt:hover:not(:disabled) { border-color: var(--gold-500); transform: translateY(-1px); }
+    .opt .l { width: 30px; height: 30px; min-width: 30px; border-radius: 50%; background: #efe6d3; color: var(--purple-700);
+              display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
+    .opt.selected { border-color: var(--purple-700); background: #f3ecfa; box-shadow: 0 4px 14px rgba(53,32,79,.15); }
+    .opt.selected .l { background: var(--purple-700); color: var(--gold-400); }
+    .opt.correct { border-color: var(--good); background: #e6f4ec; }
+    .opt.correct .l { background: var(--good); color: #fff; }
+    .opt.wrong { border-color: var(--bad); background: #fbeaea; }
+    .opt.wrong .l { background: var(--bad); color: #fff; }
+    .opt:disabled { cursor: default; }
+    .explain { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 14.5px; line-height: 1.8; }
+    .explain.ok { background: #e6f4ec; color: var(--good); }
+    .explain.no { background: #fbeaea; color: var(--bad); }
+    .nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+    .btn { padding: 12px 22px; border: 1px solid var(--gold-400); border-radius: 12px; font: inherit; font-weight: 800; cursor: pointer;
+           background: linear-gradient(135deg, var(--gold-300), var(--gold-500)); color: var(--purple-800);
+           box-shadow: 0 5px 14px rgba(198,164,92,.3); transition: transform .25s, box-shadow .25s; text-decoration: none; display: inline-block; text-align: center; }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 9px 20px rgba(198,164,92,.45); }
+    .btn.ghost { background: #fff; border-color: var(--purple-700); color: var(--purple-700); box-shadow: none; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .score { text-align: center; }
+    .score .ring { width: 130px; height: 130px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center;
+                   background: conic-gradient(var(--gold-500) calc(var(--p) * 1%), #e8e1d3 0); }
+    .score .ring b { width: 100px; height: 100px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 28px; color: var(--purple-700); }
+    .score h2 { margin: 0 0 4px; color: var(--purple-700); }
+    .score p { margin: 0 0 16px; color: var(--muted); }
+    .review { display: grid; gap: 12px; margin: 18px 0; text-align: right; }
+    .rv { border: 1px solid #e8dcc5; border-radius: 14px; padding: 12px 14px; background: #fbf8f0; }
+    .rv.bad { border-color: #e8b4b0; }
+    .rv .rq { font-weight: 800; margin-bottom: 6px; }
+    .rv .ra { font-size: 14px; line-height: 1.8; }
+    .rv .ra.good { color: var(--good); } .rv .ra.bad { color: var(--bad); }
+    .rv .re { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    /* لوحة التنقل بين الأسئلة */
+.question-tools {
+  position: relative;
+  margin-top: 18px;
+}
+
+.question-tools > .btn {
+  width: 100%;
+}
+
+.question-map {
+  margin-top: 14px;
+  padding: 18px;
+  background: var(--purple-900);
+  color: var(--cream);
+  border: 1px solid var(--gold-500);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(23, 13, 38, 0.2);
+}
+
+.question-map-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(228, 196, 111, 0.25);
+}
+
+.question-map-head strong {
+  color: var(--gold-300);
+  font-size: 17px;
+}
+
+#closeQuestionMap {
+  background: transparent;
+  border: 0;
+  color: var(--cream);
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.question-map-stats {
+  margin: 14px 0;
+  color: var(--soft);
+  font-size: 14px;
+  text-align: center;
+}
+
+.question-map-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  color: var(--soft);
+}
+
+.question-map-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-left: 5px;
+  background: var(--muted);
+}
+
+.question-map-legend span:first-child::before {
+  background: var(--gold-300);
+}
+
+.question-map-legend span:nth-child(2)::before {
+  background: #35b77a;
+}
+
+.question-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 10px;
+}
+
+.question-number {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(228, 196, 111, 0.45);
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.question-number:hover {
+  border-color: var(--gold-300);
+  transform: scale(1.08);
+}
+
+.question-number.current {
+  background: var(--gold-400);
+  color: var(--purple-900);
+  border-color: var(--gold-300);
+}
+
+.question-number.answered {
+  background: #176b4a;
+  color: white;
+  border-color: #35b77a;
+}
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a id="backLink" href="index.html">← الرجوع للمحاضرة</a>
+    <strong>مستر محمود طه</strong>
+  </header>
+
+  <main class="wrap">
+    <div class="head">
+      <span class="chip" id="typeChip"></span>
+      <h1 id="title"></h1>
+      <p id="sub"></p>
+      <span class="demo" id="demoBadge" hidden>أسئلة تجريبية</span>
+    </div>
+
+    <section class="card" id="quizCard" hidden>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="count" id="count"></div>
+      <h2 class="q" id="qText"></h2>
+      <div class="options" id="options"></div>
+      <div class="explain" id="explain" hidden></div>
+      <div class="nav">
+        <button class="btn ghost" id="prev" type="button">السابق</button>
+        <button class="btn" id="next" type="button">التالي</button>
+      </div>
+      <div class="question-tools">
+  <button class="btn ghost" id="toggleQuestionMap" type="button">
+    ☷ تصفح الأسئلة
+  </button>
+
+  <div class="question-map" id="questionMap" hidden>
+    <div class="question-map-head">
+      <strong id="questionMapTitle">تصفح الأسئلة</strong>
+      <button type="button" id="closeQuestionMap">×</button>
+    </div>
+
+    <div class="question-map-stats" id="questionMapStats"></div>
+
+    <div class="question-map-legend">
+      <span>الحالي</span>
+      <span>تمت الإجابة</span>
+      <span>لم يُجب</span>
+    </div>
+
+    <div class="question-grid" id="questionGrid"></div>
+  </div>
+</div>
+    </section>
+
+    <section class="card score" id="resultCard" hidden>
+      <div class="ring" id="ring"><b id="pct"></b></div>
+      <h2 id="resTitle"></h2>
+      <p id="resSub"></p>
+      <div class="review" id="review"></div>
+      <div class="row">
+        <button class="btn ghost" id="retry" type="button">إعادة المحاولة</button>
+        <a class="btn ghost" id="mistakesLink" href="mistakes.html" hidden>راجع أخطاءك</a>
+        <a class="btn" id="backLink2" href="index.html">الرجوع للمحاضرة</a>
+      </div>
+    </section>
+
+    <section class="card" id="emptyCard" hidden style="text-align:center"></section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="catalog.js"></script>
+  <script src="progress.js"></script>
+  <script>
+  (async function () {
+    await CATALOG_READY;
+    requireLogin();
+
+    const $ = (s) => document.querySelector(s);
+    const params = new URLSearchParams(location.search);
+    const courseId = params.get("id");
+    const monthId = params.get("month");
+    const lessonIdx = Number(params.get("lesson") || 0);
+    const rawType = params.get("type");
+    const type = rawType === "quiz" ? "quiz" : rawType === "comprehensive" ? "comprehensive" : "homework";
+    const LETTERS = ["أ", "ب", "ج", "د", "هـ"];
+    const TYPE_LABEL = { homework: "واجب", quiz: "كويز", comprehensive: "شامل" };
+
+    const grade = GRADES[courseId];
+    const month = grade && grade.months.find((m) => String(m.id) === String(monthId));
+    const lesson = month && month.lessons[lessonIdx];
+    const backUrl = "course.html?id=" + encodeURIComponent(courseId) + "&month=" + encodeURIComponent(monthId);
+
+    function el(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined) n.textContent = text;
+      return n;
+    }
+    function showEmpty(text) {
+      const box = $("#emptyCard");
+      box.textContent = text;
+      box.hidden = false;
+    }
+
+    function showResult(d, title, message, canRetry) {
+      $("#ring").style.setProperty("--p", d.pct);
+      $("#pct").textContent = d.pct + "%";
+      $("#resTitle").textContent = title;
+      $("#resSub").textContent = message;
+      $("#retry").hidden = !canRetry;
+      $("#mistakesLink").hidden = type !== "quiz" || canRetry;
+      $("#quizCard").hidden = true;
+      $("#resultCard").hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    if (!lesson) {
+      $("#title").textContent = "الصفحة غير موجودة";
+      showEmpty("الدرس ده مش موجود.");
+      return;
+    }
+
+    $("#backLink").href = backUrl;
+    $("#backLink2").href = backUrl;
+    $("#typeChip").textContent = TYPE_LABEL[type];
+    $("#title").textContent = TYPE_LABEL[type] + ": " + lesson.title;
+    $("#sub").textContent = grade.title + " - " + month.title;
+
+    if (type === "comprehensive") { showEmpty("لسه مفيش أسئلة للجزء ده."); return; }
+
+    /* الأسئلة بتيجي من السيرفر من غير الإجابات، والسيرفر هو اللي بيتأكد من الاشتراك والقفل */
+    const base = { p_grade: courseId, p_month: String(monthId), p_lesson: lessonIdx, p_type: type };
+    const got = await sb.rpc("get_quiz", base);
+    const gd = got.data;
+    if (got.error || !gd) { showEmpty("حصلت مشكلة في تحميل الأسئلة. حدّث الصفحة وجرّب تاني."); return; }
+    if (gd.status === "login") { location.replace("login.html"); return; }
+    if (gd.status === "locked" || gd.status === "locked_item") { location.replace(backUrl); return; }
+    if (gd.status === "not_subscribed") { showEmpty("الجزء ده للمشتركين بس."); return; }
+    if (gd.status === "already_submitted") {
+      showResult(gd, "اجتزت الكويز", "نتيجة الاجتياز: " + gd.score + " من " + gd.total, false);
+      return;
+    }
+    if (gd.status !== "ok") { showEmpty("حصلت مشكلة في تحميل الأسئلة."); return; }
+
+    const questions = gd.questions || [];
+    if (questions.length === 0) { showEmpty("لسه مفيش أسئلة للجزء ده."); return; }
+
+    const isAdmin = (await sb.rpc("is_admin")).data === true;
+
+    let cur = 0;
+    let busy = false;
+    let answers = new Array(questions.length).fill(null);
+    let fb = new Array(questions.length).fill(null);   // تغذية راجعة الواجب (من السيرفر)
+
+    function render() {
+      const q = questions[cur];
+      const picked = answers[cur];
+      const f = fb[cur];
+
+      $("#count").textContent = "سؤال " + (cur + 1) + " من " + questions.length;
+      $("#bar").style.width = ((cur + 1) / questions.length) * 100 + "%";
+      $("#qText").textContent = q.q;
+
+      const box = $("#options");
+      box.innerHTML = "";
+      q.options.forEach((text, i) => {
+        const b = el("button", "opt");
+        b.type = "button";
+        if (picked === i) b.classList.add("selected");
+        if (type === "homework" && picked !== null) {
+          b.disabled = true;
+          if (f) {
+            if (i === f.answer) b.classList.add("correct");
+            else if (i === picked) b.classList.add("wrong");
+          }
+        }
+        b.append(el("span", "l", LETTERS[i] || String(i + 1)), el("span", "", text));
+        b.addEventListener("click", () => pick(i));
+        box.append(b);
+      });
+
+      const ex = $("#explain");
+      if (type === "homework" && f) {
+        ex.className = "explain " + (f.correct ? "ok" : "no");
+        ex.textContent = (f.correct ? "إجابة صحيحة ✓ " : "إجابة غلط. الصح: " + q.options[f.answer] + ". ") + (f.explanation || "");
+        ex.hidden = false;
+      } else if (type === "homework" && picked !== null) {
+        ex.className = "explain";
+        ex.textContent = "جاري التحقق...";
+        ex.hidden = false;
+      } else {
+        ex.hidden = true;
+      }
+
+      const ready = picked !== null && (type !== "homework" || f);
+      $("#prev").disabled = cur === 0 || busy;
+      $("#next").disabled = !ready || busy;
+      $("#next").textContent = cur === questions.length - 1
+        ? (type === "homework" ? "إنهاء الواجب" : "تسليم " + TYPE_LABEL[type]) : "التالي";
+
+      if (!$("#questionMap").hidden) renderQuestionMap();
+    }
+
+    async function pick(i) {
+      if (busy) return;
+      answers[cur] = i;
+      if (type !== "homework") { render(); return; }
+      const idx = cur;
+      busy = true;
+      render();
+      const res = await sb.rpc("check_answer", { p_qid: questions[idx].id, p_choice: i });
+      busy = false;
+      const d = res.data;
+      if (d && (d.status === "locked" || d.status === "locked_item")) { location.replace(backUrl); return; }
+      if (res.error || !d || d.status !== "ok") {
+        answers[idx] = null;
+        render();
+        alert("تعذر التحقق من الإجابة، جرّب تاني.");
+        return;
+      }
+      fb[idx] = d;
+      render();
+    }
+
+    function renderQuestionMap() {
+      const grid = $("#questionGrid");
+      grid.innerHTML = "";
+      questions.forEach((q, i) => {
+        const button = el("button", "question-number", String(i + 1));
+        button.type = "button";
+        if (i === cur) button.classList.add("current");
+        if (answers[i] !== null) button.classList.add("answered");
+        button.addEventListener("click", () => {
+          if (busy) return;
+          cur = i;
+          $("#questionMap").hidden = true;
+          render();
+        });
+        grid.append(button);
+      });
+      const answered = answers.filter((a) => a !== null).length;
+      $("#questionMapTitle").textContent = "تصفح الأسئلة (" + questions.length + ")";
+      $("#questionMapStats").textContent = "تمت الإجابة: " + answered + " — المتبقي: " + (questions.length - answered);
+    }
+
+    $("#toggleQuestionMap").addEventListener("click", () => {
+      const map = $("#questionMap");
+      map.hidden = !map.hidden;
+      if (!map.hidden) renderQuestionMap();
+    });
+    $("#closeQuestionMap").addEventListener("click", () => { $("#questionMap").hidden = true; });
+
+    async function finish() {
+      if (busy) return;
+      const unanswered = answers.indexOf(null);
+      if (type === "quiz" && unanswered !== -1) {
+        cur = unanswered;
+        render();
+        alert("جاوب على كل الأسئلة قبل تسليم الكويز.");
+        return;
+      }
+      busy = true;
+      render();
+      $("#next").textContent = "جاري التسليم...";
+
+      const payload = {};
+      questions.forEach((q, i) => { payload[q.id] = answers[i]; });
+      const res = await sb.rpc("submit_quiz", { ...base, p_answers: payload });
+      busy = false;
+      const d = res.data;
+
+      if (d && (d.status === "locked" || d.status === "locked_item")) { location.replace(backUrl); return; }
+      if (d && d.status === "already_submitted") { location.reload(); return; }
+      if (res.error || !d || d.status !== "ok") {
+        render();
+        alert("تعذر تسليم الإجابات. اتأكد من النت وجرّب تاني.");
+        return;
+      }
+
+      const byId = {};
+      (d.review || []).forEach((r) => { byId[r.id] = r; });
+      const pct = d.pct;
+
+      const title = pct >= 85 ? "ممتاز! 🎉" : pct >= 60 ? "كويس، راجع الأخطاء 👍" : "محتاج مراجعة تانية للدرس 📚";
+      const passed = d.passed ?? (pct >= MIN_PCT);
+      let sub = "جاوبت صح " + d.score + " من " + d.total;
+      if (isAdmin) sub += " — (أدمن: النتيجة مش بتتسجل)";
+      else {
+        sub += " — اتحفظت نتيجتك ✓";
+        if (!passed) sub += " — محتاج " + MIN_PCT + "% على الأقل عشان يتفتح اللي بعده";
+        if (type === "quiz" && !passed) sub += ". مراجعة الإجابات بتظهر بعد الاجتياز.";
+      }
+
+      const review = $("#review");
+      review.innerHTML = "";
+      questions.forEach((q, i) => {
+        const r = byId[q.id];
+        if (!r) return;
+        const right = answers[i] === r.correct;
+        const rv = el("div", "rv" + (right ? "" : " bad"));
+        rv.append(el("div", "rq", (i + 1) + ". " + q.q));
+        rv.append(el("div", "ra " + (right ? "good" : "bad"), "إجابتك: " + (q.options[answers[i]] ?? "لم تجب")));
+        if (!right) rv.append(el("div", "ra good", "الإجابة الصح: " + q.options[r.correct]));
+        if (r.explanation) rv.append(el("div", "re", r.explanation));
+        review.append(rv);
+      });
+
+      showResult(d, title, sub, isAdmin || type !== "quiz" || !passed);
+    }
+
+    $("#prev").addEventListener("click", () => { if (cur > 0 && !busy) { cur--; render(); } });
+    $("#next").addEventListener("click", () => {
+      if (cur < questions.length - 1) { cur++; render(); } else { finish(); }
+    });
+    $("#retry").addEventListener("click", () => {
+      answers = new Array(questions.length).fill(null);
+      fb = new Array(questions.length).fill(null);
+      cur = 0;
+      $("#resultCard").hidden = true;
+      $("#quizCard").hidden = false;
+      render();
+    });
+
+    $("#quizCard").hidden = false;
+    render();
+  })();
+  </script>
+</body>
+</html>

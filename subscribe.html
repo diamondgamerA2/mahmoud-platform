@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%23211331"/><g fill="none" stroke="%23e4c46f" stroke-width="1.6"><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(30 16 16)"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(-30 16 16)"/></g><circle cx="16" cy="16" r="2.6" fill="%23f8d878"/></svg>'>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="catalog-covers.css">
+  <title>الاشتراك | مستر محمود طه</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-900: #170d26; --purple-800: #211331; --purple-700: #35204f;
+      --gold-300: #f8d878; --gold-400: #e4c46f; --gold-500: #c6a45c;
+      --cream: #fffaf0; --muted: #6f6575; --soft: #e5d9ee; --danger: #b3261e; --ok: #1e7a46;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Cairo", Tahoma, sans-serif; background: #f4f1f7; color: var(--purple-800); }
+    :focus-visible { outline: 3px solid var(--gold-500); outline-offset: 2px; }
+    .topbar { background: var(--purple-800); border-bottom: 2px solid var(--gold-500); padding: 14px 6%;
+              display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .logo { color: var(--gold-400); font-weight: 800; font-size: 22px; text-decoration: none; }
+    .top-link { color: #f5eee2; text-decoration: none; font-weight: 700; font-size: 14px; padding: 7px 14px;
+                border: 1px solid rgba(198,164,92,.5); border-radius: 999px; transition: .25s; }
+    .top-link:hover { background: var(--gold-500); color: var(--purple-900); }
+    .hero { background: linear-gradient(135deg, var(--purple-900), var(--purple-700)); color: var(--cream);
+            padding: 34px 6% 30px; border-bottom: 3px solid var(--gold-500); text-align: center; }
+    .hero h1 { margin: 0 0 6px; color: var(--gold-400); font-size: clamp(24px, 4vw, 34px); }
+    .hero p { margin: 0; color: var(--soft); }
+    .wrap { width: min(760px, 92%); margin: 28px auto 60px; display: grid; gap: 18px; }
+    .card { background: #fff; border: 1px solid #e8dcc5; border-radius: 20px; padding: 22px;
+            box-shadow: 0 8px 24px rgba(33,19,49,.08); }
+    .card h2 { margin: 0 0 14px; font-size: 20px; color: var(--purple-700); display: flex; align-items: center; gap: 10px; }
+    .step { width: 30px; height: 30px; border-radius: 50%; background: var(--purple-700); color: var(--gold-400);
+            display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; }
+    label { display: block; font-weight: 700; font-size: 14px; margin: 12px 0 6px; }
+    select, input[type="text"], input[type="tel"] {
+      width: 100%; padding: 12px 14px; font: inherit; color: var(--purple-800); background: #fff;
+      border: 1.5px solid #dccfb3; border-radius: 12px; transition: .2s;
+    }
+    select:focus, input:focus { border-color: var(--gold-500); outline: none; box-shadow: 0 0 0 3px rgba(198,164,92,.25); }
+    .invalid { border-color: var(--danger) !important; }
+    .err { color: var(--danger); font-size: 13px; margin-top: 4px; }
+    .selection-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 290px); gap: 16px; align-items: center; }
+    #selectionCover .catalog-cover { border-radius: 13px; }
+    .summary { margin-top: 14px; padding: 10px 14px; border-radius: 11px; background: #fbf8f0; border: 1px solid #eadbc5;
+               display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .summary b { font-size: 18px; color: var(--purple-700); }
+    .notice { padding: 12px 14px; border-radius: 12px; font-size: 14px; margin-bottom: 12px; display: none; }
+    .notice.show { display: block; }
+    .notice.ok { background: #e6f4ec; color: var(--ok); }
+    .notice.pending { background: #fbf1d6; color: #7a5b12; border: 1px solid var(--gold-500); }
+    .notice a { color: inherit; font-weight: 800; }
+    .methods { display: grid; gap: 10px; }
+    .method { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid #dccfb3;
+              border-radius: 14px; cursor: pointer; transition: .2s; background: #fff; }
+    .method:hover { border-color: var(--gold-500); }
+    .method:has(input:checked) { border-color: var(--purple-700); background: #f3ecfa; box-shadow: 0 4px 14px rgba(53,32,79,.15); }
+    .method input { accent-color: var(--purple-700); width: 18px; height: 18px; }
+    .method-info { flex: 1; min-width: 0; }
+    .method-info strong { display: block; }
+    .method-info span { color: var(--muted); font-size: 14px; direction: ltr; unicode-bidi: plaintext; word-break: break-all; }
+    .copy { border: 1px solid var(--gold-500); background: #fbf8f0; color: var(--purple-700); border-radius: 10px;
+            padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: .2s; }
+    .copy:hover { background: var(--gold-500); color: var(--purple-900); }
+    .placeholder-warn { margin-top: 10px; font-size: 13px; color: var(--danger); display: none; }
+    .btn { width: 100%; margin-top: 16px; padding: 14px; border: 1px solid var(--gold-400); border-radius: 12px;
+           background: linear-gradient(135deg, var(--gold-300), var(--gold-500)); color: var(--purple-800);
+           font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; box-shadow: 0 6px 16px rgba(198,164,92,.3);
+           transition: transform .25s, box-shadow .25s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(198,164,92,.45); }
+    .btn.ghost { background: #fff; border-color: var(--purple-700); color: var(--purple-700); box-shadow: none; }
+    .btn.ghost:hover { background: #f3ecfa; box-shadow: none; }
+    .btn:disabled { opacity: .55; cursor: progress; transform: none; box-shadow: none; }
+    input.file-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
+    .file-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1.5px dashed var(--gold-500);
+                border-radius: 12px; background: #fbf8f0; }
+    .file-pick { flex-shrink: 0; font: inherit; font-weight: 800; font-size: 14px; padding: 8px 16px; border-radius: 10px;
+                 border: 1px solid var(--gold-500); background: #fff; color: var(--purple-700); cursor: pointer; transition: .2s; }
+    .file-pick:hover { background: var(--gold-500); color: var(--purple-900); }
+    .file-name { font-size: 13.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .file-name.bad { color: var(--danger); font-weight: 700; }
+    .or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13.5px; font-weight: 700; margin: 20px 0 4px; }
+    .or::before, .or::after { content: ""; flex: 1; height: 1px; background: #e8dcc5; }
+    .hint { color: var(--muted); font-size: 13.5px; margin: 10px 0 0; line-height: 1.8; }
+    footer { background: var(--purple-900); color: var(--soft); text-align: center; padding: 20px; }
+    footer strong { color: var(--gold-400); }
+    @media (max-width: 620px) {
+      .selection-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html">مستر محمود طه</a>
+    <a class="top-link" href="dashboard.html">كورساتي</a>
+  </header>
+
+  <section class="hero">
+    <h1>الاشتراك في الكورس</h1>
+    <p>اختار الشهر وابعت إيصال التحويل للمراجعة.</p>
+  </section>
+
+  <main class="wrap">
+    <!-- 1: اختيار الشهر -->
+    <section class="card">
+      <h2><span class="step">1</span> اختار الصف والشهر</h2>
+      <div class="notice ok" id="alreadyBox"></div>
+
+      <div class="selection-layout">
+        <div>
+          <label for="gradeSelect">الصف</label>
+          <select id="gradeSelect"></select>
+
+          <label for="monthSelect">الشهر</label>
+          <select id="monthSelect"></select>
+
+          <div class="summary" aria-live="polite">
+            <span id="summaryText">سعر الاشتراك</span>
+            <b id="summaryPrice"></b>
+          </div>
+        </div>
+        <div id="selectionCover"></div>
+      </div>
+    </section>
+
+    <!-- 2: الدفع -->
+    <section class="card">
+      <h2><span class="step">2</span> ادفع المبلغ</h2>
+      <div class="methods" id="methods"></div>
+      <div class="placeholder-warn" id="placeholderWarn">⚠ أرقام الدفع لسه تجريبية. حط أرقام المدرس الحقيقية في PAYMENT_METHODS أول السكريبت.</div>
+      <p class="hint">حوّل المبلغ بالظبط، واحتفظ بصورة الإيصال.</p>
+    </section>
+
+    <!-- 3: إرسال الإيصال -->
+    <section class="card">
+      <h2><span class="step">3</span> ابعت الإيصال</h2>
+
+      <div class="notice pending" id="pendingBox"></div>
+
+      <label for="studentName">اسمك</label>
+      <input id="studentName" type="text" autocomplete="name" placeholder="اسمك الثلاثي">
+      <div class="err" id="nameErr"></div>
+
+      <label for="studentPhone">رقم تليفونك</label>
+      <input id="studentPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" dir="ltr" style="text-align:right">
+      <div class="err" id="phoneErr"></div>
+
+      <div id="receiptForm">
+        <label for="receiptFile">صورة إيصال التحويل</label>
+        <div class="file-row">
+          <input id="receiptFile" type="file" class="file-hidden" accept="image/jpeg,image/png,image/webp">
+          <button class="file-pick" id="filePick" type="button">اختار صورة</button>
+          <span class="file-name" id="fileName">مفيش صورة مختارة</span>
+        </div>
+        <p class="hint">صورة واحدة واضحة للتحويل، أقل من 5 ميجا (JPG أو PNG أو WebP).</p>
+        <div class="err" id="fileErr"></div>
+
+        <label for="receiptRef">رقم العملية أو آخر 4 أرقام من رقمك</label>
+        <input id="receiptRef" type="text" inputmode="numeric" maxlength="20" dir="ltr" placeholder="مثال: 123456789">
+        <div class="err" id="refErr"></div>
+
+        <button class="btn" id="submitBtn" type="button">ابعت الطلب للمراجعة</button>
+        <p class="hint">الأدمن بيشوف صورة الإيصال ورقم العملية، وبيفعّل حسابك بعد ما يراجع. الصورة مش بتظهر لحد تاني.</p>
+      </div>
+
+      <div class="or"><span>أو</span></div>
+
+      <button class="btn ghost" id="sendBtn" type="button">ابعت الإيصال على واتساب 💬</button>
+      <p class="hint">لو مش عارف ترفع الصورة، الزرار ده بيفتح واتساب برسالة جاهزة، ابعتها وارفق صورة الإيصال.</p>
+    </section>
+  </main>
+
+  <footer>
+    <strong>مستر محمود طه</strong>
+    <p>جميع الحقوق محفوظة © 2026</p>
+  </footer>
+  <script src="site-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <!-- الكتالوج من سوبابيز زي باقي الموقع (index / months / course / البانل) -->
+  <script src="catalog.js"></script>
+  <script src="student-demo.js"></script>
+  <script>
+(async function () {
+    await CATALOG_READY;
+    const STUDENT = await loadStudent();
+    if (!STUDENT) return;
+
+    
+    const $ = (s) => document.querySelector(s);
+    const params = new URLSearchParams(location.search);
+
+    // لو الكتالوج مجاش من سوبابيز (نت أو صلاحيات) بنوقف بهدوء بدل ما الصفحة تقع
+    if (!Object.values(GRADES).some((grade) => grade.months.length)) {
+      $("#summaryText").textContent = "مش قادرين نحمّل قايمة الكورسات دلوقتي. حدّث الصفحة وجرّب تاني.";
+      $("#gradeSelect").disabled = true;
+      $("#monthSelect").disabled = true;
+      $("#submitBtn").disabled = true;
+      $("#sendBtn").disabled = true;
+      return;
+    }
+
+    function digitsOnly(v) {
+      return v.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "");
+    }
+    const PHONE_OK = /^01[0125][0-9]{8}$/;
+
+    /* ---------- اختيار الصف والشهر ---------- */
+    const gradeSel = $("#gradeSelect");
+    const monthSel = $("#monthSelect");
+
+    Object.keys(GRADES).forEach((id) => {
+      // كورس لسه من غير شهور مينفعش يتباع، فمش بيتعرض في القايمة
+      if (!GRADES[id].months.length) return;
+      const opt = document.createElement("option");
+      opt.value = id;
+      opt.textContent = GRADES[id].grade + " - " + GRADES[id].title;
+      gradeSel.append(opt);
+    });
+
+    function fillMonths() {
+      const g = GRADES[gradeSel.value];
+      const keep = monthSel.value;
+      monthSel.innerHTML = "";
+      g.months.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = m.title + " - " + m.price;
+        monthSel.append(opt);
+      });
+      if ([...monthSel.options].some((o) => o.value === keep)) monthSel.value = keep;
+    }
+
+    function current() {
+      const grade = GRADES[gradeSel.value];
+      const month = grade.months.find((m) => String(m.id) === String(monthSel.value)) || grade.months[0];
+      return { grade, month };
+    }
+
+    function whenText(iso) {
+      if (!iso) return "";
+      try {
+        return new Date(iso).toLocaleString("ar-EG", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+      } catch (e) { return ""; }
+    }
+
+    function refresh() {
+      const { month } = current();
+      $("#summaryPrice").textContent = month.price || "—";
+      $("#selectionCover").replaceChildren(createCatalogCover(gradeSel.value, month, { eager: true, heading: "strong" }));
+
+      const pend = pendingRequest(gradeSel.value, month.id);
+      const box = $("#alreadyBox");
+      if (isSubscribed(gradeSel.value, month.id)) {
+        box.className = "notice ok show";
+        box.textContent = "إنت مشترك في الشهر ده فعلًا. ";
+        const a = document.createElement("a");
+        a.href = "course.html?id=" + encodeURIComponent(gradeSel.value) + "&month=" + encodeURIComponent(month.id);
+        a.textContent = "ادخل الكورس";
+        box.append(a);
+      } else if (pend) {
+        box.className = "notice pending show";
+        box.textContent = "طلبك وصل ومستني مراجعة. " + (pend.at ? "اتسجل " + whenText(pend.at) + ". " : "");
+      } else {
+        box.className = "notice ok";
+        box.textContent = "";
+      }
+
+      // حالة الطلب جوه كارت الإيصال
+      const pbox = $("#pendingBox");
+      if (pend && !isSubscribed(gradeSel.value, month.id)) {
+        pbox.className = "notice pending show";
+        pbox.textContent = "طلبك وصل ومستني مراجعة" + (pend.at ? " — اتسجل " + whenText(pend.at) : "") + ". ";
+        pbox.append(document.createTextNode("لو رقم العملية غلط أو عايز تبعت صورة أوضح، ارفعها تحت وابعت تاني."));
+        $("#submitBtn").textContent = "ابعت إيصال تاني";
+      } else {
+        pbox.className = "notice pending";
+        pbox.textContent = "";
+        $("#submitBtn").textContent = "ابعت الطلب للمراجعة";
+      }
+    }
+
+    // لو الرابط فيه ?id=...&month=... نختارهم
+    const wantedId = params.get("id");
+    if (wantedId && [...gradeSel.options].some((option) => option.value === wantedId)) gradeSel.value = wantedId;
+    fillMonths();
+    const wantedMonth = params.get("month");
+    if (wantedMonth && [...monthSel.options].some((o) => o.value === wantedMonth)) monthSel.value = wantedMonth;
+    refresh();
+
+    gradeSel.addEventListener("change", () => { fillMonths(); refresh(); });
+    monthSel.addEventListener("change", refresh);
+
+    /* ---------- طرق الدفع ---------- */
+    const methodsBox = $("#methods");
+    let hasPlaceholder = false;
+    // الأرقام بقت في مكان واحد بس: PAYMENT_METHODS في site-config.js
+    const PAY_LIST = (typeof PAYMENT_METHODS !== "undefined" && Array.isArray(PAYMENT_METHODS)) ? PAYMENT_METHODS : [];
+    // أي طريقة دفع رقمها لسه مكان مؤقت (X أو "اكتب") مش بتتعرض للطالب خالص،
+    // عشان محدش يحوّل فلوس على رقم تجريبي. لو مفيش ولا طريقة مظبوطة بيظهر التنبيه تحت.
+    const payMethods = PAY_LIST.filter((m) => !/X{3,}|اكتب/.test(String((m && m.number) || "")));
+    if (!payMethods.length) hasPlaceholder = true;
+    payMethods.forEach((m, i) => {
+
+      const label = document.createElement("label");
+      label.className = "method";
+
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "payMethod";
+      radio.value = m.name;
+      if (i === 0) radio.checked = true;
+
+      const info = document.createElement("div");
+      info.className = "method-info";
+      const strong = document.createElement("strong");
+      strong.textContent = m.name;
+      const span = document.createElement("span");
+      span.textContent = m.number;
+      info.append(strong, span);
+
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "copy";
+      copy.textContent = "نسخ";
+      copy.addEventListener("click", async (e) => {
+        e.preventDefault();
+        try {
+          await navigator.clipboard.writeText(m.number);
+          copy.textContent = "تم ✓";
+        } catch (err) {
+          copy.textContent = "انسخه يدوي";
+        }
+        setTimeout(() => (copy.textContent = "نسخ"), 1600);
+      });
+
+      label.append(radio, info, copy);
+      methodsBox.append(label);
+    });
+    if (hasPlaceholder) $("#placeholderWarn").style.display = "block";
+
+    /* ---------- بيانات الطالب ---------- */
+    $("#studentName").value = STUDENT.name || "";
+    $("#studentPhone").value = STUDENT.phone || "";
+    $("#studentPhone").readOnly = true;
+    $("#studentPhone").addEventListener("input", (e) => {
+      e.target.value = digitsOnly(e.target.value).slice(0, 11);
+    });
+
+    /* ---------- رفع الإيصال من الموقع ---------- */
+    const RECEIPT_BUCKET = "receipts";
+    const MAX_RECEIPT_BYTES = 5 * 1024 * 1024;
+    const OK_RECEIPT_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+    function clearErrs() {
+      ["#nameErr", "#phoneErr", "#fileErr", "#refErr"].forEach((s) => { $(s).textContent = ""; });
+      ["#studentName", "#studentPhone", "#receiptFile", "#receiptRef", "#fileName"].forEach((s) => { $(s).classList.remove("invalid", "bad"); });
+    }
+
+    $("#filePick").addEventListener("click", () => $("#receiptFile").click());
+    $("#receiptFile").addEventListener("change", () => {
+      const f = $("#receiptFile").files[0];
+      $("#fileName").textContent = f ? f.name : "مفيش صورة مختارة";
+      $("#fileName").classList.remove("bad");
+    });
+
+    function dbErrorText(error) {
+      const code = String((error && (error.code || error.statusCode)) || "");
+      const msg = String((error && error.message) || "");
+      if (code === "42703" || code === "PGRST204" || /receipt_path|receipt_ref/.test(msg)) {
+        return "خدمة رفع الإيصالات لسه مش متفعّلة على السيرفر. ابعت الإيصال على واتساب دلوقتي.";
+      }
+      if (/bucket/i.test(msg)) {
+        return "حاوية الإيصالات لسه مش متفعّلة. ابعت الإيصال على واتساب دلوقتي.";
+      }
+      if (/row-level security|policy|permission/i.test(msg)) {
+        return "مش مسموحلك ترفع إيصال دلوقتي. كلّم المدرس على واتساب.";
+      }
+      return "حصلت مشكلة والطلب مابعتش. جرّب تاني، ولو المشكلة فضلت ابعت على واتساب.";
+    }
+
+    async function uploadReceipt(file) {
+      const ext = ((file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg").slice(0, 5);
+      const path = STUDENT.id + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 7) + "." + ext;
+      const { error } = await sb.storage.from(RECEIPT_BUCKET).upload(path, file, {
+        contentType: file.type || "image/jpeg",
+        upsert: false
+      });
+      if (error) throw error;
+      return path;
+    }
+
+    $("#submitBtn").addEventListener("click", async () => {
+      clearErrs();
+      const name = $("#studentName").value.trim();
+      const phone = digitsOnly($("#studentPhone").value);
+      const file = $("#receiptFile").files[0] || null;
+      const ref = $("#receiptRef").value.trim();
+      let ok = true;
+
+      if (name.length < 3) { $("#nameErr").textContent = "اكتب اسمك (3 حروف على الأقل)."; $("#studentName").classList.add("invalid"); ok = false; }
+      if (!PHONE_OK.test(phone)) { $("#phoneErr").textContent = "اكتب رقم موبايل مصري صح (11 رقم بيبدأ بـ 01)."; $("#studentPhone").classList.add("invalid"); ok = false; }
+      if (!file && !ref) { $("#refErr").textContent = "ارفع صورة الإيصال أو اكتب رقم العملية."; $("#receiptRef").classList.add("invalid"); ok = false; }
+      if (file && file.size > MAX_RECEIPT_BYTES) { $("#fileErr").textContent = "الصورة أكبر من 5 ميجا. صغّرها وجرّب تاني."; $("#fileName").classList.add("bad"); ok = false; }
+      if (file && file.type && OK_RECEIPT_TYPES.indexOf(file.type) === -1) { $("#fileErr").textContent = "الصورة لازم تكون JPG أو PNG أو WebP."; $("#fileName").classList.add("bad"); ok = false; }
+      if (!ok) return;
+
+      const { grade, month } = current();
+      if (isSubscribed(gradeSel.value, month.id)) {
+        $("#refErr").textContent = "إنت مشترك في الشهر ده فعلًا، مش محتاج تبعت إيصال.";
+        return;
+      }
+
+      const method = (document.querySelector('input[name="payMethod"]:checked') || {}).value || "-";
+      const btn = $("#submitBtn");
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "بيتبعت...";
+
+      try {
+        const path = file ? await uploadReceipt(file) : null;
+        const row = {
+          student_id: STUDENT.id, grade_id: gradeSel.value, month: Number(month.id),
+          status: "pending", payment_method: method, receipt_ref: ref || null
+        };
+        if (path) row.receipt_path = path;
+        const { error } = await sb.from("subscriptions").upsert(row, { onConflict: "student_id,grade_id,month" });
+        if (error) throw error;
+
+        // نحدّث الحالة في الصفحة على طول من غير ما نعمل refresh كامل
+        STUDENT.pending = (STUDENT.pending || []).filter(
+          (p) => !(p.id === gradeSel.value && String(p.month) === String(month.id))
+        );
+        STUDENT.pending.push({ id: gradeSel.value, month: Number(month.id), ref: ref, at: new Date().toISOString() });
+        $("#receiptFile").value = "";
+        $("#fileName").textContent = "مفيش صورة مختارة";
+        $("#receiptRef").value = "";
+        refresh();
+        const pbox = $("#pendingBox");
+        pbox.className = "notice pending show";
+        pbox.textContent = "تم. طلبك وصل ومستني مراجعة، وهيتفعّل بعد ما الأدمن يشوف الإيصال.";
+      } catch (err) {
+        console.error(err);
+        $("#fileErr").textContent = dbErrorText(err);
+        btn.textContent = label;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    /* ---------- إرسال على واتساب ---------- */
+    $("#sendBtn").addEventListener("click", () => {
+      const name = $("#studentName").value.trim();
+      const phone = digitsOnly($("#studentPhone").value);
+      let ok = true;
+
+      $("#nameErr").textContent = ""; $("#phoneErr").textContent = "";
+      $("#studentName").classList.remove("invalid"); $("#studentPhone").classList.remove("invalid");
+
+      if (name.length < 3) { $("#nameErr").textContent = "اكتب اسمك (3 حروف على الأقل)."; $("#studentName").classList.add("invalid"); ok = false; }
+      if (!PHONE_OK.test(phone)) { $("#phoneErr").textContent = "اكتب رقم موبايل مصري صح (11 رقم بيبدأ بـ 01)."; $("#studentPhone").classList.add("invalid"); ok = false; }
+      if (!ok) return;
+
+      const { grade, month } = current();
+      const method = (document.querySelector('input[name="payMethod"]:checked') || {}).value || "-";
+      const text =
+        "أهلاً مستر محمود، عايز أشترك.\n" +
+        "الاسم: " + name + "\n" +
+        "الرقم: " + phone + "\n" +
+        "الكورس: " + grade.title + " - " + month.title + " (" + grade.grade + ")\n" +
+        "السعر: " + month.price + "\n" +
+        "طريقة الدفع: " + method + "\n" +
+        "هبعتلك صورة الإيصال هنا.";
+
+      // تسجيل طلب الاشتراك (pending) عشان يظهر عند المدير. لو الطلب متسجل قبل كده بنتجاهل الخطأ
+      sb.from("subscriptions").insert({
+        student_id: STUDENT.id, grade_id: gradeSel.value, month: Number(month.id),
+        status: "pending", payment_method: method
+      }).then(({ error }) => { if (error && error.code !== "23505") console.error(error); });
+
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+    });
+  })();
+  </script>
+</body>
+</html>

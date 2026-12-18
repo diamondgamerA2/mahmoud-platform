@@ -1,0 +1,255 @@
+/* nuqta-ui.css: نافبار جديد + لوجو الاسم + الوضع الفاتح/الداكن + حركة الذرتين
+   الافتراضي = الداكن (شكل المنصة الحالي). الفاتح = html[data-theme="light"] */
+
+/* ================= نافبار ================= */
+.site-header .container.nq-bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px 22px;
+  flex-wrap: nowrap;
+}
+.nq-start { display: flex; align-items: center; gap: 16px; }
+.site-header .site-nav { justify-content: center; }
+.nq-actions { display: flex; align-items: center; gap: 10px; }
+.nq-actions .btn { padding: 9px 22px; font-size: 15px; white-space: nowrap; }
+.nq-signup { box-shadow: 0 6px 18px rgba(198, 164, 92, .35); }
+
+/* ================= لوجو الاسم ================= */
+.nq-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; line-height: 1; position: relative; padding: 4px 0 8px; }
+.nq-pre {
+  font-weight: 900; font-size: 13px; letter-spacing: .3px; padding: 4px 11px 5px; border-radius: 8px;
+  color: #211331; background: linear-gradient(135deg, #f8d878, #c6a45c);
+  transform: rotate(-5deg); box-shadow: 0 4px 12px rgba(198, 164, 92, .4);
+}
+.nq-name {
+  font-weight: 900; font-size: 28px; letter-spacing: .4px; white-space: nowrap;
+  background: linear-gradient(100deg, #fff3c4 0%, #f8d878 38%, #c6a45c 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.1px rgba(228, 196, 111, .95);
+  filter: drop-shadow(0 2px 10px rgba(228, 196, 111, .25));
+}
+.nq-atom { width: 30px; height: 30px; flex: none; overflow: visible; }
+.nq-atom ellipse { fill: none; stroke: #e4c46f; stroke-width: 2; transform-origin: 20px 20px; }
+.nq-atom ellipse:nth-of-type(1) { animation: nqSpin 9s linear infinite; }
+.nq-atom ellipse:nth-of-type(2) { animation: nqSpin 9s linear infinite reverse; }
+.nq-atom circle { fill: #f8d878; }
+@keyframes nqSpin { to { transform: rotate(360deg); } }
+.nq-brand::after {
+  content: ""; position: absolute; inset-inline: 2px; bottom: 0; height: 3px; border-radius: 3px;
+  background: linear-gradient(270deg, #e4c46f, transparent); transform: scaleX(.55); transform-origin: right; transition: transform .45s ease;
+}
+.nq-brand:hover::after { transform: scaleX(1); }
+
+/* ================= زرار الفاتح/الداكن ================= */
+.nq-theme {
+  position: relative; flex: none; width: 66px; height: 34px; padding: 0; border-radius: 999px; cursor: pointer; direction: ltr;
+  border: 1px solid rgba(228, 196, 111, .35); background: rgba(255, 255, 255, .08); transition: background .35s, border-color .35s;
+}
+.nq-theme .nq-ic { position: absolute; top: 50%; width: 16px; height: 16px; margin-top: -8px; fill: none; stroke: #b9aac8; stroke-width: 2; stroke-linecap: round; transition: stroke .3s; }
+.nq-theme .nq-sun { left: 9px; }
+.nq-theme .nq-moon { right: 9px; }
+.nq-theme .nq-knob {
+  position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%;
+  background: linear-gradient(135deg, #fff3c4, #e4c46f); box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  transition: transform .4s cubic-bezier(.3, 1.4, .5, 1), background .3s;
+}
+html[data-theme="dark"] .nq-theme .nq-knob { transform: translateX(32px); background: linear-gradient(135deg, #f1ecff, #cfc3f3); }
+html[data-theme="dark"] .nq-theme .nq-moon { stroke: #2a1050; z-index: 2; }
+html[data-theme="light"] .nq-theme .nq-sun { stroke: #7a4b00; z-index: 2; }
+.nq-theme:focus-visible { outline: 3px solid #e4c46f; outline-offset: 3px; }
+
+/* ================= نافبار: حركة الذرتين على الحافة السفلية ================= */
+.site-header .nq-bond { position: absolute; left: 0; bottom: -50px; width: 100%; height: 90px; pointer-events: none; z-index: 1; }
+
+/* ================= موبايل ================= */
+@media (max-width: 900px) {
+  .site-header .container.nq-bar { grid-template-columns: 1fr auto; padding-block: 8px; }
+  .site-header .site-nav { grid-column: 1 / -1; order: 3; justify-content: center; gap: 2px; }
+  .nq-name { font-size: 23px; }
+  .nq-actions .btn { padding: 8px 14px; font-size: 14px; }
+}
+@media (max-width: 560px) {
+  .site-header .container.nq-bar { grid-template-columns: minmax(0, 1fr) fit-content(55%); gap: 8px 10px; }
+  .nq-pre, .nq-atom { display: none; }
+  .nq-name { font-size: 21px; }
+  .site-header .container.nq-bar > * { min-width: 0; }
+  .nq-start { gap: 10px; }
+  .nq-actions { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .site-header .site-nav a { font-size: 13px; padding: 5px 8px; }
+  .nq-actions .btn { padding: 6px 10px; font-size: 12.5px; border-radius: 10px; }
+  .nq-theme { width: 52px; height: 28px; }
+  .nq-theme .nq-ic { width: 13px; height: 13px; margin-top: -6.5px; }
+  .nq-theme .nq-sun { left: 8px; } .nq-theme .nq-moon { right: 8px; }
+  .nq-theme .nq-knob { width: 22px; height: 22px; top: 2px; left: 2px; }
+  html[data-theme="dark"] .nq-theme .nq-knob { transform: translateX(24px); }
+}
+@media (max-width: 370px) {
+  .site-header .container.nq-bar { grid-template-columns: 1fr; }
+  .site-header .nq-start { justify-content: space-between; }
+  .site-header .nq-actions { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .nq-atom ellipse { animation: none; } }
+
+/* ============================================================
+   الوضع الداكن (الافتراضي): الصفحات الفاتحة بتتحول لداكنة
+   ============================================================ */
+html[data-theme="dark"] body { background: #0e0817; color: #eee5f5; }
+html[data-theme="dark"] .section-title { color: #f1e3b6; }
+html[data-theme="dark"] .step-card { background: linear-gradient(180deg, #1b102b, #140b22); border-color: rgba(198, 164, 92, .25); box-shadow: 0 8px 25px rgba(0, 0, 0, .35); }
+html[data-theme="dark"] .step-card h3 { color: #f8d878; }
+html[data-theme="dark"] .step-card p { color: #b9aac8; }
+html[data-theme="dark"] .step-num { background: linear-gradient(135deg, #f8d878, #c6a45c); color: #211331; }
+html[data-theme="dark"] .faq details { background: #1b102b; border-color: rgba(198, 164, 92, .25); box-shadow: none; }
+html[data-theme="dark"] .faq summary { color: #f5eefe; }
+html[data-theme="dark"] .faq details p { color: #b9aac8; }
+html[data-theme="dark"] .faq a { color: #f8d878; }
+
+/* كورس: صفحة المحاضرات */
+html[data-theme="dark"] .nq-course { background: #0e0817; color: #eee5f5; }
+html[data-theme="dark"] .nq-course .lessons-side,
+html[data-theme="dark"] .nq-course .watch-box,
+html[data-theme="dark"] .nq-course .watch-card,
+html[data-theme="dark"] .nq-course .side-nav,
+html[data-theme="dark"] .nq-course .watch-sidebar,
+html[data-theme="dark"] .nq-course .empty-message { background: #171027; border-color: rgba(198, 164, 92, .25); box-shadow: 0 10px 30px rgba(0, 0, 0, .4); color: #eee5f5; }
+html[data-theme="dark"] .nq-course .lessons-title,
+html[data-theme="dark"] .nq-course .watch-title,
+html[data-theme="dark"] .nq-course .watch-sidebar h3,
+html[data-theme="dark"] .nq-course .back-link,
+html[data-theme="dark"] .nq-course .poster-summary h4,
+html[data-theme="dark"] .nq-course .side-nav-link { color: #f5eefe; }
+html[data-theme="dark"] .nq-course .poster-caption { color: #f8d878; }
+html[data-theme="dark"] .nq-course .course-poster { background: #171027; border-color: #493656; box-shadow: 0 8px 22px #08051066; }
+html[data-theme="dark"] .nq-course .month-heading h3,
+html[data-theme="dark"] .nq-course .watch-subtitle,
+html[data-theme="dark"] .nq-course .sidebar-month,
+html[data-theme="dark"] .nq-course .poster-summary li,
+html[data-theme="dark"] .nq-course .side-nav-toggle { color: #b9aac8; }
+html[data-theme="dark"] .nq-course .lesson-item { background: #1b102b; border-color: rgba(198, 164, 92, .25); }
+html[data-theme="dark"] .nq-course .lesson-content { background: #171027; }
+html[data-theme="dark"] .nq-course .lesson-section-row,
+html[data-theme="dark"] .nq-course .side-lesson { background: #20143a; border-color: rgba(198, 164, 92, .22); }
+html[data-theme="dark"] .nq-course .side-section-row { background: #171027; border-color: rgba(198, 164, 92, .2); }
+html[data-theme="dark"] .nq-course .lesson-section-row strong,
+html[data-theme="dark"] .nq-course .side-section-row strong,
+html[data-theme="dark"] .nq-course .side-lesson-head { color: #f5eefe; }
+html[data-theme="dark"] .nq-course .side-lesson.active .side-lesson-head { color: #fffaf0; }
+html[data-theme="dark"] .nq-course .month-tab { background: #20143a; border-color: rgba(198, 164, 92, .3); color: #e5d9ee; }
+html[data-theme="dark"] .nq-course .month-tab:hover,
+html[data-theme="dark"] .nq-course .month-tab.active { background: #c6a45c; color: #170d26; }
+html[data-theme="dark"] .nq-course .month-price { background: #20143a; border-color: rgba(198, 164, 92, .3); color: #f8d878; }
+html[data-theme="dark"] .nq-course .poster-btn--outline { background: transparent; border-color: #c6a45c; color: #f8d878; }
+html[data-theme="dark"] .nq-course .poster-btn--outline:hover { background: #c6a45c; color: #170d26; }
+html[data-theme="dark"] .nq-course .lesson-description { background: #20143a; }
+html[data-theme="dark"] .nq-course .lesson-description h3 { color: #f8d878; }
+html[data-theme="dark"] .nq-course .lesson-description p { color: #b9aac8; }
+html[data-theme="dark"] .nq-course .poster-more { color: #f8d878; }
+
+/* ============================================================
+   الوضع الفاتح
+   ============================================================ */
+html[data-theme="light"] body { background: #f6f1fb; color: #2a1a44; }
+
+/* الهيدر */
+html[data-theme="light"] .site-header,
+html[data-theme="light"] .site-header.fx-scrolled { background: rgba(255, 251, 245, .94); color: #2e1065; border-bottom-color: rgba(124, 58, 237, .2); box-shadow: 0 6px 22px rgba(46, 16, 101, .08); }
+html[data-theme="light"] .site-nav a { color: #3b2a5c; }
+html[data-theme="light"] .site-nav a:hover { color: #6d28d9; background: rgba(124, 58, 237, .08); }
+html[data-theme="light"] .site-header .nq-name {
+  background: linear-gradient(100deg, #4c1d95 0%, #7c3aed 55%, #a855f7 100%); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-stroke: 1.1px #5b21b6; filter: none;
+}
+html[data-theme="light"] .site-header .nq-atom ellipse { stroke: #7c3aed; }
+html[data-theme="light"] .site-header .nq-atom circle { fill: #c6a45c; }
+html[data-theme="light"] .site-header .nq-brand::after { background: linear-gradient(270deg, #7c3aed, transparent); }
+html[data-theme="light"] .site-header .btn--login { color: #5b21b6; border-color: rgba(91, 33, 182, .5); }
+html[data-theme="light"] .site-header .btn--login:hover { background: #5b21b6; color: #fff; }
+html[data-theme="light"] .nq-theme { background: rgba(124, 58, 237, .08); border-color: rgba(124, 58, 237, .35); }
+html[data-theme="light"] .nq-theme .nq-ic { stroke: #6b5a85; }
+
+/* الهيرو */
+html[data-theme="light"] .cx-hero {
+  --cx-bg: #f8f3ff; --cx-bg2: #e9dcff; --cx-lilac: #6d28d9; --cx-glow: #a855f7; --cx-chip: #4c1d95; --cx-ink: #ffffff; --cx-text: #2e1065; --cx-muted: #5f4b82;
+  background:
+    radial-gradient(ellipse 60% 55% at 28% 50%, rgba(139, 61, 255, .20), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 50% 115%, rgba(240, 171, 252, .40), transparent 70%),
+    linear-gradient(160deg, #f9f5ff 0%, #ebdfff 100%);
+}
+html[data-theme="light"] .cx-star { background: #8b3dff; }
+html[data-theme="light"] .cx-title .cx-chip { color: #673e13; }
+html[data-theme="light"] .cx-ring-dash { border-color: rgba(109, 40, 217, .3); }
+html[data-theme="light"] .cx-ring-arcs circle { stroke: #a78bfa; }
+html[data-theme="light"] .cx-orbits ellipse { stroke: rgba(109, 40, 217, .45); }
+html[data-theme="light"] .cx-link span { color: #673e13; }
+html[data-theme="light"] .cx-el { background: rgba(255, 255, 255, .88); border-color: rgba(109, 40, 217, .3); box-shadow: 0 10px 28px rgba(76, 29, 149, .18); }
+html[data-theme="light"] .cx-el b { color: #2e1065; }
+html[data-theme="light"] .cx-el small { color: #6d28d9; }
+
+/* قسم lab */
+html[data-theme="light"] .lab { color: #2e1065; background: radial-gradient(circle at 78% 20%, rgba(139, 61, 255, .16), transparent 45%), linear-gradient(160deg, #f6f1fb, #ebdfff 60%, #e0cfff); }
+html[data-theme="light"] .lab-eyebrow, html[data-theme="light"] .lab-item b { color: #8a6a14; }
+html[data-theme="light"] .lab-item { border-color: rgba(109, 40, 217, .22); }
+html[data-theme="light"] .lab-item p { color: #4b3a6b; }
+html[data-theme="light"] .lab-item.is-on { background: rgba(109, 40, 217, .08); border-color: #7c3aed; }
+html[data-theme="light"] .lab-orbits i { border-color: rgba(109, 40, 217, .35); }
+html[data-theme="light"] .lab-path { stroke: #7c3aed; filter: drop-shadow(0 0 6px rgba(124, 58, 237, .45)); }
+html[data-theme="light"] .lab-node { background: #fff; color: #2e1065; box-shadow: 0 6px 16px rgba(76, 29, 149, .2); }
+
+/* قسم الكورسات */
+html[data-theme="light"] section.pick#courses {
+  color: #2e1065;
+  background: radial-gradient(circle at 85% 8%, rgba(139, 61, 255, .16), transparent 42%), radial-gradient(circle at 10% 95%, rgba(198, 164, 92, .16), transparent 40%), linear-gradient(180deg, #f6f1fb, #efe5ff 60%, #e8d9ff);
+  border-top-color: rgba(124, 58, 237, .2);
+}
+html[data-theme="light"] .pick-eyebrow, html[data-theme="light"] .pick-label { color: #8a6a14; text-shadow: none; }
+html[data-theme="light"] .pick-sub, html[data-theme="light"] .pick-desc { color: #5f4b82; }
+html[data-theme="light"] .pick-tab { color: #3b2a5c; background: rgba(109, 40, 217, .06); border-color: rgba(109, 40, 217, .3); }
+html[data-theme="light"] .pick-tab[aria-selected="true"] { color: #211331; background: linear-gradient(135deg, #f8d878, #c6a45c); border-color: #c6a45c; }
+html[data-theme="light"] .pick-card { background: linear-gradient(180deg, #ffffff, #f4ebff); border-color: rgba(109, 40, 217, .18); box-shadow: 0 16px 40px rgba(76, 29, 149, .14); }
+html[data-theme="light"] .pick-card:hover, html[data-theme="light"] .pick-card:focus-within { border-color: #7c3aed; box-shadow: 0 24px 55px rgba(76, 29, 149, .22); }
+html[data-theme="light"] .pick-card::before { background: radial-gradient(120% 75% at 50% 100%, rgba(139, 61, 255, .22), rgba(139, 61, 255, .08) 55%, transparent 80%); }
+html[data-theme="light"] .pick-card h3 { color: #2e1065; }
+html[data-theme="light"] .pick-price { color: #7a5a10; background: rgba(198, 164, 92, .16); border-color: rgba(198, 164, 92, .6); }
+html[data-theme="light"] .pick-cta { color: #6d28d9; }
+html[data-theme="light"] .pick-arrow { color: #2e1065; border-color: rgba(46, 16, 101, .3); background: rgba(255, 255, 255, .7); }
+html[data-theme="light"] .pick-card:hover .pick-arrow { background: #7c3aed; color: #fff; }
+
+
+/* ============================================================
+   الفوتر: اسم المنصة وروابط التنقل والمساعدة
+   ============================================================ */
+.nq-foot { position: relative; text-align: start; padding: 64px 0 0; background: linear-gradient(180deg, #0f0919, #0a0612); color: #e5d9ee; border-top: 1px solid rgba(198, 164, 92, .28); }
+.nq-foot::before { content: ""; position: absolute; top: -1px; left: 50%; width: min(520px, 70%); height: 2px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, #e4c46f, transparent); }
+.nq-foot-grid { width: min(1200px, 92%); margin: 0 auto; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 40px 30px; padding-bottom: 46px; align-items: start; }
+.nq-foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.nq-foot-col h3 { margin: 0 0 14px; font-size: 18px; font-weight: 800; color: #fffaf0; position: relative; padding-bottom: 10px; }
+.nq-foot-col h3::after { content: ""; position: absolute; bottom: 0; inset-inline-start: 0; width: 34px; height: 3px; border-radius: 3px; background: linear-gradient(270deg, #e4c46f, #c6a45c); }
+.nq-foot-col > a:not(.nq-brand):not(.nq-foot-cta) { color: #c9bad8; text-decoration: none; font-weight: 600; padding: 6px 0; transition: color .25s, transform .25s; }
+.nq-foot-col > a:not(.nq-brand):not(.nq-foot-cta):hover { color: #f8d878; transform: translateX(-5px); text-decoration: none; }
+.nq-foot-brand p { margin: 14px 0 0; color: #b9aac8; font-weight: 600; font-size: 15px; }
+.nq-brand--lg .nq-name { font-size: 36px; }
+.nq-brand--lg .nq-pre { font-size: 15px; }
+.nq-brand--lg .nq-atom { width: 38px; height: 38px; }
+
+.nq-foot-cta {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 170px; padding: 13px 28px; margin-top: 2px;
+  border-radius: 14px; border: 1px solid rgba(198, 164, 92, .55); background: rgba(198, 164, 92, .08); color: #f8d878;
+  font-weight: 800; font-size: 17px; text-decoration: none; transition: background .3s, color .3s, transform .3s, box-shadow .3s;
+}
+.nq-foot-cta:hover { background: linear-gradient(135deg, #f8d878, #c6a45c); color: #211331; transform: translateY(-3px); box-shadow: 0 10px 24px rgba(198, 164, 92, .3); text-decoration: none; }
+.nq-foot-mini { margin-top: 10px; color: #b9aac8; font-size: 14px; font-weight: 600; text-decoration: none; }
+.nq-foot-mini:hover { color: #f8d878; }
+
+.nq-foot .footer-bottom { border-top: 1px solid rgba(198, 164, 92, .22); padding: 18px 20px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 20px; width: min(1200px, 92%); margin: 0 auto; color: #9c8bb0; font-size: 14px; }
+.nq-foot .footer-bottom p { margin: 0; }
+.nq-foot .developer-credit span { color: #e25555; }
+
+@media (max-width: 900px) { .nq-foot-grid { grid-template-columns: 1fr 1fr; } .nq-foot-brand { grid-column: 1 / -1; align-items: center; text-align: center; } }
+@media (max-width: 560px) {
+  .nq-foot { padding-top: 46px; }
+  .nq-foot-grid { grid-template-columns: 1fr 1fr; gap: 30px 16px; }
+  .nq-brand--lg .nq-name { font-size: 30px; }
+  .nq-foot-cta { min-width: 0; padding-inline: 18px; }
+  .nq-foot .footer-bottom { justify-content: center; text-align: center; }
+}

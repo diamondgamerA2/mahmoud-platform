@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%23211331"/><g fill="none" stroke="%23e4c46f" stroke-width="1.6"><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(30 16 16)"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(-30 16 16)"/></g><circle cx="16" cy="16" r="2.6" fill="%23f8d878"/></svg>'>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول | مستر محمود طه</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-900: #170d26; --purple-800: #211331; --purple-700: #35204f;
+      --gold-300: #f8d878; --gold-400: #e4c46f; --gold-500: #c6a45c;
+      --cream: #fffaf0; --muted: #6f6575; --danger: #b3261e; --ok: #1e7a46;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
+      font-family: "Cairo", Tahoma, sans-serif; color: var(--purple-800);
+      background: radial-gradient(circle at 15% 20%, rgba(118,80,168,.35), transparent 45%),
+                  linear-gradient(120deg, var(--purple-900), var(--purple-700) 60%, var(--purple-800));
+    }
+    :focus-visible { outline: 3px solid var(--gold-400); outline-offset: 2px; }
+    .wrap { width: min(440px, 100%); }
+    .brand { display: block; text-align: center; margin-bottom: 18px; color: var(--gold-400);
+             font-size: 28px; font-weight: 800; text-decoration: none; }
+    .card { background: var(--cream); border: 1px solid var(--gold-500); border-radius: 22px;
+            padding: 26px 24px 22px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px;
+            background: #efe6d3; border-radius: 14px; margin-bottom: 22px; }
+    .tab { border: 0; border-radius: 10px; padding: 10px; font: inherit; font-weight: 800;
+           color: var(--purple-700); background: transparent; cursor: pointer; transition: .25s; }
+    .tab.active { background: var(--purple-700); color: var(--gold-400); box-shadow: 0 4px 12px rgba(53,32,79,.3); }
+    form { display: none; }
+    form.active { display: block; animation: fade .3s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    h1 { font-size: 22px; margin: 0 0 4px; color: var(--purple-700); }
+    .sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+    .input-wrap { position: relative; }
+    input, select {
+      width: 100%; padding: 12px 14px; font: inherit; color: var(--purple-800);
+      background: #fff; border: 1.5px solid #dccfb3; border-radius: 12px; transition: .2s;
+    }
+    input:focus, select:focus { border-color: var(--gold-500); outline: none; box-shadow: 0 0 0 3px rgba(198,164,92,.25); }
+    input.invalid, select.invalid { border-color: var(--danger); }
+    .eye { position: absolute; top: 50%; left: 10px; transform: translateY(-50%); border: 0;
+           background: none; cursor: pointer; font-size: 18px; padding: 4px; }
+    .hint { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .err { font-size: 13px; color: var(--danger); margin-top: 4px; min-height: 0; }
+    .btn {
+      width: 100%; margin-top: 6px; padding: 13px; border: 1px solid var(--gold-400); border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-500)); color: var(--purple-800);
+      font: inherit; font-weight: 800; font-size: 16px; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(198,164,92,.3); transition: transform .25s, box-shadow .25s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(198,164,92,.45); }
+    .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+    .msg { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: 14px; display: none; }
+    .msg.show { display: block; }
+    .msg.error { background: #fbeaea; color: var(--danger); }
+    .msg.success { background: #e6f4ec; color: var(--ok); }
+    .links { margin-top: 14px; text-align: center; font-size: 14px; }
+    .links a { color: var(--purple-700); font-weight: 700; }
+    .demo { margin-top: 16px; text-align: center; font-size: 12.5px; color: #e5d9ee; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="brand" href="index.html">مستر محمود طه</a>
+
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" id="tabLogin" aria-selected="true" type="button">تسجيل الدخول</button>
+        <button class="tab" role="tab" id="tabRegister" aria-selected="false" type="button">حساب جديد</button>
+      </div>
+
+      <!-- تسجيل الدخول -->
+      <form id="loginForm" class="active" novalidate>
+        <h1>أهلاً بيك تاني 👋</h1>
+        <p class="sub">ادخل برقم تليفونك وكلمة السر.</p>
+
+        <div class="field">
+          <label for="loginPhone">رقم التليفون</label>
+          <input id="loginPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel"
+                 placeholder="01XXXXXXXXX" maxlength="11" dir="ltr" style="text-align:right">
+          <div class="err" data-err="loginPhone"></div>
+        </div>
+
+        <div class="field">
+          <label for="loginPass">كلمة السر</label>
+          <div class="input-wrap">
+            <input id="loginPass" name="password" type="password" autocomplete="current-password" style="padding-left:44px">
+            <button class="eye" type="button" data-eye="loginPass" aria-label="إظهار أو إخفاء كلمة السر">👁</button>
+          </div>
+          <div class="err" data-err="loginPass"></div>
+        </div>
+
+        <button class="btn" type="submit">دخول</button>
+        <div class="msg" id="loginMsg" role="status" aria-live="polite"></div>
+        <div class="links">
+          <a href="https://wa.me/201013122618?text=%D9%86%D8%B3%D9%8A%D8%AA%20%D9%83%D9%84%D9%85%D8%A9%20%D8%A7%D9%84%D8%B3%D8%B1" target="_blank" rel="noopener noreferrer">نسيت كلمة السر؟ كلّمنا على واتساب</a>
+        </div>
+      </form>
+
+      <!-- حساب جديد -->
+      <form id="registerForm" novalidate>
+        <h1>ابدأ رحلتك 🚀</h1>
+        <p class="sub">اعمل حسابك في أقل من دقيقة.</p>
+
+        <div class="field">
+          <label for="regName">الاسم</label>
+          <input id="regName" name="name" type="text" autocomplete="name" placeholder="اسمك الثلاثي">
+          <div class="err" data-err="regName"></div>
+        </div>
+
+        <div class="field">
+          <label for="regPhone">رقم التليفون</label>
+          <input id="regPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel"
+                 placeholder="01XXXXXXXXX" maxlength="11" dir="ltr" style="text-align:right">
+          <div class="err" data-err="regPhone"></div>
+        </div>
+        <div class="field">
+          <label for="regParent">رقم ولي الأمر</label>
+          <input id="regParent" name="parentPhone" type="tel" inputmode="numeric" autocomplete="off"
+                 placeholder="01XXXXXXXXX" maxlength="11" dir="ltr" style="text-align:right">
+          <div class="hint">للتواصل معاه بخصوص مستواك.</div>
+          <div class="err" data-err="regParent"></div>
+        </div>
+
+        <div class="field">
+          <label for="regEnrollment">نوع التسجيل</label>
+          <select id="regEnrollment" name="enrollment">
+            <option value="online">طالب أونلاين</option>
+            <option value="center">طالب سنتر</option>
+          </select>
+          <div class="err" data-err="regEnrollment"></div>
+        </div>
+
+        <div class="field" id="centerGroupField" hidden>
+          <label for="regGroup">المجموعة</label>
+          <select id="regGroup" name="group">
+            <option value="">اختار مجموعتك</option>
+          </select>
+          <div class="err" data-err="regGroup"></div>
+        </div>
+
+        <div class="field" id="centerCodeField" hidden>
+          <label for="regCenterCode">كود المجموعة</label>
+          <input id="regCenterCode" type="text" placeholder="اكتب الكود اللي معاك">
+          <div class="err" data-err="regCenterCode"></div>
+        </div>
+
+        <div class="field">
+          <label for="regGrade">الصف</label>
+          <select id="regGrade" name="grade">
+            <option value="">اختار الصف</option>
+          </select>
+          <div class="err" data-err="regGrade"></div>
+        </div>
+        <div class="field">
+          <label for="regGender">أنت</label>
+          <select id="regGender" name="gender">
+            <option value="">اختار</option>
+            <option value="male">طالب (ولد)</option>
+            <option value="female">طالبة (بنت)</option>
+          </select>
+          <div class="err" data-err="regGender"></div>
+        </div>
+        <div class="field">
+          <label for="regTrack">نوع التعليم</label>
+          <select id="regTrack" name="track">
+            <option value="">اختار</option>
+            <option value="general">عام</option>
+            <option value="azhar">أزهر</option>
+          </select>
+          <div class="err" data-err="regTrack"></div>
+        </div>
+
+        <div class="field">
+          <label for="regPass">كلمة السر</label>
+          <div class="input-wrap">
+            <input id="regPass" name="password" type="password" autocomplete="new-password" style="padding-left:44px">
+            <button class="eye" type="button" data-eye="regPass" aria-label="إظهار أو إخفاء كلمة السر">👁</button>
+          </div>
+          <div class="hint">8 حروف أو أرقام على الأقل.</div>
+          <div class="err" data-err="regPass"></div>
+        </div>
+
+        <div class="field">
+          <label for="regPass2">تأكيد كلمة السر</label>
+          <input id="regPass2" name="password2" type="password" autocomplete="new-password">
+          <div class="err" data-err="regPass2"></div>
+        </div>
+
+        <button class="btn" type="submit">إنشاء الحساب</button>
+        <div class="msg" id="registerMsg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <p class="demo" id="demoNote"></p>
+  </div>
+<script src="site-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+<script src="catalog.js"></script>
+  <script>
+    const DEMO_MODE = false;
+
+    async function loginRequest(phone, password) {
+      const { error } = await sb.auth.signInWithPassword({ email: phoneToEmail(phone), password });
+      if (error) return { ok: false, message: "الرقم أو كلمة السر غلط." };
+      return { ok: true };
+    }
+
+    async function registerRequest(d) {
+      const { data, error } = await sb.auth.signUp({
+        email: phoneToEmail(d.phone),
+        password: d.password,
+        options: { data: { name: d.name, parent_phone: d.parentPhone, grade: d.grade } }
+      });
+      if (error) {
+        if (/already/i.test(error.message)) return { ok: false, message: "الرقم ده متسجل قبل كده، سجّل دخول." };
+        return { ok: false, message: "مقدرناش نعمل الحساب، جرّب تاني." };
+      }
+      if (!data.session) return { ok: false, message: "الحساب اتعمل، سجّل دخول." };
+
+      const g = await sb.from("students").update({ gender: d.gender, track: d.track }).eq("id", data.user.id);
+      if (g.error) console.error(g.error.message);
+
+      if (d.enrollment === "center") {
+        const res = await sb.rpc("register_center_student", { p_group_id: d.groupId, p_code: d.centerCode });
+        if (res.error || !res.data || res.data.status !== "ok") {
+          const msg = res.data && res.data.status === "bad_code" ? "كود المجموعة غلط."
+                    : res.data && res.data.status === "bad_group" ? "المجموعة دي مش متاحة."
+                    : "حصلت مشكلة، جرّب تاني.";
+          return { ok: false, message: msg };
+        }
+        return { ok: true, pending: true };
+      }
+
+      return { ok: true };
+    }
+
+    /* ================= أدوات مساعدة ================= */
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+    function digitsOnly(value) {
+      return value.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "");
+    }
+    const PHONE_OK = /^01[0125][0-9]{8}$/;
+
+    function setError(id, text) {
+      const input = document.getElementById(id);
+      const box = $(`[data-err="${id}"]`);
+      if (box) box.textContent = text || "";
+      if (input) input.classList.toggle("invalid", !!text);
+    }
+    function showMsg(el, text, type) {
+      el.textContent = text;
+      el.className = "msg show " + type;
+    }
+
+    /* ================= التبويبات ================= */
+    function showTab(which) {
+      const login = which === "login";
+      $("#loginForm").classList.toggle("active", login);
+      $("#registerForm").classList.toggle("active", !login);
+      $("#tabLogin").classList.toggle("active", login);
+      $("#tabRegister").classList.toggle("active", !login);
+      $("#tabLogin").setAttribute("aria-selected", login);
+      $("#tabRegister").setAttribute("aria-selected", !login);
+    }
+    $("#tabLogin").addEventListener("click", () => showTab("login"));
+    $("#tabRegister").addEventListener("click", () => showTab("register"));
+    if (location.hash === "#register") showTab("register");
+
+    CATALOG_READY.then(() => {
+      Object.keys(GRADES).forEach((id) => {
+        const o = document.createElement("option");
+        o.value = id;
+        o.textContent = GRADES[id].grade;
+        $("#regGrade").append(o);
+      });
+    });
+
+    // تحميل قايمة المجموعات (الاسم بس، من غير الكود)
+    sb.from("center_groups_public").select("id,name").then(({ data }) => {
+      (data || []).forEach((g) => {
+        const o = document.createElement("option");
+        o.value = g.id;
+        o.textContent = g.name;
+        $("#regGroup").append(o);
+      });
+    });
+
+    $("#regEnrollment").addEventListener("change", (e) => {
+      const isCenter = e.target.value === "center";
+      $("#centerGroupField").hidden = !isCenter;
+      $("#centerCodeField").hidden = !isCenter;
+    });
+
+    if (new URLSearchParams(location.search).get("kicked") === "1") {
+      showMsg($("#loginMsg"), "اتسجّل خروجك لأن حسابك اتفتح من جهاز تاني.", "error");
+    }
+
+    /* إظهار/إخفاء كلمة السر */
+    $$("[data-eye]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.eye);
+        input.type = input.type === "password" ? "text" : "password";
+      });
+    });
+
+    /* الرقم: يقبل أرقام بس */
+    ["loginPhone", "regPhone", "regParent"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        e.target.value = digitsOnly(e.target.value).slice(0, 11);
+      });
+    });
+
+    /* ================= تسجيل الدخول ================= */
+    $("#loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const phone = digitsOnly($("#loginPhone").value);
+      const pass = $("#loginPass").value;
+      let ok = true;
+
+      setError("loginPhone", ""); setError("loginPass", "");
+      if (!PHONE_OK.test(phone)) { setError("loginPhone", "اكتب رقم موبايل مصري صح (11 رقم بيبدأ بـ 01)."); ok = false; }
+      if (!pass) { setError("loginPass", "اكتب كلمة السر."); ok = false; }
+      if (!ok) return;
+
+      const btn = e.submitter; btn.disabled = true;
+      const msg = $("#loginMsg");
+      try {
+        const res = await loginRequest(phone, pass);
+        if (res.ok) {
+          showMsg(msg, "تمام! جاري تحويلك...", "success");
+          setTimeout(() => (location.href = "dashboard.html"), 700);
+        } else {
+          showMsg(msg, res.message || "الرقم أو كلمة السر غلط.", "error");
+          btn.disabled = false;
+        }
+      } catch (err) {
+        showMsg(msg, "حصلت مشكلة في الاتصال، جرّب تاني.", "error");
+        btn.disabled = false;
+      }
+    });
+
+    /* ================= حساب جديد ================= */
+    $("#registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = $("#regName").value.trim();
+      const phone = digitsOnly($("#regPhone").value);
+      const parent = digitsOnly($("#regParent").value);
+      const grade = $("#regGrade").value;
+      const gender = $("#regGender").value;
+      const track = $("#regTrack").value;
+      const pass = $("#regPass").value;
+      const pass2 = $("#regPass2").value;
+      const enrollment = $("#regEnrollment").value;
+      const groupId = $("#regGroup").value;
+      const centerCode = $("#regCenterCode").value.trim();
+      let ok = true;
+
+      ["regName", "regPhone", "regParent", "regGrade", "regPass", "regGender", "regTrack", "regPass2", "regEnrollment", "regGroup", "regCenterCode"].forEach((id) => setError(id, ""));
+      if (name.length < 3) { setError("regName", "اكتب اسمك (3 حروف على الأقل)."); ok = false; }
+      if (!PHONE_OK.test(phone)) { setError("regPhone", "اكتب رقم موبايل مصري صح (11 رقم بيبدأ بـ 01)."); ok = false; }
+      if (!PHONE_OK.test(parent)) { setError("regParent", "اكتب رقم ولي الأمر صح (11 رقم بيبدأ بـ 01)."); ok = false; }
+      else if (parent === phone) { setError("regParent", "رقم ولي الأمر لازم يكون مختلف عن رقمك."); ok = false; }
+      if (!grade) { setError("regGrade", "اختار صفك."); ok = false; }
+      if (!gender) { setError("regGender", "اختار ولد ولا بنت."); ok = false; }
+      if (!track) { setError("regTrack", "اختار عام ولا أزهر."); ok = false; }
+      if (enrollment === "center") {
+        if (!groupId) { setError("regGroup", "اختار مجموعتك."); ok = false; }
+        if (!centerCode) { setError("regCenterCode", "اكتب كود المجموعة."); ok = false; }
+      }
+      if (pass.length < 8) { setError("regPass", "كلمة السر لازم 8 حروف أو أرقام على الأقل."); ok = false; }
+      if (pass2 !== pass) { setError("regPass2", "كلمتين السر مش متطابقين."); ok = false; }
+      if (!ok) return;
+
+      const btn = e.submitter; btn.disabled = true;
+      const msg = $("#registerMsg");
+      try {
+        const res = await registerRequest({ name, phone, parentPhone: parent, grade, gender, track, password: pass, enrollment, groupId, centerCode });
+        if (res.ok && res.pending) {
+          showMsg(msg, "اتعمل حسابك! استنى موافقة المشرفين على انضمامك للمجموعة. هنكلمك على واتساب.", "success");
+          setTimeout(async () => { await sb.auth.signOut(); }, 2500);
+        } else if (res.ok) {
+          showMsg(msg, "اتعمل حسابك! جاري تحويلك...", "success");
+          setTimeout(() => (location.href = "dashboard.html"), 800);
+        } else {
+          showMsg(msg, res.message || "مقدرناش نعمل الحساب، جرّب تاني.", "error");
+          btn.disabled = false;
+        }
+      } catch (err) {
+        showMsg(msg, "حصلت مشكلة في الاتصال، جرّب تاني.", "error");
+        btn.disabled = false;
+      }
+    });
+
+    if (DEMO_MODE) {
+      $("#demoNote").textContent = "نسخة تجريبية: أي بيانات صحيحة الشكل هتدخّلك للتجربة.";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Publish only the static website. Keep the repository and database files private.
+/*
+!/*.html
+!/*.css
+!/*.jpg
+!/*.png
+!/*.webp
+!/catalog.js
+!/effects.js
+!/lab.js
+!/nuqta-ui.js
+!/performance.js
+!/pick.js
+!/progress.js
+!/site-config.js
+!/student-demo.js
+!/supabase-client.js
+
+!/posters/
+/posters/*
+!/posters/*.jpg
+!/posters/*.png
+!/posters/*.webp
