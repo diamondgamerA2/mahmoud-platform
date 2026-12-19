@@ -73,14 +73,26 @@ test('SQL: isolated roles, Auth-hook events, stale JWTs, receipts, admin exempti
  await addSession(admin,c,time(1));
  await addSession(admin,d,time(2));
  await addSession(other,e,time(1));
- // Disabled rollout: old sessions and non-recorded sessions still work.
+ // Disabled rollout: old sessions and non-recorded sessions still work, and
+ // hook calls for ordinary users do not write private registry rows.
  assert.ok((await hook(student,a)).claims);
- assert.ok((await hook(student,b)).claims);
+ assert.ok((await hook(other,e)).claims);
+ assert.equal((await db.query('select * from private.active_student_sessions')).rows.length,0);
  await check(student,a,true);
  await check(other,e,true);
- // Prior to activation admins already have multiple sessions and refresh can proceed.
+ // Enroll synthetic student and admin only. Ordinary users remain unchanged.
+ await db.query('insert into private.platform_session_test_users values ($1),($2)',[student,admin]);
+ assert.ok((await hook(student,a)).claims);
+ await check(student,a,true);
+ assert.ok((await hook(student,b)).claims);
+ await check(student,a,false);
+ await check(student,b,true);
+ await check(other,e,true);
+ assert.ok((await hook(other,e,'token_refresh')).claims);
  assert.ok((await hook(admin,c)).claims);
  assert.ok((await hook(admin,d)).claims);
+ await check(admin,c,true);
+ await check(admin,d,true);
  await db.exec(await sql('activate'));
  await check(student,a,false);
  await check(student,b,true);
@@ -127,6 +139,7 @@ test('SQL: isolated roles, Auth-hook events, stale JWTs, receipts, admin exempti
    await assert.rejects(db.query("select public.platform_access_token_hook('{}')"),{code:'42501'});
    await assert.rejects(db.query('select * from private.active_student_sessions'),{code:'42501'});
    await assert.rejects(db.query('update private.platform_session_control set enabled=false'),{code:'42501'});
+   await assert.rejects(db.query('select * from private.platform_session_test_users'),{code:'42501'});
  } finally { await db.exec('reset role'); }
  // Anonymous public catalog/recovery pre-request remains allowed.
  await claim(null,null,'anon');
@@ -137,6 +150,6 @@ test('SQL: isolated roles, Auth-hook events, stale JWTs, receipts, admin exempti
  await db.exec(await sql('deactivate'));
  await check(student,a,true);
  await check(student,b,false);
- console.log('Verified SQL permissions, 2 synthetic students + 1 synthetic admin, inactive rollout, latest session, logout, refresh, receipt RLS, role changes, expiry, rollback.');
+ console.log('Verified SQL permissions, 2 synthetic students + 1 synthetic admin, inactive rollout, test-only canary, latest session, logout, refresh, receipt RLS, role changes, expiry, rollback.');
  } finally { await db.close(); }
 });

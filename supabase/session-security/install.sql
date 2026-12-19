@@ -16,17 +16,25 @@ create table private.platform_session_control (
     enabled boolean not null default false
 );
 insert into private.platform_session_control (singleton, enabled) values (true, false);
+-- Empty by default: only expressly enrolled synthetic test accounts can be
+-- affected before the global switch is enabled.
+create table private.platform_session_test_users (
+    user_id uuid primary key references auth.users(id) on delete cascade
+);
 
 alter table private.active_student_sessions enable row level security;
 alter table private.platform_session_control enable row level security;
-revoke all on private.active_student_sessions, private.platform_session_control
-    from public, anon, authenticated, service_role;
+alter table private.platform_session_test_users enable row level security;
+revoke all on private.active_student_sessions, private.platform_session_control,
+    private.platform_session_test_users from public, anon, authenticated, service_role;
 grant usage on schema private, public to supabase_auth_admin;
 grant select, insert, update on private.active_student_sessions to supabase_auth_admin;
-grant select on private.platform_session_control to supabase_auth_admin;
+grant select on private.platform_session_control, private.platform_session_test_users to supabase_auth_admin;
 create policy platform_hook_sessions on private.active_student_sessions
     for all to supabase_auth_admin using (true) with check (true);
 create policy platform_hook_control on private.platform_session_control
+    for select to supabase_auth_admin using (true);
+create policy platform_hook_test_users on private.platform_session_test_users
     for select to supabase_auth_admin using (true);
 grant select (user_id) on public.admins to supabase_auth_admin;
 create policy platform_hook_reads_admins on public.admins
@@ -43,6 +51,14 @@ declare
     started_at timestamptz;
     enforcement boolean;
 begin
+    select c.enabled into enforcement from private.platform_session_control c where c.singleton;
+    -- In canary mode, do not even query or modify session data for normal users.
+    if enforcement is false and not exists (
+        select 1 from private.platform_session_test_users t where t.user_id = uid
+    ) then
+        return jsonb_build_object('claims', event->'claims');
+    end if;
+
     select s.created_at into started_at
     from auth.sessions s
     where s.id = sid and s.user_id = uid;
@@ -64,8 +80,7 @@ begin
             > (a.created_at, a.session_id);
     end if;
 
-    select c.enabled into enforcement from private.platform_session_control c where c.singleton;
-    if enforcement is false or exists (
+    if exists (
         select 1 from public.admins where user_id = uid
     ) or exists (
         select 1 from private.active_student_sessions
@@ -96,13 +111,22 @@ as $$
                 then (auth.jwt()->>'session_id')::uuid
             end
           and s.user_id = auth.uid()
-          and (s.not_after is null or s.not_after > now())
           and (
-              (select c.enabled from private.platform_session_control c where c.singleton) is false
-              or exists (select 1 from public.admins a where a.user_id = auth.uid())
-              or exists (
-                  select 1 from private.active_student_sessions a
-                  where a.user_id = auth.uid() and a.session_id = s.id
+              (
+                (select c.enabled from private.platform_session_control c where c.singleton) is false
+                and not exists (
+                    select 1 from private.platform_session_test_users t where t.user_id = auth.uid()
+                )
+              )
+              or (
+                (s.not_after is null or s.not_after > now())
+                and (
+                    exists (select 1 from public.admins a where a.user_id = auth.uid())
+                    or exists (
+                        select 1 from private.active_student_sessions a
+                        where a.user_id = auth.uid() and a.session_id = s.id
+                    )
+                )
               )
           )
     );
