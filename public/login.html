@@ -210,7 +210,16 @@
 
     async function loginRequest(phone, password) {
       const { error } = await sb.auth.signInWithPassword({ email: phoneToEmail(phone), password });
-      if (error) return { ok: false, message: "الرقم أو كلمة السر غلط." };
+      if (error) {
+        const replaced = /session replaced/i.test(error.message || "");
+        return { ok: false, message: replaced ? "اتفتح الحساب في جلسة أحدث. حاول تسجّل دخول تاني."
+          : "تعذر تسجيل الدخول. اتأكد من الرقم وكلمة السر والاتصال." };
+      }
+      const status = await checkPlatformSession();
+      if (status.state !== "active") {
+        if (status.state === "revoked") await redirectForEndedSession(status);
+        return { ok: false, message: "تعذر اعتماد الجلسة. جرّب تسجيل الدخول مرة تانية." };
+      }
       return { ok: true };
     }
 
@@ -225,7 +234,6 @@
         return { ok: false, message: "مقدرناش نعمل الحساب، جرّب تاني." };
       }
       if (!data.session) return { ok: false, message: "الحساب اتعمل، سجّل دخول." };
-
       const g = await sb.from("students").update({ gender: d.gender, track: d.track }).eq("id", data.user.id);
       if (g.error) console.error(g.error.message);
 
@@ -240,6 +248,11 @@
         return { ok: true, pending: true };
       }
 
+      const status = await checkPlatformSession();
+      if (status.state !== "active") {
+        if (status.state === "revoked") await redirectForEndedSession(status);
+        return { ok: false, message: "الحساب اتعمل لكن تعذر التحقق من الجلسة. سجّل دخول." };
+      }
       return { ok: true };
     }
 
@@ -388,7 +401,7 @@
         const res = await registerRequest({ name, phone, parentPhone: parent, grade, gender, track, password: pass, enrollment, groupId, centerCode });
         if (res.ok && res.pending) {
           showMsg(msg, "اتعمل حسابك! استنى موافقة المشرفين على انضمامك للمجموعة. هنكلمك على واتساب.", "success");
-          setTimeout(async () => { await sb.auth.signOut(); }, 2500);
+          setTimeout(async () => { await sb.auth.signOut({ scope: "local" }); }, 2500);
         } else if (res.ok) {
           showMsg(msg, "اتعمل حسابك! جاري تحويلك...", "success");
           setTimeout(() => (location.href = "dashboard.html"), 800);

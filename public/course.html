@@ -1185,6 +1185,12 @@ function renderSidebar() {
   box.scrollTop = savedScroll;
 }
      let videoReq = 0;
+    window.addEventListener("platform:session-ended", () => {
+      ++videoReq;
+      clearInterval(wmTimer);
+      const player = document.querySelector("#player");
+      if (player) player.replaceChildren();
+    });
     let currentKind = "explain";
     const KIND_LABEL = { explain: "الشرح", hw_sol: "حل الواجب", quiz_sol: "حل الكويز" };
 
@@ -1193,8 +1199,9 @@ function renderSidebar() {
       const args = { p_grade: gradeId, p_month: String(monthId), p_lesson: idx };
       const { data, error } = await sb.rpc("open_lesson_video", { ...args, p_kind: kind });
       if (!error && data) return data;
-      // لو دالة SQL الجديدة لسه متشغلتش، الشرح يفضل شغال بالدالة القديمة
-      if (kind === "explain") {
+      // Only fall back when the newer RPC is genuinely absent; never on
+      // authorization/expired-session errors or transport failures.
+      if (kind === "explain" && error?.code === "PGRST202") {
         const old = await sb.rpc("open_video", args);
         return old.error || !old.data ? { status: "error" } : old.data;
       }
