@@ -1,0 +1,11 @@
+{
+  "name": "mahmoud-platform-security-tests",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test *.test.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3"
+  }
+}

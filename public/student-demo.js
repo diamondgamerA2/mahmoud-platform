@@ -13,8 +13,7 @@ async function loadStudent(opts) {
   if (required) {
     session = await requireLogin();
   } else {
-    const { data } = await sb.auth.getSession();
-    session = data.session;
+    session = await validatePageSession();
   }
   if (!session) return null;
   const uid = session.user.id;

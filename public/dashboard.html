@@ -410,7 +410,7 @@
 
     document.getElementById("logoutLink").addEventListener("click", async (e) => {
       e.preventDefault();
-      await sb.auth.signOut();
+      await sb.auth.signOut({ scope: "local" });
       location.href = "login.html";
     });
 

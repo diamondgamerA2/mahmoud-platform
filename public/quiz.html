@@ -254,7 +254,7 @@
   <script>
   (async function () {
     await CATALOG_READY;
-    requireLogin();
+    if (!await requireLogin()) return;
 
     const $ = (s) => document.querySelector(s);
     const params = new URLSearchParams(location.search);
