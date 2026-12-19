@@ -22,8 +22,9 @@
 ## Local test
 
 ```sh
+cd tests
 npm ci
 npm test
 ```
 
-Tests do not contact Supabase.
+Tests do not contact Supabase. Test dependencies are isolated under tests/ so the root remains a static Cloudflare Worker project.
